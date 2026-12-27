@@ -4,7 +4,7 @@ Theme URI: https://neolivesmart.store
 Author: Neolives Wellness Private Limited
 Author URI: https://neolivesmart.store
 Description: Enterprise-grade, installable native WordPress and WooCommerce theme for NeoLives Mart — Ancient Wisdom. Modern Wellness. Built with PHP 8.2+, HTML5, CSS3, Vanilla JavaScript, Gutenberg theme.json v3, WooCommerce HPOS compatibility, dynamic mega menu, predictive AJAX product search, slide-out mini-cart drawer, Quick View modal, bilingual English/Kannada hero support, and compatibility with official Razorpay, PayU, Shiprocket, Rank Math, Yoast, Elementor, WPML, and Polylang plugins.
-Version: 2.18.0
+Version: 2.19.0
 Requires at least: 6.4
 Tested up to: 6.7
 Requires PHP: 8.2
@@ -16,7 +16,7 @@ Tags: e-commerce, custom-colors, custom-logo, custom-menu, featured-images, full
 */
 
 /* ==========================================================================
-   NeoLives Mart Enterprise Design System — Proprietary Build (v2.18.0)
+   NeoLives Mart Enterprise Design System — Proprietary Build (v2.19.0)
    Brand: Neolives Wellness Private Limited | Market: India (INR ₹)
    All visual tokens, layouts, and source code are proprietary & protected.
    Unauthorized copying, cloning, or redistribution is prohibited.
@@ -865,7 +865,7 @@ body.nl-watermark-active .woocommerce-product-gallery__wrapper::after {
 }
 
 /* ==========================================================================
-   Ayurvedic Certification Badges & Secure Payment Icons (v2.14.0)
+   Ayurvedic Certification Badges & Secure Payment Icons (v2.19.0)
    ========================================================================== */
 
 .nl-footer__trust {
@@ -1094,11 +1094,7 @@ body.nl-watermark-active .woocommerce-product-gallery__wrapper::after {
 	color: #E2C785;
 }
 
-/* === COMPILED MODULES START (v2.18.0) ===
-   All modular stylesheets below are compiled directly into style.css so
-   every page renders with the full forest-green, ivory, and gold design
-   in a single cacheable stylesheet (no inline-CSS WAF or /assets/css risk).
-   Source files remain in /assets/css/ for easy maintenance. */
+/* === COMPILED MODULES START (v2.19.0) === */
 
 /* --- Module: assets/css/main.css --- */
 /* ==========================================================================
@@ -2922,12 +2918,13 @@ body.nl-overlay-locked {
 
 .nl-hp-hero__rule {
 	height: 2px;
-	width: 84px;
+	width: 96px;
 	border-radius: 999px;
-	background: linear-gradient(90deg, var(--nl-gold) 0%, var(--nl-mint-glow) 60%, transparent 100%);
+	background: linear-gradient(90deg, var(--nl-gold) 0%, var(--nl-mint-glow) 50%, var(--nl-gold) 100%);
+	background-size: 200% 100%;
 	transform-origin: left center;
-	animation: nlHeroRuleDraw 780ms var(--nl-spring) 260ms both;
-	will-change: transform, opacity;
+	animation: nlHeroRuleDraw 780ms var(--nl-spring) 220ms both, nlShimmerRule 6s linear 1s infinite;
+	will-change: transform, opacity, background-position;
 }
 
 .nl-hp-hero__media-frame::after {
@@ -2962,12 +2959,10 @@ body.nl-overlay-locked {
 	will-change: transform;
 }
 
-.nl-hp-hero__copy > *:nth-child(1) { animation: nlHeroFadeRise 720ms var(--nl-spring) 40ms both; }
-.nl-hp-hero__copy > *:nth-child(2) { animation: nlHeroTitleGlide 880ms var(--nl-spring) 140ms both; }
-.nl-hp-hero__copy > *:nth-child(3) { animation: nlHeroRuleDraw 760ms var(--nl-spring) 260ms both; }
-.nl-hp-hero__copy > *:nth-child(4) { animation: nlHeroFadeRise 760ms var(--nl-spring) 330ms both; }
-.nl-hp-hero__copy > *:nth-child(5) { animation: nlHeroFadeRise 760ms var(--nl-spring) 440ms both; }
-.nl-hp-hero__copy > *:nth-child(6) { animation: nlHeroFadeRise 760ms var(--nl-spring) 540ms both; }
+.nl-hp-hero__media {
+	animation: nlHeroMediaFloat 8s ease-in-out 1.1s infinite;
+	will-change: transform;
+}
 
 @keyframes nlBotanicalBgPan {
 	0% { transform: scale(1.14) translate3d(-2.5%, -1.5%, 0); }
@@ -4392,6 +4387,15 @@ html[data-nl-lang="kn"] .nl-hp-hero__kicker {
 	}
 }
 
+@keyframes nlHeroMediaFloat {
+	0%, 100% {
+		transform: translate3d(0, 0, 0);
+	}
+	50% {
+		transform: translate3d(0, -10px, 0);
+	}
+}
+
 /* Hero copy glides in Left → Right; hero media enters Right → Left; marquee drops from Top */
 .nl-hp-hero__copy > * {
 	animation: nlSlideFromLeft 820ms var(--nl-spring) both;
@@ -4401,6 +4405,7 @@ html[data-nl-lang="kn"] .nl-hp-hero__kicker {
 .nl-hp-hero__copy > *:nth-child(3) { animation-delay: 195ms; }
 .nl-hp-hero__copy > *:nth-child(4) { animation-delay: 290ms; }
 .nl-hp-hero__copy > *:nth-child(5) { animation-delay: 385ms; }
+.nl-hp-hero__copy > *:nth-child(6) { animation-delay: 480ms; }
 
 .nl-hp-hero__media-frame {
 	animation: nlSlideFromRight 920ms var(--nl-spring) 140ms both;
@@ -6690,3 +6695,5 @@ html[data-nl-lang="kn"] .nl-hp-hero__kicker {
 		align-items: flex-start;
 	}
 }
+
+/* === COMPILED MODULES END (v2.19.0) === */

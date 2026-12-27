@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEOLIFE_THEME_VERSION', '2.18.0' );
+define( 'NEOLIFE_THEME_VERSION', '2.19.0' );
 define( 'NEOLIFE_THEME_DIR', get_template_directory() );
 define( 'NEOLIFE_THEME_URI', get_template_directory_uri() );
 

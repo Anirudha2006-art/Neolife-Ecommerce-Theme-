@@ -137,9 +137,11 @@ $nl_promo_href  = '' !== trim( $nl_promo_link ) ? $nl_promo_link : $nl_shop_url;
 						if ( ! $nl_fp instanceof WC_Product ) {
 							continue;
 						}
-						$nl_fp_img = $nl_fp->get_image_id()
-							? (string) wp_get_attachment_image_url( $nl_fp->get_image_id(), 'thumbnail' )
-							: wc_placeholder_img_src( 'thumbnail' );
+						$nl_fp_img = function_exists( 'neolife_resolve_product_image_url' )
+							? neolife_resolve_product_image_url( $nl_fp, 'thumbnail' )
+							: ( $nl_fp->get_image_id()
+								? (string) wp_get_attachment_image_url( $nl_fp->get_image_id(), 'thumbnail' )
+								: wc_placeholder_img_src( 'thumbnail' ) );
 						?>
 						<a href="<?php echo esc_url( get_permalink( $nl_fp->get_id() ) ); ?>" class="nl-mega-product">
 							<img src="<?php echo esc_url( $nl_fp_img ); ?>" alt="<?php echo esc_attr( $nl_fp->get_name() ); ?>" width="56" height="56" loading="lazy">

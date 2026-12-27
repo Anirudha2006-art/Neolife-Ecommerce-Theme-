@@ -89,8 +89,7 @@
 				revealAll();
 			} else {
 				try {
-					document.documentElement.classList.add('nl-anim-ready');
-
+					var revealArr = Array.prototype.slice.call(revealNodes);
 					var observer = new IntersectionObserver(
 						function (entries, obs) {
 							entries.forEach(function (entry) {
@@ -100,27 +99,47 @@
 								}
 							});
 						},
-						{ threshold: 0.04, rootMargin: '0px 0px -24px 0px' }
+						{ threshold: 0.06, rootMargin: '0px 0px -36px 0px' }
 					);
 
-					revealNodes.forEach(function (node) {
-						observer.observe(node);
-					});
-
-					// Kick off any elements already visible in the initial viewport smoothly.
-					window.requestAnimationFrame(function () {
+					function revealInViewport() {
 						var vh = window.innerHeight || document.documentElement.clientHeight;
-						revealNodes.forEach(function (node) {
+						for (var idx = 0; idx < revealArr.length; idx++) {
+							var node = revealArr[idx];
+							if (node.classList.contains('is-visible')) {
+								continue;
+							}
 							var rect = node.getBoundingClientRect();
-							if (rect.top < vh * 0.96 && rect.bottom > 0) {
+							if (rect.top < vh * 0.94 && rect.bottom > -40) {
 								node.classList.add('is-visible');
 								observer.unobserve(node);
 							}
-						});
+						}
+					}
+
+					document.documentElement.classList.add('nl-anim-ready');
+
+					revealArr.forEach(function (node) {
+						observer.observe(node);
 					});
 
-					// Failsafe: guarantee no section remains stuck invisible in Customizer iframes or slow devices.
-					window.setTimeout(revealAll, 2000);
+					// Reveal elements currently in view on initial paint, leaving below-the-fold ready to animate on scroll.
+					window.requestAnimationFrame(revealInViewport);
+					window.setTimeout(revealInViewport, 800);
+
+					// Scroll/resize fallback ensures smooth reveals even inside Customizer iframes or fast jumps.
+					var revealTick = false;
+					function onRevealScroll() {
+						if (!revealTick) {
+							revealTick = true;
+							window.requestAnimationFrame(function () {
+								revealTick = false;
+								revealInViewport();
+							});
+						}
+					}
+					window.addEventListener('scroll', onRevealScroll, { passive: true });
+					window.addEventListener('resize', onRevealScroll, { passive: true });
 				} catch (err) {
 					document.documentElement.classList.remove('nl-anim-ready');
 					revealAll();

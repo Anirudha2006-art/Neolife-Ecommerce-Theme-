@@ -380,10 +380,13 @@ $nl_has_ml      = function_exists( 'neolife_has_multilingual' ) && neolife_has_m
 								$nl_pid       = $nl_prod->get_id();
 								$nl_plink     = (string) get_permalink( $nl_pid );
 								$nl_img_id    = $nl_prod->get_image_id();
-								$nl_main_img  = $nl_img_id ? (string) wp_get_attachment_image_url( $nl_img_id, 'neolife-square' ) : wc_placeholder_img_src( 'woocommerce_thumbnail' );
-								$nl_gal_ids   = $nl_prod->get_gallery_image_ids();
-								$nl_hover_img = ( ! empty( $nl_gal_ids ) && (bool) get_theme_mod( 'nl_card_hover_image', true ) )
-									? (string) wp_get_attachment_image_url( (int) $nl_gal_ids[0], 'neolife-square' )
+								$nl_main_img  = function_exists( 'neolife_resolve_product_image_url' )
+									? neolife_resolve_product_image_url( $nl_prod, 'neolife-square' )
+									: ( $nl_img_id ? (string) wp_get_attachment_image_url( $nl_img_id, 'neolife-square' ) : wc_placeholder_img_src( 'woocommerce_thumbnail' ) );
+								$nl_hover_img = (bool) get_theme_mod( 'nl_card_hover_image', true )
+									? ( function_exists( 'neolife_resolve_product_hover_image_url' )
+										? neolife_resolve_product_hover_image_url( $nl_prod, 'neolife-square' )
+										: '' )
 									: '';
 								$nl_avg       = (float) $nl_prod->get_average_rating();
 								$nl_rev_count = (int) $nl_prod->get_review_count();

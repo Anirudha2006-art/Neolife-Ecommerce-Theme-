@@ -77,6 +77,215 @@ function neolife_wc_maybe_replace_breadcrumbs(): void {
 add_action( 'wp', 'neolife_wc_maybe_replace_breadcrumbs' );
 
 /**
+ * Map the 5 bundled Neolives medicine SKUs/names to their exact theme product photos.
+ *
+ * @return array<string, array{primary: string, hover: string}>
+ */
+function neolife_get_bundled_product_image_map(): array {
+	return [
+		'nl-0003'                    => [
+			'primary' => 'neopainil-big.jpg',
+			'hover'   => 'neopainil-big-brass.jpg',
+		],
+		'neopainil big'              => [
+			'primary' => 'neopainil-big.jpg',
+			'hover'   => 'neopainil-big-brass.jpg',
+		],
+		'nl-0188'                    => [
+			'primary' => 'neopainil-small.jpg',
+			'hover'   => 'neopainil-small-brass.jpg',
+		],
+		'neopainil small'            => [
+			'primary' => 'neopainil-small.jpg',
+			'hover'   => 'neopainil-small-brass.jpg',
+		],
+		'nl-0004'                    => [
+			'primary' => 'madhuniwarana-kwatha.jpg',
+			'hover'   => 'madhuniwarana-kwatha-brass.jpg',
+		],
+		'madhuniwarana kwatha'       => [
+			'primary' => 'madhuniwarana-kwatha.jpg',
+			'hover'   => 'madhuniwarana-kwatha-brass.jpg',
+		],
+		'nl-0005'                    => [
+			'primary' => 'vatahara-kashaya.jpg',
+			'hover'   => 'vatahara-kashaya-brass.jpg',
+		],
+		'vatahara kashaya'           => [
+			'primary' => 'vatahara-kashaya.jpg',
+			'hover'   => 'vatahara-kashaya-brass.jpg',
+		],
+		'nl-0006'                    => [
+			'primary' => 'neolife-joints-care-churna.jpg',
+			'hover'   => 'neolife-joints-care-churna-brass.jpg',
+		],
+		'neolife joints care churna' => [
+			'primary' => 'neolife-joints-care-churna.jpg',
+			'hover'   => 'neolife-joints-care-churna-brass.jpg',
+		],
+	];
+}
+
+/**
+ * Look up bundled primary/hover medicine photo filenames for a WooCommerce product.
+ *
+ * @return array{primary: string, hover: string}|null
+ */
+function neolife_match_bundled_product_images( WC_Product $product ): ?array {
+	$map = neolife_get_bundled_product_image_map();
+	$sku = strtolower( trim( $product->get_sku() ) );
+	if ( '' !== $sku && isset( $map[ $sku ] ) ) {
+		return $map[ $sku ];
+	}
+	$norm_name = preg_replace( '/\s+/', ' ', strtolower( trim( $product->get_name() ) ) ) ?? '';
+	if ( '' !== $norm_name && isset( $map[ $norm_name ] ) ) {
+		return $map[ $norm_name ];
+	}
+	return null;
+}
+
+/**
+ * Return a clean, unbranded Ayurvedic vessel fallback photo matching dosage form / category.
+ * Prevents WooCommerce's grey placeholder box on products awaiting custom photography.
+ */
+function neolife_get_product_form_fallback_url( WC_Product $product ): string {
+	$img_uri = trailingslashit( NEOLIFE_THEME_URI ) . 'assets/images/';
+	$form    = strtolower( trim( (string) get_post_meta( $product->get_id(), '_nl_dosage_form', true ) ) );
+	$name    = strtolower( trim( $product->get_name() ) );
+	$cats    = wc_get_product_category_list( $product->get_id(), ' ' );
+	$hay     = $form . ' ' . $name . ' ' . strtolower( wp_strip_all_tags( is_string( $cats ) ? $cats : '' ) );
+
+	if ( str_contains( $hay, 'oil' ) || str_contains( $hay, 'taila' ) || str_contains( $hay, 'thaila' ) ) {
+		return $img_uri . 'cat-taila.jpg';
+	}
+	if ( str_contains( $hay, 'capsule' ) || str_contains( $hay, 'tablet' ) || str_contains( $hay, 'vati' ) ) {
+		return $img_uri . 'cat-capsules.jpg';
+	}
+	if ( str_contains( $hay, 'churna' ) || str_contains( $hay, 'powder' ) || str_contains( $hay, 'tea' ) || str_contains( $hay, 'quatha' ) ) {
+		return $img_uri . 'cat-tea.jpg';
+	}
+	return $img_uri . 'cat-rasayana.jpg';
+}
+
+/**
+ * Resolve the best available product image URL:
+ * 1) Real WordPress Media Library Featured Image
+ * 2) Exact matching bundled medicine photo in assets/images/products/
+ * 3) Clean unbranded dosage-form Ayurvedic photo in assets/images/
+ */
+function neolife_resolve_product_image_url( WC_Product $product, string $size = 'woocommerce_thumbnail' ): string {
+	$img_id = (int) $product->get_image_id();
+	if ( $img_id > 0 ) {
+		$url = wp_get_attachment_image_url( $img_id, $size );
+		if ( is_string( $url ) && '' !== $url ) {
+			return $url;
+		}
+	}
+
+	$bundled = neolife_match_bundled_product_images( $product );
+	if ( null !== $bundled && is_readable( NEOLIFE_THEME_DIR . '/assets/images/products/' . $bundled['primary'] ) ) {
+		return trailingslashit( NEOLIFE_THEME_URI ) . 'assets/images/products/' . $bundled['primary'];
+	}
+
+	return neolife_get_product_form_fallback_url( $product );
+}
+
+/**
+ * Resolve secondary hover image URL from WooCommerce gallery or bundled -brass.jpg photo.
+ */
+function neolife_resolve_product_hover_image_url( WC_Product $product, string $size = 'woocommerce_thumbnail' ): string {
+	$gallery_ids = $product->get_gallery_image_ids();
+	if ( ! empty( $gallery_ids ) ) {
+		$secondary_url = wp_get_attachment_image_url( (int) $gallery_ids[0], $size );
+		if ( is_string( $secondary_url ) && '' !== $secondary_url ) {
+			return $secondary_url;
+		}
+	}
+
+	$bundled = neolife_match_bundled_product_images( $product );
+	if ( null !== $bundled && is_readable( NEOLIFE_THEME_DIR . '/assets/images/products/' . $bundled['hover'] ) ) {
+		return trailingslashit( NEOLIFE_THEME_URI ) . 'assets/images/products/' . $bundled['hover'];
+	}
+
+	return '';
+}
+
+/**
+ * Use a clean unbranded Ayurvedic bottle photo anywhere WooCommerce requests a placeholder.
+ */
+function neolife_wc_placeholder_img_src( string $src ): string {
+	if ( is_readable( NEOLIFE_THEME_DIR . '/assets/images/cat-rasayana.jpg' ) ) {
+		return trailingslashit( NEOLIFE_THEME_URI ) . 'assets/images/cat-rasayana.jpg';
+	}
+	return $src;
+}
+add_filter( 'woocommerce_placeholder_img_src', 'neolife_wc_placeholder_img_src', 20 );
+
+/**
+ * Replace WooCommerce placeholder product <img> tags on Shop, Archives, Shortcodes,
+ * Cart, and Mini-Cart with the exact bundled medicine photo or dosage-form photo.
+ * Never overrides a product that already has a valid WordPress Media Library image.
+ *
+ * @param string               $image   HTML <img> output.
+ * @param WC_Product|null      $product Product instance.
+ * @param string               $size    Requested size.
+ * @param array<string, mixed> $attr    HTML attributes.
+ */
+function neolife_wc_product_get_image_fallback( string $image, $product, $size = 'woocommerce_thumbnail', $attr = [] ): string {
+	if ( ! $product instanceof WC_Product ) {
+		return $image;
+	}
+	$img_id = (int) $product->get_image_id();
+	if ( $img_id > 0 ) {
+		$existing_url = wp_get_attachment_image_url( $img_id, is_string( $size ) ? $size : 'woocommerce_thumbnail' );
+		if ( is_string( $existing_url ) && '' !== $existing_url ) {
+			return $image;
+		}
+	}
+
+	$resolved_url = neolife_resolve_product_image_url( $product, is_string( $size ) ? $size : 'woocommerce_thumbnail' );
+	$class        = 'attachment-' . ( is_string( $size ) ? $size : 'woocommerce_thumbnail' ) . ' size-' . ( is_string( $size ) ? $size : 'woocommerce_thumbnail' ) . ' wp-post-image nl-fallback-product-img';
+	if ( is_array( $attr ) && ! empty( $attr['class'] ) ) {
+		$class .= ' ' . (string) $attr['class'];
+	}
+	$alt = ( is_array( $attr ) && isset( $attr['alt'] ) ) ? (string) $attr['alt'] : $product->get_name();
+
+	return sprintf(
+		'<img src="%s" alt="%s" class="%s" width="600" height="600" loading="lazy" decoding="async" />',
+		esc_url( $resolved_url ),
+		esc_attr( $alt ),
+		esc_attr( trim( $class ) )
+	);
+}
+add_filter( 'woocommerce_product_get_image', 'neolife_wc_product_get_image_fallback', 20, 4 );
+
+/**
+ * Ensure Single Product Pages display the matching bundled medicine photo or clean
+ * dosage-form vessel photo when no Media Library featured image is attached yet.
+ */
+function neolife_wc_single_product_image_fallback( string $html, $post_thumbnail_id ): string {
+	if ( (int) $post_thumbnail_id > 0 ) {
+		$existing_url = wp_get_attachment_image_url( (int) $post_thumbnail_id, 'woocommerce_single' );
+		if ( is_string( $existing_url ) && '' !== $existing_url ) {
+			return $html;
+		}
+	}
+
+	global $product;
+	if ( ! $product instanceof WC_Product ) {
+		return $html;
+	}
+
+	$resolved_url = neolife_resolve_product_image_url( $product, 'woocommerce_single' );
+	return sprintf(
+		'<div class="woocommerce-product-gallery__image woocommerce-product-gallery__image--placeholder"><img src="%s" alt="%s" class="wp-post-image nl-fallback-product-img" width="800" height="800" decoding="async" /></div>',
+		esc_url( $resolved_url ),
+		esc_attr( $product->get_name() )
+	);
+}
+add_filter( 'woocommerce_single_product_image_thumbnail_html', 'neolife_wc_single_product_image_fallback', 20, 2 );
+
+/**
  * Render secondary gallery hover image inside WooCommerce loop product cards.
  */
 function neolife_wc_loop_secondary_image(): void {
@@ -87,15 +296,11 @@ function neolife_wc_loop_secondary_image(): void {
 	if ( ! $product instanceof WC_Product ) {
 		return;
 	}
-	$gallery_ids = $product->get_gallery_image_ids();
-	if ( empty( $gallery_ids ) ) {
+	$secondary_url = neolife_resolve_product_hover_image_url( $product, 'woocommerce_thumbnail' );
+	if ( '' === $secondary_url ) {
 		return;
 	}
-	$secondary_url = wp_get_attachment_image_url( (int) $gallery_ids[0], 'woocommerce_thumbnail' );
-	if ( ! $secondary_url ) {
-		return;
-	}
-	echo '<img src="' . esc_url( (string) $secondary_url ) . '" alt="" aria-hidden="true" class="nl-loop-hover-img" loading="lazy">';
+	echo '<img src="' . esc_url( $secondary_url ) . '" alt="" aria-hidden="true" class="nl-loop-hover-img" loading="lazy">';
 }
 add_action( 'woocommerce_before_shop_loop_item_title', 'neolife_wc_loop_secondary_image', 11 );
 
@@ -391,8 +596,7 @@ function neolife_wc_sticky_mobile_pdp_bar(): void {
 	if ( ! $product instanceof WC_Product || ! $product->is_purchasable() ) {
 		return;
 	}
-	$img_id  = $product->get_image_id();
-	$img_url = $img_id ? (string) wp_get_attachment_image_url( $img_id, 'thumbnail' ) : wc_placeholder_img_src( 'thumbnail' );
+	$img_url = neolife_resolve_product_image_url( $product, 'thumbnail' );
 	?>
 	<div class="nl-mobile-pdp-bar" data-nl-sticky-pdp aria-label="<?php esc_attr_e( 'Quick purchase bar', 'neolife-ayurveda' ); ?>">
 		<div class="nl-mobile-pdp-bar__info">

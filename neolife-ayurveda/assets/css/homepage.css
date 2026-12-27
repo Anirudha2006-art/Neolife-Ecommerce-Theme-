@@ -184,12 +184,13 @@
 
 .nl-hp-hero__rule {
 	height: 2px;
-	width: 84px;
+	width: 96px;
 	border-radius: 999px;
-	background: linear-gradient(90deg, var(--nl-gold) 0%, var(--nl-mint-glow) 60%, transparent 100%);
+	background: linear-gradient(90deg, var(--nl-gold) 0%, var(--nl-mint-glow) 50%, var(--nl-gold) 100%);
+	background-size: 200% 100%;
 	transform-origin: left center;
-	animation: nlHeroRuleDraw 780ms var(--nl-spring) 260ms both;
-	will-change: transform, opacity;
+	animation: nlHeroRuleDraw 780ms var(--nl-spring) 220ms both, nlShimmerRule 6s linear 1s infinite;
+	will-change: transform, opacity, background-position;
 }
 
 .nl-hp-hero__media-frame::after {
@@ -224,12 +225,10 @@
 	will-change: transform;
 }
 
-.nl-hp-hero__copy > *:nth-child(1) { animation: nlHeroFadeRise 720ms var(--nl-spring) 40ms both; }
-.nl-hp-hero__copy > *:nth-child(2) { animation: nlHeroTitleGlide 880ms var(--nl-spring) 140ms both; }
-.nl-hp-hero__copy > *:nth-child(3) { animation: nlHeroRuleDraw 760ms var(--nl-spring) 260ms both; }
-.nl-hp-hero__copy > *:nth-child(4) { animation: nlHeroFadeRise 760ms var(--nl-spring) 330ms both; }
-.nl-hp-hero__copy > *:nth-child(5) { animation: nlHeroFadeRise 760ms var(--nl-spring) 440ms both; }
-.nl-hp-hero__copy > *:nth-child(6) { animation: nlHeroFadeRise 760ms var(--nl-spring) 540ms both; }
+.nl-hp-hero__media {
+	animation: nlHeroMediaFloat 8s ease-in-out 1.1s infinite;
+	will-change: transform;
+}
 
 @keyframes nlBotanicalBgPan {
 	0% { transform: scale(1.14) translate3d(-2.5%, -1.5%, 0); }
@@ -1654,6 +1653,15 @@ html[data-nl-lang="kn"] .nl-hp-hero__kicker {
 	}
 }
 
+@keyframes nlHeroMediaFloat {
+	0%, 100% {
+		transform: translate3d(0, 0, 0);
+	}
+	50% {
+		transform: translate3d(0, -10px, 0);
+	}
+}
+
 /* Hero copy glides in Left → Right; hero media enters Right → Left; marquee drops from Top */
 .nl-hp-hero__copy > * {
 	animation: nlSlideFromLeft 820ms var(--nl-spring) both;
@@ -1663,6 +1671,7 @@ html[data-nl-lang="kn"] .nl-hp-hero__kicker {
 .nl-hp-hero__copy > *:nth-child(3) { animation-delay: 195ms; }
 .nl-hp-hero__copy > *:nth-child(4) { animation-delay: 290ms; }
 .nl-hp-hero__copy > *:nth-child(5) { animation-delay: 385ms; }
+.nl-hp-hero__copy > *:nth-child(6) { animation-delay: 480ms; }
 
 .nl-hp-hero__media-frame {
 	animation: nlSlideFromRight 920ms var(--nl-spring) 140ms both;

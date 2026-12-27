@@ -140,7 +140,9 @@ function neolife_ajax_live_search(): void {
 		}
 
 		$img_id    = $product->get_image_id();
-		$img_url   = $img_id ? (string) wp_get_attachment_image_url( $img_id, 'thumbnail' ) : wc_placeholder_img_src( 'thumbnail' );
+		$img_url   = function_exists( 'neolife_resolve_product_image_url' )
+			? neolife_resolve_product_image_url( $product, 'thumbnail' )
+			: ( $img_id ? (string) wp_get_attachment_image_url( $img_id, 'thumbnail' ) : wc_placeholder_img_src( 'thumbnail' ) );
 		$terms     = wp_get_post_terms( $product_id, 'product_cat', [ 'fields' => 'names' ] );
 		$cat_label = ( ! is_wp_error( $terms ) && ! empty( $terms ) ) ? (string) $terms[0] : '';
 
@@ -198,7 +200,9 @@ function neolife_ajax_quick_view(): void {
 	}
 
 	$img_id      = $product->get_image_id();
-	$img_url     = $img_id ? (string) wp_get_attachment_image_url( $img_id, 'woocommerce_single' ) : wc_placeholder_img_src( 'woocommerce_single' );
+	$img_url     = function_exists( 'neolife_resolve_product_image_url' )
+		? neolife_resolve_product_image_url( $product, 'woocommerce_single' )
+		: ( $img_id ? (string) wp_get_attachment_image_url( $img_id, 'woocommerce_single' ) : wc_placeholder_img_src( 'woocommerce_single' ) );
 	$permalink   = (string) get_permalink( $product_id );
 	$cat_names   = wc_get_product_category_list( $product_id, ', ' );
 	$rating_avg  = (float) $product->get_average_rating();

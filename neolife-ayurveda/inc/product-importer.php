@@ -475,7 +475,7 @@ function neolife_ajax_import_csv_batch(): void {
 	}
 
 	$offset     = isset( $_POST['offset'] ) ? max( 0, absint( $_POST['offset'] ) ) : 0;
-	$batch_size = isset( $_POST['batch_size'] ) ? min( 50, max( 5, absint( $_POST['batch_size'] ) ) ) : 25;
+	$batch_size = isset( $_POST['batch_size'] ) ? min( 25, max( 1, absint( $_POST['batch_size'] ) ) ) : 4;
 
 	$all_rows = neolife_read_bundled_csv_rows();
 	$total    = count( $all_rows );
@@ -576,7 +576,7 @@ function neolife_render_csv_importer_page(): void {
 			<div class="card" style="max-width:none;padding:20px;margin:0;">
 				<h2 style="margin-top:0;"><?php esc_html_e( 'Option 1 — One-Click Batch Import (Recommended)', 'neolife-ayurveda' ); ?></h2>
 				<p class="description">
-					<?php esc_html_e( 'Imports 25 products per batch directly into WooCommerce. Matching SKUs are safely updated instead of creating duplicates.', 'neolife-ayurveda' ); ?>
+					<?php esc_html_e( 'Imports 4 products per batch directly into WooCommerce (including Media Library photo sync) so shared hosting never times out. Matching SKUs are safely updated instead of creating duplicates.', 'neolife-ayurveda' ); ?>
 				</p>
 
 				<?php if ( ! empty( $type_summary ) ) : ?>
@@ -698,7 +698,7 @@ function neolife_render_csv_importer_page(): void {
 			fd.append('action', 'neolife_import_csv_batch');
 			fd.append('nonce', nonce);
 			fd.append('offset', String(offset));
-			fd.append('batch_size', '25');
+			fd.append('batch_size', '4');
 
 			fetch(ajaxUrl, { method: 'POST', credentials: 'same-origin', body: fd })
 				.then(function(r) { return r.json(); })
