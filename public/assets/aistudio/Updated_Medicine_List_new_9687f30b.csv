@@ -1,0 +1,602 @@
+Product Name,Price,Net Qty,Weight,Expiry Date,Dosage Form,Type,Manufacturer Name
+Neodia Kashayam,450,500 ml,0.56,04/30/2029,Kashayam,Patent,Neolives
+Neoliv ,540,500 ml,0.6,04/30/2029,Syrup,Patent,Neolives
+NeoPainil Big,690,60 pc,0.07,04/30/2029,Capsule,Patent,Neolives
+Madhuniwarana Kwatha,200,200 ml,0.22,,Kashayam,Folklore,Neolives
+Vatahara Kashaya,200,200 ml,0.23,,Kashayam,Folklore,Neolives
+Neolife Joints Care Churna,500,200 g,0.2,,Churna,Folklore,Neolives
+Madhumeha Nivarana Churna,250,100 g,0.1,,Churna,Folklore,Neolives
+Charmavyadi Churna,300,50 g,0.06,,Churna,Folklore,Neolives
+Mulvyadi Churna,500,100 g,0.11,,Churna,Folklore,Neolives
+Weight Loss Churna,300,100 g,0.9,,Churna,Folklore,Neolives
+Neolife Swasafree,200,200 ml,0.24,,Kashayam,Folklore,Neolives
+Heartogen Plus Tablets,291,60 pc,0.15,,Tablets,Patent,Muniyal
+Heartogen Tablets,282,60 pc,0.15,,Tablets,Patent,Muniyal
+Herbadict Tablets,258,60 pc,0.15,,Tablets,Patent,Muniyal
+Herbotrim Tablets,282,60 pc,0.15,,Tablets,Patent,Muniyal
+Insol-N Tablets,240,60 pc,0.15,,Tablets,Patent,Muniyal
+Koshta Shuddi Tablets,193,60 pc,0.15,,Tablets,Patent,Muniyal
+Munaacid Tablets,155,60 pc,0.15,,Tablets,Patent,Muniyal
+Munayana Keshadi Vati Tablets,195,60 pc,0.15,,Tablets,Patent,Muniyal
+Muneks Tablets,332,60 pc,0.15,,Tablets,Patent,Muniyal
+Munibeyotic Plus Tablets,275,60 pc,0.15,,Tablets,Patent,Muniyal
+Munibeyotic Tablets,254,60 pc,0.15,,Tablets,Patent,Muniyal
+Munident Tablets,155,60 pc,0.15,,Tablets,Patent,Muniyal
+Muniheal Oil,155,50 ml,0.06,,Oil,Patent,Muniyal
+Muniliv Plus Tablets,260,60 pc,0.15,,Tablets,Patent,Muniyal
+Muniliv Tablets,118,60 pc,0.15,,Tablets,Patent,Muniyal
+Muniojus  Tablets,540,60 pc,0.15,,Tablets,Patent,Muniyal
+Munipayn Oil,160,50 ml,0.06,,Oil,Patent,Muniyal
+Munipayn Tablets,220,60 pc,0.15,,Tablets,Patent,Muniyal
+Munipile Oil,179,50 ml,0.06,,Oil ,Patent,Muniyal
+Munipile Tablets,183,60 pc,0.15,,Tablets,Patent,Muniyal
+Muniprabhaa Plus  Tablets,291,60 pc,0.15,,Tablets,Patent,Muniyal
+Muniprabhaa Tablets,249,60 pc,0.15,,Tablets,Patent,Muniyal
+Muniprajna Tablets,315,60 pc,0.15,,Tablets,Patent,Muniyal
+Munistamine Plus Syrup,141,100 ml,0.12,,Syrup,Patent,Muniyal
+MunistamineTablets,169,60 pc,0.15,,Tablets,Patent,Muniyal
+Munithyrone Tablets,240,60 pc,0.15,,Tablets,Patent,Muniyal
+Soubhaaya Kalpa Tablets ,169,60 pc,0.15,,Tablets,Patent,Muniyal
+Tribhuvana Shekara Rasa,131,60 pc,0.15,,Tablets,Classical,Muniyal
+Tvakshuddhi,188,60 pc,0.15,,Tablets,Patent,Muniyal
+Vibheetaki,118,60 pc,0.15,,Tablets,Patent,Muniyal
+Zipitrit Cream ,140,30 g,0.035,,Cream,Patent,MN Pharmaceuticals
+Zipitrit Capsule,80, 10 pc,0.07,,Capsule,Patent,MN Pharmaceuticals
+Tosebb SF Cough Syrup,125,100 ml,0.12,,Syrup,Patent,MN Pharmaceuticals
+Tosebb Cough Syrup,110,100 ml,0.12,,Syrup,Patent,MN Pharmaceuticals
+Sirena Bhringha Hair Oil,285,100 ml ,0.12,,Oil,Patent,MN Pharmaceuticals
+Sirena Shampoo,150,100 ml ,0.12,,Shampoo,Patent,MN Pharmaceuticals
+Myntacid Syrup ,185,200 ml,0.23,,Syrup,Patent,MN Pharmaceuticals
+MN T-C Tablets,130,15 pc,0.07,,Tablets,Patent,MN Pharmaceuticals
+MN DIBO Tablets,150,15 pc,0.07,,Tablets,Patent,MN Pharmaceuticals
+Matryfresh Toothpaste - Sensitive Teeth,120,100 g,0.11,,Paste,Patent,MN Pharmaceuticals
+Tulsi Arka,100,200 ml,0.235,,Liquid,Panchagavya,Punyakoti
+Gou Arka,50,200 ml,0.23,,Liquid,Panchagavya,Punyakoti
+Panchagavya Sanjevini,1999,500 ml,0.5,,Liquid,Panchagavya,Punyakoti
+Haridra Arka ,100,200 ml,0.23,,Liquid,Panchagavya,Punyakoti
+Ansocur +,410,60 pc,0.07,04/30/2029,Capsule,Panchagavya,Swaarnim 
+Diashield Capsule,816,500 mg,0.05,03/04/2027,Capsule,Panchagavya,Nutrisukam
+Gosukanthi Soap,60,100 g,0.105,02/01/2028,Capsule,Panchagavya,Punyakoti
+Panchagavya Vatahara Tablets,120,60 pc,0.05,,Tablets,Panchagavya,Punyakoti
+Brantone + ,410,60 pc,0.065,01/01/2029,Capsule,Panchagavya,Swaarnim 
+GoCarbon Soap,60,100 g,0.1,02/01/2027,Soap,Panchagavya,Punyakoti
+Go Maya Soap,60,100 g,0.1,02/01/2027,Soap,Panchagavya,Punyakoti
+Gasoshield Capsule,816,500 mg,0.045,01/28/2027,Capsule,Panchagavya,Nutrisukam
+Panchagavya Ghritha,200,50 g,0.15,03/01/2028,Liquid,Panchagavya,Ma Gou Products
+Panchagavya Rasayana,1999,500 ml,0.5,,Kashayam,Panchagavya,Punyakoti
+Danta Manjanam,55,50 g,0.06,,Powder,Panchagavya,Punyakoti
+Panchagavya Amrutha,800,500 ml,0.54,,Kashayam,Panchagavya,Punyakoti
+Hingvati Jeenamruta Capsule,50,50 g,0.02,,Capsule,Panchagavya,Punyakoti
+Panchanamruta Churna,100,50 g,0.08,,Churna,Panchagavya,Punyakoti
+Urosil +,410,60 pc,0.07,02/01/2028,Capsule,Panchagavya,Swaarnim 
+Triguniasav Syrup,200,450 ml,0.5,04/01/2033,Syrup,Patent,Jamna Herbal Research
+Vitaguard Syrup,285,450 ml,0.565,05/01/2026,Syrup,Patent,Satyam Helthcare
+Madiphala Rasayna,150,200 ml,0.29,,Arishta,Classical,
+Ashokarishta,140,400 ml,0.5,01/01/2030,Arishta,Classical,Disha Ayurveda
+Adhyakalpa,100,200 ml,0.24,,Arishta,Patent,KiHS Pharmaceutical
+Udarasudha,180,450 ml,0.5,,Arishta,Patent,Santhigir Ayurvedha
+Saraswa Tharishtam ,200,200 ml,0.25,,Arishta,Classical,
+Mustakarishta,102,450 ml,0.75,,Arishta,Classical,Dabur
+Ushirasava,145,450 ml,0.75,,Arishta,Classical,Dabur
+Vidangarishta,113,450 ml,0.75,,Arishta,Classical,Dabur
+Maharasanadi Kwath,122,450 ml,0.75,,Arishta,Classical,Dabur
+Ashwagandharista,103,450 ml,0.75,,Arishta,Classical,Dabur
+Ashwagandharista,200,500 ml,0.6,,Arishta,Classical,
+Amritarishta,150,450 ml,0.52,07/01/2031,Arishta,Classical,VYAS Pharmaceuticals
+Kutajarista,130,450 ml,0.5,11/01/2031,Arishta,Classical,SDM Pharmacy
+Kutajarista,118,450 ml,0.75,,Arishta,Classical,Dabur
+Dashmulamritha,260,450 ml,0.75,01/01/2031,Syrup,Classical,Siddhaya
+Khadirarishta ,112,450 ml,0.75,,Syrup,Classical,Dabur
+Abhyarishta ,107,450 ml,0.75,,Syrup,Classical,Dabur
+Balarishta,113,450 ml,0.74,,Syrup,Classical,Dabur
+Ashokarishta,128,450 ml,0.78,04/01/2028,Syrup,Classical,Virgo UAP Pharma
+Kumaryasavam,110,450 ml,0.5,01/01/2028,Syrup,Classical,Vidyaratnam 
+Abhayarishta,140,450 ml,0.6,05/01/2031,Syrup,Classical,SDM Pharmacy
+Kumari Asava,151,450 ml,0.51,02/01/2031,Syrup,Classical,New Bhuvanedra Ayurvedic Pharmacy
+Kumaryasava,116,450 ml,0.75,,Syrup,Classical,Dabur
+Hyponidd-DM ,300,60 pc,0.105,05/01/2029,Capsule,Patent,Charak Pharma
+Abhayarishtam,100,450 ml,0.47,12/01/2026,Kashayam,Classical,Veda Ayurveda
+Manasa,225,450 ml,0.53,04/01/2036,Kashayam,Patent,Anchan Ayurveda
+Rasayanarishta,190,500 ml,0.415,12/01/2029,Kashayam,Patent,Disha Ayurveda
+Naleekerasava,170,450 ml,0.6,01/01/2027,Kashayam,Patent,Veda Ayurveda
+Madhusnuhyadi,350,450 ml,0.51,10/01/2027,Kashayam,Patent,Disha Ayurveda
+Kushmandasava,190,400 ml,0.435,09/01/2029,Kashayam,Classical,Disha Ayurveda
+Kalamegha,100,200 ml,0.21,,Kashayam,Classical,Neolives
+Neolife Chaitanya,150,200 ml,0.21,,Kashayam,Patent,Neolives
+Migrakot Tablet,47,10 pc,0.02,08/01/2027,Tablets,Patent,Kottakal
+Haemnoll Tablet,70,10 pc,0.01,11/01/2026,Tablets,Patent,Alopa Herbal Healthcare
+Aipro Tablet,110,10 pc,0.01,10/01/2028,Tablets,Patent,JRKs Research
+Psorantal Nano Tablet,330,30 pc,0.04,03/01/2027,Tablets,Patent,Pentacare Ayurpharma
+Tonsari Tablet,55,10 pc,0.01,03/01/2027,Tablets,Patent,BPRL sugar
+Anuloma DS Tablet,63,10 pc,0.01,04/01/2028,Tablets,Patent,BPRL sugar
+Stomatab Tablet,60,10 pc,0.01,11/01/2027,Tablets,Patent,BPRL sugar
+Prosteez Tablet,163,20 pc,0.01,05/01/2028,Tablets,Patent,Charak Pharma
+Inhalade,95,5 ml,0.1,07/01/2027,Drops,Patent,Meridian Enterprice
+Kamarest,135,5 ml,0.1,04/01/2026,Roll On,Patent,Meridian Enterprice
+Flexy Liniment,225,100 ml,0.12,07/01/2029,Liquid,Patent,Shri Guru Ayurvedic
+Rilistiff,165,50 ml,0.07,01/01/2027,Roll On,Patent,Meridian Enterprice
+Pain Spray ,140,60 ml,0.07,11/01/2028,Spray,Patent,Kottakal
+Arthorub ,84,30 ml,0.04,01/01/2029,Liquid,Patent,AVN Ayurveda
+PD Nasal Drop,210,5 ml,0.01,08/01/2028,Drops,Patent,Vemsa Biotech Pvt Ltd
+Hiranya Praash,950,5 ml,0.02,11/01/2028,Drops,Patent,Muniyal
+Thyrol Drops,159,30 ml,0.08,06/01/2030,Drops,Patent,Allen Laboratories
+Clearstone Drops,169,30 ml,0.09,09/01/2030,Drops,Patent,SBL Pvt Ltd
+Respvem Oral Spray,75,5 ml,0.015,09/01/2028,Spray,Patent,Vemsa Biotech Pvt Ltd
+Rhinagra Nasal Spray,199,15 ml,0.035,08/01/2027,Spray,Patent,Revinto
+Punyakoti Ayur ghee,120,15 ml,0.02,01/01/2028,Liquid,Patent,Punyakoti
+Wright Oil,250,100 ml,0.115,05/01/2027,Oil,Patent,Amrita Drugs
+Nasomist,65,20 ml,0.03,10/01/2027,Liquid,Patent,Meridian Enterprice
+Dologran,50,10 ml,0.015,12/01/2026,Roll On,Patent,Ayurchem Products
+Target ,100,4.5 ml,0.01,01/01/2028,Liquid,Patent,Vedagiri Pharma
+Anu Taila,100,10 ml ,0.015,05/01/2029,Oil,Classical,IMIS Pharma
+Anatarth,132,50 ml,0.055,07/01/2028,Liquid,Patent,Milleneum
+Dibonil,135,30 ml,0.09,06/01/2028,Drops,Patent,SBL Pvt Ltd
+Ashwagandha Taila,400,10 ml,0.02,04/01/2028,Oil,Classical,Jajjman Pharma
+Remigin Nasal Drop,77,15 ml,0.02,01/01/2028,Drops,Patent,BPRL sugar
+Relarovem,145,3 ml ,0.01,04/01/2028,Drops,Patent,Vemsa Biotech Pvt Ltd
+Shadbindu Taila,150,15 ml,0.02,,Drops,Classical,
+Prostinex ,300,30 pc,0.04,12/01/2027,Tablets,Patent,Jaffman Pharma
+Vita Life,250,30 pc,0.05,11/01/2026,Tablets,Patent,L Amar
+Colbate KX700,56,10 pc,0.01,11/01/2030,Tablets,Patent,Sreedhareeyam
+Mehasree,39,10 pc,0.01,12/01/2029,Tablets,Patent,Sreedhareeyam
+Dhanadarasnadi,59,10 pc ,0.01,04/01/2030,Tablets,Patent,Sreedhareeyam
+Boniheal,195,20 pc,0.04,01/01/2029,Tablets,Patent,Aimil Pharma
+Eyedoc drops,435,15 ml,0.03,02/01/2028,Drops,Patent,Ascle plus
+BioFemi 500 SE,404,30 pc,0.035,08/01/2028,Tablets,Patent,Sreedhareeyam
+Akshabeejadi,69,10 pc,0.01,12/01/2029,Tablets,Patent,Sreedhareeyam
+EyePlus,108,10 ml,0.02,07/01/2029,Drops,Patent,Sreedhareeyam
+Esnojith,62,10 pc,0.01,11/01/2029,Capsule,Patent,Sreedhareeyam
+Hriswa,69,10 pc,0.01,01/01/2030,Capsule,Patent,Sreedhareeyam
+Sankhavati,210,10 pc,0.12,07/01/2028,Capsule,Patent,Sreedhareeyam
+Vimalanjanam,85,10 ml,0.02,11/01/2026,Drops,Patent,Sreedhareeyam
+Cardocure,244,60 pc,0.03,05/01/2029,Capsule,Patent,Sreedhareeyam
+Sapthamruthaloham,178,60 pc,0.025,01/01/2028,Capsule,Patent,Sreedhareeyam
+Boneset,390,30 pc,0.045,04/01/2027,Capsule,Patent,Sbherabals
+Myostaal SB,182,30 pc,0.04,11/01/2029,Capsule,Patent,OM Pharma
+Biocid 500 SE,352,30 pc,0.04,08/01/2028,Capsule,Patent,Sreedhareeyam
+Bioshield 500 SE,422,30 pc,0.035,10/01/2028,Capsule,Patent,Sreedhareeyam
+BioLerge 500 SE,390,30 pc,0.035,03/01/2029,Capsule,Patent,Sreedhareeyam
+Bioflam 500 SE,483,30 pc,0.035,01/01/2029,Capsule,Patent,Sreedhareeyam
+Nerroact Cream,525,100 g,0.105,08/01/2026,Cream,Patent,Sbherabals
+Neonara,130,10 pc,0.01,11/01/2026,Capsule,Patent,Neo Prakruti
+Opticart,137,10 pc,0.015,05/01/2029,Capsule,Patent,Plant Herbs Life
+Inergy,87,6 oc,0.01,06/01/2028,Capsule,Patent,Plant Herbs Life
+SB-PRIM 1000,150,10 pc,0.025,08/01/2028,Capsule,Patent,Sbherabals
+Jointraz,185,10 pc,0.02,06/01/2027,Capsule,Patent,Kaansla
+Cartwin,130,10 pc,0.02,04/01/2029,Capsule,Patent,Sbherabals
+SP Nekaart,130,10 pc,0.02,04/01/2029,Capsule,Patent,Sbherabals
+Nervoact,117,10 pc,0.025,09/01/2028,Capsule,Patent,Sbherabals
+Heelset,120,10 pc,0.025,02/01/2028,Capsule,Patent,Sbherabals
+Cervicaa,130,10 pc,0.025,04/01/2029,Capsule,Patent,Sbherabals
+INSPAS-OS,143,10 pc,0.025,01/01/2028,Capsule,Patent,IB Inter Pharma
+Sciavin,253,30 pc,0.065,09/01/2028,Capsule,Patent,Sbherabals
+A-Zopax,85,15 pc,0.04,06/01/2027,Capsule,Patent,Par healthcare
+Shankar's APD,160,100 ml,0.13,08/01/2024,Syrup,Patent,Shankar Pharma
+Vempro + ,360,18 g,0.03,08/01/2028,Powder,Patent,Vemsa Biotech Pvt Ltd
+R. Fort,230,500 ml,0.555,,,Patent,
+Laxaim Powder,112,100 g,0.13,10/01/2027,Powder,Patent,Aim Well Pharma
+Ashwas Inhaler,45,1,0.01,01/01/2029,Inhaler,Patent,Kottakal
+IBS Set,360,30 pc,0.05,,Capsule,Patent,Sbherabals
+Verafin,130,10 pc,0.01,10/01/2028,Capsule,Patent,Vedas Pharma
+Trip Caps,55,10 pc,0.01,07/01/2026,Capsule,Patent,
+Acidact,47,10 pc,0.01,07/01/2028,Capsule,Patent,Vaidhyaratnam
+Fastract Tablet,150,30 pc,0.01,,Capsule,Patent,Derman
+Caprolax,94,10 pc,0.01,05/01/2029,Capsule,Patent,Capro Labs
+Vasulax,65,10 pc,0.01,04/01/2028,Capsule,Patent,vasu Healthcare
+Neolife Joint Cure Oil,200,100 ml,0.12,,Oil,Folklore,Neolives
+Yogaraj Guggulu Special,350,30 pc,0.065,,Capsule,Classical,Amrutha Dushada
+Green Plus,350,30 pc,0.025,,Capsule,Patent,Amrutha Dushada
+NeoPainil Small,350,30 pc,0.02,,Capsule,Patent,Neolives
+Panchagavya Gritha,250,30 ml,0.08,,Liquid,Panchagavya,Punyakoti
+Regain,206,200 g,0.235,11/01/2028,Powder,Patent,Four-s Lab
+Vidaryadi Lehyum,375,500 g,0.55,09/01/2028,Leha,Classical,Sitaram Ayurveda
+Chyawanprash Spl,230,500 g,0.54,10/01/2026,Leha,Patent,Baidyanath
+Maprona,250,200 g,0.26,04/01/2027,Powder,Patent,Vinmax Biotech
+Almozest SF,891,500 g,0.6,01/01/2028,Leha,Patent,Ayukalp UAP Pharma
+Narbal,369,200 g,0.26,01/01/2027,,Patent,NeoPrakrw
+Vajikarana Rasayana,495,300 g,0.35,02/01/2027,Powder,Patent,Chaitanya Ayur Formulations
+Chaitanya Rasayana,365,300 g,0.34,01/01/2027,Powder,Patent,Chaitanya Ayur Formulations
+SB Biotic ,95,10 pc,0.01,12/01/2026,,Patent,Sbherabals
+Shwasari Cough Remedy,118,200 ml,0.23,07/01/2035,Syrup,Patent,Anchan Ayurveda
+Coffetab Lozenges,75,10 pc,0.035,06/01/2027,Tablets,Patent,Meridian Enterprice
+Fifatrol,223,30 pc,0.04,12/01/2027,Tablets,Patent,Aimil Pharma
+Osheal,77,10 pc,0.01,02/01/2029,Tablets,Patent,Milleneum
+Alopagesic,65,10 pc,0.01,12/01/2026,Tablets,Patent,Alpo Herbal Healthcare
+Antarth Plus,156,10 pc,0.01,08/01/2028,Tablets,Patent,Milleneum
+Tulsi basak Plus,20,20 ml,0.03,10/01/2029,Syrup,Patent,The American Homoeo 
+Kafastha,125,75 g,0.1,05/01/2027,Powder,Patent,Omshree Sidha Pharma
+Amrutha A-S-3,400,500 ml,0.57,05/01/2030,Syrup,Patent,Amrutha Dushada
+Respikot ,64,10 pc,0.01,12/01/2026,Tablets,Patent,Vaidhyaratnam
+BP Care ,100,30 pc,0.015,,Tablets,Patent,
+Prontoban,450,30 pc,0.05,11/01/2027,Tablets,Patent,Meridian Enterprice
+Shwasmitra Awaleha,244,250 g,0.295,12/01/2028,Syrup,Patent,Jamna Herbal Research
+Jufex Forte,158,100 ml,0.155,10/01/2027,Syrup,Patent,Aimil Pharma
+Purekuf,80,100 ml,0.135,12/01/2026,Syrup,Patent,Vee Remedies
+Kasahara,225,200 ml,0.25,01/01/2029,Syrup,Patent,Dhanvantari Swasa Ayur
+Vaidhtus,72,100 ml,0.125,08/01/2027,Syrup,Patent,Herbovibe
+Sitopan,150,100 ml,0.125,02/01/2027,Syrup,Patent,DXN Clinic Pvt. Lmt.
+Stomatab Gel,108,20 g,0.03,12/01/2027,Gel,Patent,BPRL Sagar
+Dr. Reckeweg Diaglokon R40,270,22 ml,0.07,,,Patent,
+Epdermo Cream,123,30 g,0.045,12/01/2028,Cream,Patent,Capro Labs
+Femiplex,99,30 g,0.05,10/01/2027,Cream,Patent,Charak
+Satadhoutghritam,100,20 g,0.03,02/01/2027,Cream,Patent,Kottakkal
+Psorantol Nano,160,25 g,0.035,06/01/2027,Cream,Patent,Pentacrae Ayurpharma
+Akshun Ultra Gel,110,25 g,0.035,06/01/2027,Gel,Patent,Dr. JRK's research
+Mahatiktalepam,80,20 g,0.03,09/01/2028,Gel,Patent,Kottakkal
+Skinol Cream,175,25 g,0.035,02/01/2029,Cream,Patent,Pentacrae Ayurpharma
+Alacal Lotion,210,75 ml,0.1,09/01/2028,Lotion,Patent,Vasu Health care
+Elup Nano,165,25 g,0.03,04/01/2028,Cream,Patent,Pentacrae Ayurpharma
+Casitora Nano,160,25 g,0.03,09/01/2027,Cream,Patent,Pentacrae Ayurpharma
+Eczemed Nano,165,25 g,0.035,02/01/2027,Cream,Patent,Pentacrae Ayurpharma
+Vitilocare Nano,150,25 g,0.03,04/01/2028,Cream,Patent,Pentacrae Ayurpharma
+Pylapy,123,30 g,0.04,12/01/2028,Cream,Patent,Capro Labs
+Sparub,75,10 g,0.015,05/01/2028,Balm,Patent,Kairali
+Anokind,145,25 g,0.035,02/01/2027,Cream,Patent,Pentacrae Ayurpharma
+Purodil,167,20 g,0.025,04/01/2028,Gel,Patent,AIMIL
+Psorolin- B ,315,75 g,0.09,10/01/2027,Cream,Patent,Dr. JRK's research
+Pilozen,60,20g,0.03,11/01/2026,Cream,Patent,Zen Labs
+Amynity Drops,264,25 ml,0.09,10/01/2027,Drops,Patent,AIMIL
+Indra Taila,135,10 g,0.02,02/01/2029,Taila,Patent,
+Surya Prakash Oil,30,3 ml,0.02,04/01/2027,Taila,Patent,D M Patel Pharma
+Bactomino Ointment,110,25 g,0.035,07/01/2028,Cream,Patent,Vital Care
+Cutis Soap,120,75 g,0.08,06/01/2027,Soap,Patent,Vasu Health care
+Sang - Pure Bathbar,286,100 g,0.11,12/01/2026,Soap,Patent,Millennium Lyf Sciences
+Skifex Soap,190,75 g,0.085,04/01/2027,Soap,Patent,Jaffman
+Eveurpine Tar Soap,150,125 g,0.14,02/01/2028,Soap,Patent,Suraksha Pharma
+Gum Tone Gel,82,50 g,0.06,10/01/2028,Gel,Patent,Charak
+Fungase Cream,125,30 g,0.04,11/01/2028,Cream,Patent,L'Amar Natural
+Cutis Dusting Powder,135,100 g,0.13,06/01/2028,Powder,Patent,Vasu Health care
+Nalpamaradi Keram Cream,320,50 g,0.06,05/01/2027,Cream,Patent,SNA Oushadasala
+Kottakkal Anti-Dandruff Shampoo,95,100 ml,0.12,06/01/2029,Shampoo,Patent,Kottakkal
+Kottakkal Hair Nourishing Shampoo,155,200 ml,0.225,09/01/2026,Shampoo,Patent,Kottakkal
+Lumina herbal Shampoo,250,100 ml,0.12,04/01/2026,Shampoo,Patent,Dr. JRK's research
+Bactimo Oil,159,50 ml,0.06,11/01/2028,Shampoo,Patent,Vital Care
+Psarolin Derma Skin Care,115,75 g,0.085,10/01/2028,Soap,Patent,Dr. JRK's research
+Krish-la,495,200 ml,0.245,12/01/2026,Shampoo,Patent,Jamni Pharameceuticals
+Hairrich herbal Shampoo ,162,200 ml,0.234,04/01/2026,Shampoo,Patent,Capro Labs
+Hair Nourishing Shampoo,85,100 ml,0.12,03/01/2028,Shampoo,Patent,Kottakkal
+Joules-24,162,6 pc,0.01,06/01/2027,Tablets,Patent,Planet Herbs
+BC 56 Cream,75,20 g,0.03,07/01/2028,Cream,Patent,L'Amar Natural
+Posex Forte,122,20 pc,0.02,08/01/2027,Tablets,Patent,Charak
+Endotone,195,20 pc,0.02,06/01/2028,Tablets,Patent,Charak
+Amycordial Forte,374,200 ml,0.295,,Syrup,Patent,AIMIL
+Gynorite Syrup,210,200 ml,0.285,02/01/2027,Syrup,Patent,Ari Health care
+Sang - Pure,236,200 ml,0.27,12/01/2029,Syrup,Patent,Millennium Lyf Sciences
+Gycon Uterine Tonic,120,200 ml,0.27,07/01/2026,Syrup,Patent,Green Remedies
+Gynakot,78,10 pc,0.01,03/01/2028,Tablets,Patent,Kottakkal
+Mensokot,71,10 pc,0.01,12/01/2028,Tablets,Patent,Kottakkal
+Haemostatic,179,20 pc,0.03,04/01/2027,Tablets,Patent,AIMIL
+Cyst Evit,60,10 pc,0.005,05/01/2028,Tablets,Patent,Jamni Pharameceuticals
+Ashotone,226,30 pc,0.025,03/01/2030,Tablets,Patent,Om Pharmaceuticals
+M2-tone,197,30 pc,0.02,11/01/2028,Tablets,Patent,Charak
+Senovila,210,30 pc,0.025,09/01/2026,Tablets,Patent,Solumiks
+Tonicad,800,500 ml,0.62,09/01/2027,Kashayam,Patent,Neolives
+Dia-Forte,400,60 pc,0.04,,Tablets,Patent,Zen Labs
+UT-Zen,200,30 pc,0.02,,Tablets,Patent,Zen Labs
+Branchozen,200,30 pc,0.02,,Tablets,Patent,Zen Labs
+Vitozen Capsules,300,30 pc,0.02,,Tablets,Patent,Zen Labs
+Stresszen Tablets,200,30 pc,0.02,,Tablets,Patent,Zen Labs
+Cardiozen,200,30 pc,0.02,,Tablets,Patent,Zen Labs
+GP-500 Capsule,200,30 pc,0.015,,Tablets,Patent,Zen Labs
+Acidozen Tablets,200,30 pc,0.02,,Tablets,Patent,Zen Labs
+Memcap,300,60 pc,0.035,,Tablets,Patent,
+Lukol,150,60 pc,0.04,,Tablets,Patent,
+Migracon,200,60 pc,0.03,,Tablets,Patent,Jamna Pharameceuticals
+Articon,200,60 pc,0.035,,Tablets,Patent,Jamna Pharameceuticals
+Vatantak Gold,500,20 pc,0.005,,Tablets,Patent,Jamna Pharameceuticals
+Hriday Shakti Gold,400,30 pc,0.005,,Tablets,Patent,Jamna Pharameceuticals
+Keshor Guggulu,100,30 pc,0.015,,Tablets,Patent,Jamna Pharameceuticals
+Triphala Guggulu,100,30 pc,0.015,,Tablets,Patent,Jamna Pharameceuticals
+Thyrocon,250,60 pc,0.02,,Tablets,Patent,Jamna Pharameceuticals
+Tonsicon Tablet,200,60 pc,0.03,,Tablets,Patent,Jamna Pharameceuticals
+Aciwin Tablet,100,30 pc,0.02,,Tablets,Patent,Satyam
+Stonill,300,60 pc,0.03,,Tablets,Patent,Jamna Pharameceuticals
+Arogyawardhini Gutika,100,60 pc,0.015,,Tablets,Patent,Satyam
+Liposat,300,60 pc,0.03,,Tablets,Patent,Green Remedies
+Renali,300,60 pc,0.04,,Tablets,Patent,Green Remedies
+Narayan Ras,200,60 pc,0.02,,Tablets,Patent,Dr. JRK's research
+D-Co-D Tablets,400,60 pc,0.04,,Tablets,Patent,
+Arshkeyt,250,60 pc,0.04,,Tablets,Patent,Om Pharmaceuticals
+Coligo,300,60 pc,0.035,,Tablets,Patent,Green Remedies
+Soubhaagya Kalpa,207,200 ml,0.305,,Syrup,Patent,Muniyal
+Grab,650,60 pc,0.035,,Tablets,Patent,Green Remedies
+Calcury,200,60 pc,0.04,,Tablets,Patent,Charak
+Spinner,500,60 pc,0.05,,Tablets,Patent,Green Remedies
+Shatawari,350,60 pc,0.035,,Tablets,Patent,WDPL
+Livomyn,150,60 pc,0.04,,Tablets,Patent,Charak
+Vyoshadi Vati,200,60 pc,0.03,,Tablets,Classical,Charak
+Neph-X,500,30 pc,0.03,,Tablets,Patent,Revinto
+Neuron,600,60 pc,0.035,,Tablets,Patent,Revinto
+Spynovin,400,30 pc,0.03,,Tablets,Patent,Revinto
+Flexofen,250,30 pc,0.03,,Tablets,Patent,Revinto
+Revirol,200,30 pc,0.03,,Tablets,Patent,Reveda
+Khadiradi Gutika,100,60 pc,0.02,,Tablets,Patent,Reveda
+Manasmitrta Vati,550,60 pc,0.035,,Tablets,Patent,
+Gro Kart- DS,400,30 pc,0.035,,Tablets,Patent,FOUR's Lab
+Arshopy,450,60 pc,0.06,,Tablets,Patent,Revinto
+Krush Tablets,200,30 pc,0.02,,Tablets,Patent,Revinto
+Arogya Vardhini Vati,100,30 pc,0.01,,Tablets,Patent,Reveda
+Guggulu Tiktaka Ghritham,250,30 pc,0.03,,Tablets,Patent,Reveda
+Chitrakadi Vati,200,60 pc,0.02,,Tablets,Patent,Reveda
+Shiva Gutika,200,60 pc,0.015,,Tablets,Patent,Reveda
+Dia-P,400,60 pc,0.06,,Tablets,Patent,Revinto
+D-Sora,350,30 pc,0.02,,Tablets,Patent,Revinto
+Nidram Capsules,300,30 pc,0.02,,Tablets,Patent,Revinto
+Palsynorm Capsule,500,60 pc,0.04,,Tablets,Patent,FOUR's Lab
+Stretch-S,350,30 pc,0.025,,Tablets,Patent,FOUR's Lab
+Stretch-Capsule,300,30 pc,0.015,,Tablets,Patent,FOUR's Lab
+Visora Capsule,250,30 pc,0.02,,Tablets,Patent,FOUR's Lab
+DiaFours,300,60 pc,0.06,,Tablets,Patent,FOUR's Lab
+Micon Gold,450,30 pc,0.015,,Tablets,Patent,Jamna Pharameceuticals
+Dhanwantharam,250,30 pc,0.02,,Tablets,Patent,Indian Pharmaceuticals
+Shatavari Capsules,200,60 pc,0.02,,Tablets,Patent,Jamna Pharameceuticals
+Shilajeet Capsule,200,30 pc,0.01,,Tablets,Patent,Jamna Pharameceuticals
+Hriday Shakti,300,30 pc,0.02,,Tablets,Patent,Jamna Pharameceuticals
+Vatantak Tablet,300,60 pc,0.03,,Tablets,Patent,Jamna Pharameceuticals
+Panchathikta Guggulu Gritha,200,30 pc,0.02,,Tablets,Classical,Indian Pharmaceuticals
+Ksheerabala Capsules,250,30 pc,0.02,,Tablets,Classical,Indian Pharmaceuticals
+D.B.N Tablets,300,60 pc,0.04,,Tablets,Patent,Indian Pharmaceuticals
+Neurozen Forte Tablets,600,60 pc,0.06,,Tablets,Patent,Zen Labs
+Utizen,200,30 pc,0.02,,Tablets,Patent,
+Beliv Tab,200,60 pc,0.03,,Tablets,Patent,BPRL Sagar
+Brochomed Nano Tab,350,30 pc,0.01,,Tablets,Patent,Pentacrae Ayurpharma
+Neuro Nano Tab,350,30 pc,0.015,,Tablets,Patent,Pentacrae Ayurpharma
+Infex Nano Tab,250,30 pc,0.01,,Tablets,Patent,Pentacrae Ayurpharma
+Gynopent Nano,300,30 pc,0.01,,Tablets,Patent,Pentacrae Ayurpharma
+Cholenorm Tab,250,30 pc,0.01,,Tablets,Patent,Pentacrae Ayurpharma
+Anokind Nano,200,30 pc,0.01,,Tablets,Patent,Pentacrae Ayurpharma
+Ovapent Nano,500,30 pc,0.02,,Tablets,Patent,Pentacrae Ayurpharma
+Amlapent Tab,150,30 pc,0.01,,Tablets,Patent,Pentacrae Ayurpharma
+Promengold Tab,600,30 pc,0.015,,Tablets,Patent,Pentacrae Ayurpharma
+Gandhak Rasayan,100,30 pc,0.01,,Tablets,Patent,Baidyanath
+Arogyawardhini Bati,200,60 pc,0.02,,Tablets,Patent,Baidyanath
+Sinhanad Guggulu,200,60 pc,0.02,,Tablets,Patent,Baidyanath
+Maha Manjistadi Kashayam Tab,250,30 pc,0.01,,Tablets,Patent,Chaitanya Ayur Formulation
+Guggulu Tiktam Kashayam Tab,250,30 pc,0.01,,Tablets,Patent,Chaitanya Ayur Formulation
+Punarnavadi Kashayam Tab,200,30 pc,0.01,,Tablets,Patent,Chaitanya Ayur Formulation
+Patola Katurohinayadi Tab,200,30 pc,0.01,,Tablets,Patent,Chaitanya Ayur Formulation
+Rasna Spataka Kashayam,250,30 pc,0.01,,Tablets,Patent,Chaitanya Ayur Formulation
+Maha Rasnadi Kashayam,250,30 pc,0.01,,Tablets,Patent,Chaitanya Ayur Formulation
+Salaki Capsule,300,60 pc,0.03,,Tablets,Patent,Vee Herbal Care
+MS Plus,150,60 pc,0.035,,Tablets,Patent,
+Yakshamantaka Vati,100,30 pc,0.01,,Tablets,Classical,
+Kanchanara Guggulu,150,30 pc,0.015,,Tablets,Classical,
+Yogendra Rasa,600,30 pc,0.005,,Tablets,Classical,
+Kamadugha Rasa,100,30 pc,0.005,,Tablets,Classical,
+Darmaneuron  Tab,200,30 pc,0.02,,Tablets,Patent,Darma
+Careneuron,600,15 pc,0.01,,Tablets,Patent,Vedas
+Narvi Plus,350,60 pc,0.04,,Tablets,Patent,Binexo
+Urotone Plus,150,60 pc,0.03,,Tablets,Patent,Bellan Pharmaceuticals
+Belavit Tab,200,60 pc,0.03,,Tablets,Patent,Bellan Pharmaceuticals
+Aciden,200,60 pc,0.03,,Tablets,Patent,Bellan Pharmaceuticals
+Radona,200,60 pc,0.04,,Tablets,Patent,Om Pharmaceuticals
+Polyrin Tab,200,60 pc,0.025,,Tablets,Patent,Om Pharmaceuticals
+Vimliv,200,60 pc,0.04,,Tablets,Patent,Om Pharmaceuticals
+Dilapsin,200,60 pc,0.04,,Tablets,Patent,Om Pharmaceuticals
+Acirin,200,60 pc,0.025,,Tablets,Patent,Polycare
+Uralac Cap,300,60 pc,0.015,,Tablets,Patent,Polycare
+Afrodet Plus,400,60 pc,0.035,,Tablets,Patent,Om Pharmaceuticals
+Laghu Suryavati,200,60 pc,0.035,,Tablets,Patent,Amrita Drugs
+Sinarid,300,60 pc,0.035,,Tablets,Patent,Amrita Drugs
+Manasa Mitra Vatakam,400,60 pc,0.02,,Tablets,Patent,Amrita Drugs
+Triphala Guggulu,100,60 pc,0.005,,Tablets,Patent,Amrita Drugs
+Dologram,500,30 pc,0.02,,Tablets,Patent,Ayurchem
+Cansodin,500,30 pc,0.015,,Tablets,Patent,Polycare
+Nutracid Tab,250,60 pc,0.05,,Tablets,Patent,Amrita Drugs
+Burcalvin,350,30 pc,0.04,,Tablets,Patent,AVN Ayurveda
+Lumbaton Plus,350,30 pc,0.04,,Tablets,Patent,AVN Ayurveda
+Frozholon,300,30 pc,0.04,,Tablets,Patent,AVN Ayurveda
+Niargim,200,30 pc,0.03,,Tablets,Patent,AVN Ayurveda
+Xerfer,200,30 pc,0.025,,Tablets,Patent,AVN Ayurveda
+Gynaeven,150,30 pc,0.03,,Tablets,Patent,AVN Ayurveda
+Nayanajanam,200,10 g,0.02,,Lepa / Cream,Patent,Muniyal
+Dermaclin,100,30 pc,0.02,,Tablets,Patent,
+Ojex Forte,200,30 pc,0.015,,Tablets,Patent,
+Nevil,300,60 pc,0.03,,Tablets,Patent,
+Impurin,300,60 pc,0.04,,Tablets,Patent,
+Gayatarin,300,60 pc,0.03,,Tablets,Patent,
+Caparin,100,30 pc,0.01,,Tablets,Patent,IMIS
+Rheumaheal,200,30 pc,0.025,,Tablets,Patent,IMIS
+Lumbaheal,300,30 pc,0.025,,Tablets,Patent,IMIS
+Rhusal - RG,150,30 pc,0.025,,Tablets,Patent,IMIS
+Cerviheal,200,30 pc,0.025,,Tablets,Patent,IMIS
+Tonosil,150,30 pc,0.015,,Tablets,Patent,IMIS
+Pithorin,400,60 pc,0.03,,Tablets,Patent,IMIS
+Rajahpravartini Vati,100,30 pc,0.015,,Tablets,Patent,IMIS
+Gynoclam,200,60 pc,0.015,,Tablets,Patent,IMIS
+Jessica,300,30 pc,0.01,,Tablets,Patent,IMIS
+Imisedom Antacid,200,60 pc,0.03,,Tablets,Patent,IMIS
+Eosinophal,100,30 pc,0.01,,Tablets,Patent,IMIS
+Pamarin,150,30 pc,0.01,,Tablets,Patent,IMIS
+R & H Compound,150,30 pc,0.01,,Tablets,Patent,IMIS
+Krimisamharini,100,30 pc,0.005,,Tablets,Patent,IMIS
+Mrutunjaya Rasa,300,60 pc,0.015,,Tablets,Patent,IMIS
+Proseks,600,30 pc,0.03,,Tablets,Patent,
+Fixobetes,300,60 pc,0.04,,Tablets,Patent,
+Neo Tab,200,30 pc,0.01,,Tablets,Patent,
+PV Tone Caps,500,30 pc,0.015,,Tablets,Patent,
+Jaladhari Rasa,150,30 pc,0.02,,Tablets,Classical,
+Praval,100,30 pc,0.01,,Tablets,Classical,
+Ananda Bairava Rasa,100,30 pc,0.005,,Tablets,Classical,
+Jwarantak,100,30 pc,0.02,,Tablets,Classical,
+Cardospa,150,30 pc,0.015,,Tablets,Patent,Kairali
+Osteo Tab,300,60 pc,0.04,,Tablets,Patent,L'Amar Natural
+Amlahaari Tab,350,60 pc,0.03,,Tablets,Patent,L'Amar Natural
+Galcure Tab,350,60 pc,0.03,,Tablets,Patent,L'Amar Natural
+Kal Tab,300,60 pc,0.04,,Tablets,Patent,L'Amar Natural
+P Plus Tab,150,30 pc,0.015,,Tablets,Patent,L'Amar Natural
+Pilz - M Tab,200,60 pc,0.035,,Tablets,Patent,Aim Well Pharma
+Dermim Tab,200,30 pc,0.015,,Tablets,Patent,Aim Well Pharma
+AimFlam - MR Tab,300,30 pc,0.02,,Tablets,Patent,Aim Well Pharma
+Darmin - D Tab,350,30 pc,0.025,,Tablets,Patent,Aim Well Pharma
+Sfinset,300,30 pc,0.025,,Tablets,Patent,Aim Well Pharma
+Fertilace Cap,350,30 pc,0.02,,Tablets,Patent,Aim Well Pharma
+Pilz-M,200,30 pc,0.03,,Tablets,Patent,Aim Well Pharma
+Hepaliv,150,30 pc,0.02,,Tablets,Patent,Aim Well Pharma
+Stone Mash,150,30 pc,0.02,,Tablets,Patent,Aim Well Pharma
+Mritunjaya Rasa,100,30 pc,0.01,,Tablets,Classical,Aim Well Pharma
+Kamaduga Mukta Yukta,150,30 pc,0.005,,Tablets,Classical,Aim Well Pharma
+Agnitundi Vati,100,30 pc,0.005,,Tablets,Classical,Aim Well Pharma
+Prabhakar Vati,100,30 pc,0.005,,Tablets,Classical,Aim Well Pharma
+Dhanwantram Pills,150,30 pc,0.005,,Tablets,Classical,
+Agnitundi Vati,100,30 pc,0.01,,Tablets,Patent,NKTC
+Mritunjaya Rasa,100,30 pc,0.01,,Tablets,Patent,NKTC
+Khadiradi Vati,100,30 pc,0.005,,Tablets,Patent,NKTC
+Chitrakadi Vati,100,30 pc,0.02,,Tablets,Patent,NKTC
+Shri Shuladi Vajra Ras,100,30 pc,0.03,,Tablets,Patent,NKTC
+Triphala Guggulu,100,30 pc,0.015,,Tablets,Patent,NKTC
+Gandhak Rasayan Tab,100,30 pc,0.015,,Tablets,Patent,NKTC
+Kamduga Mukta Yukta ,150,30 pc,0.01,,Tablets,Patent,NKTC
+Jaladhari Rasa,150,30 pc,0.02,,Tablets,Patent,NKTC
+Khanjanikari ,600,30 pc,0.005,,Tablets,Patent,NKTC
+Vasant Kasmokar  Ras,600,60 pc,0.01,,Tablets,Classical,
+Vat Chintamani Ras Brihat,600,30 pc,5,,Tablets,Classical,NKTC
+Basant Kusumakar Ras,400,30 pc,0.005,,Tablets,Classical,
+Kaf Kesari Tab,150,30 pc,0.03,,Tablets,Patent,NKTC
+Shiva Gutika,300,30 pc,0.02,,Tablets,Patent,NKTC
+Siddha Makardhwaj Special,600,60 pc,0.01,,Tablets,Patent,NKTC
+Abaydi Vati,100,30 pc,0.02,,Tablets,Patent,NKTC
+Chandraprabha Vati Gold,300,60 pc,0.035,,Tablets,Patent,NKTC
+Manasamitra Vatika,600,30 pc,0.005,,Tablets,Patent,NKTC
+Echa bedi Ras,100,60 pc,0.01,,Tablets,Patent,NKTC
+Makardhwaj,450,30 pc,0.02,,Tablets,Classical,
+Chandrakala Rasa,100,30 pc,0.01,,Tablets,Classical,
+Pushpadha Ras,100,30 pc,0.005,,Tablets,Classical,
+Garbaphalo Ras,400,60 pc,0.005,,Tablets,Classical,
+Mrityunjay Ras,150,60 pc,0.01,,Tablets,Classical,
+Pradarantak Rasa,200,30 pc,0.01,,Tablets,Classical,
+Chitrakadi Vati,100,30 pc,0.015,,Tablets,Classical,
+Suth Shekar Ras,100,30 pc,0.01,,Tablets,Classical,
+Suth Shekar Ras,200,30 pc,0.01,,Tablets,Classical,
+Laxmivilas Ras,100,30 pc,0.01,,Tablets,Classical,
+Gandhak Rasayan,100,30 pc,0.01,,Tablets,Classical,
+Abcap,200,30 pc,0.015,,Tablets,Patent,Capro Labs
+Lucap,300,60 pc,0.035,,Tablets,Patent,Capro Labs
+Opcap,400,60 pc,0.04,,Tablets,Patent,Capro Labs
+Epderm,300,60 pc,0.035,,Tablets,Patent,Capro Labs
+Stresmem,250,30 pc,0.02,,Tablets,Patent,Capro Labs
+NT-DENV 47,200,30 pc,0.02,,Tablets,Patent,Capro Labs
+CaproNorm,300,60 pc,0.04,,Tablets,Patent,Capro Labs
+Respocap,400,60 pc,0.04,,Tablets,Patent,Capro Labs
+Hairrich,450,60 pc,0.04,,Tablets,Patent,Capro Labs
+Prostules,400,60 pc,0.04,,Tablets,Patent,Capro Labs
+Bronocap,400,60 pc,0.04,,Tablets,Patent,Capro Labs
+Vathapy,450,60 pc,0.04,,Tablets,Patent,Capro Labs
+Spriulinex,400,60 pc,0.04,,Tablets,Patent,Capro Labs
+Arjit Forte Cap,350,60 pc,0.04,,Tablets,Patent,Vital Care
+Arthrum,200,30 pc,0.02,,Tablets,Patent,Vital Care
+Glueset Forte,350,60 pc,0.04,,Tablets,Patent,Vital Care
+Pepgard,250,60 pc,0.03,,Tablets,Patent,Vital Care
+Rizer,300,60 pc,0.04,,Tablets,Patent,Vital Care
+Abha,200,30 pc,0.02,,Tablets,Patent,Vital Care
+Ayucal,100,30 pc,0.02,,Tablets,Patent,Vital Care
+Vita HB,200,30 pc,0.025,,Tablets,Patent,Vital Care
+Uralac Cap,150,30 pc,0.015,,Tablets,Patent,
+Nurodex,400,60 pc,0.03,,Tablets,Patent,Jaffman
+Pampax,400,60 pc,0.03,,Tablets,Patent,Jaffman
+Freemodex,400,60 pc,0.03,,Tablets,Patent,Jaffman
+Kaishore Guggulu,150,30 pc,0.01,,Tablets,Patent,WDPL
+Trayodashang Guggulu,300,60 pc,0.02,,Tablets,Patent,WDPL
+Medohar,150,30 pc,0.01,,Tablets,Patent,WDPL
+Kanchanara Guggulu,150,30 pc,0.01,,Tablets,Patent,WDPL
+Fadona,600,30 pc,0.02,,Tablets,Patent,Ayurkalp
+Pilociz Syrup,170,200 ml,0.235,,Syrup,Patent,Kaansla
+Rena Voz Kashayam,220,200 ml,0.24,06/01/2028,Kashayam,Patent,Vaidyaraj
+Nefrawin KFT Herbals Syrup,295,200 ml,0.24,02/02/2028,Syrup,Patent,SB Herbals
+ZeerAIKA Syrup,170,200 ml,0.27,04/03/2027,Syrup,Patent,Jammi
+Corect Tab,164,7 pc,0.025,03/04/2029,Suppositories,Patent,Meridian
+Hallens Adult,161,7 pc,0.02,10/05/2028,Suppositories,Patent,Meridian
+Neeri Tab,206,30 pc,0.02,10/06/2027,Tablets,Patent,AIMIL
+Obenyl Tab,97,30 pc,0.02,06/07/2028,Tablets,Patent,Charak
+Lithobin,60,10 pc,0.005,06/08/2027,Tablets,Patent,Jammi
+Laksha,99,10 pc,0.01,06/09/2026,Tablets,Patent,Jammi
+D tabs,50,10 pc,0.01,06/10/2027,Tablets,Patent,Jammi
+Ortho Raksha,400,60 pc,0.03, ,Tablets,Patent,Jammi
+Hypbleen,150,30 pc,0.01,,Tablets,Patent,Jammi
+Pyril-DS,150,30 pc,0.005,,Tablets,Patent,Jammi
+Redema,250,60 pc,0.005,,Tablets,Patent,Jammi
+Fevicon Special Tab,100,30 pc,0.01,,Tablets,Patent,Jamna Pharameceuticals
+Rakt Bandhak,120,30 pc,0.015,,Tablets,Patent,Ailvil
+Palysipyrin,350,60 pc,0.04,,Tablets,Patent,Ailvil
+Psory Softgel,250,30 pc,0.015,,Tablets,Patent,Ailvil
+ICCER,250,60 pc,0.04,,Tablets,Patent,Ailvil
+UriLux,300,60 pc,0.04,,Tablets,Patent,Ailvil
+Migreena,200,60 pc,0.02,,Tablets,Patent,Ailvil
+Abroninm Plus,450,300 ml,0.34,,Syrup,Patent,Ailvil
+Trust Syrup,100,200 ml,0.24,,Syrup,Patent,Win Trust
+Vbless,180,100 ml,0.1,,Lotion,Patent,SB Herbals
+Superbust,350,100 ml,0.13,,Lotion,Patent,SB Herbals
+Amypure Syrup,249,200 ml,0.27,,Syrup,Patent,AIMIL
+Purodil Syrup,272,200 ml,0.285,,Syrup,Patent,AIMIL
+Raktha Shodhaka,170,450 ml,0.51,,Syrup,Patent,Anchan Ayurvedic
+Calcifit P Suspension,185,200 ml,0.29,,Syrup,Patent,Meridian
+Chatpus,155,200 ml,0.23,,Syrup,Patent,Pritus Healthcare
+Hridaya Elixir Kashaya,422,300 ml,0.36,,Kashayam,Patent,FOUR's Lab
+Amydio Forte,128,100 ml,0.135,,Syrup,Patent,AIMIL
+Rhumatto,275,500 ml,0.545,,Kashayam,Patent,Satyam
+Verliv,466,500 ml,0.57,,Tonic,Patent,Vee Herbal Care
+Vedic Blood Purifier,130,200 ml,0.24,,Syrup,Patent,Pax Vedic Science
+Stoneact,380,200 ml,0.275,,Syrup,Patent,SB Herbals
+Lohras Syrup,145,200 ml,0.24,,Syrup,Patent,Pax Vedic Science
+Aavishield Syrup,190,200 ml,0.285,,Syrup,Patent,Ari Health care
+Meryton Syrup,280,300 ml,0.43,,Syrup,Patent,Vasu Health care
+Body Win,180,450 ml,0.545,,Syrup,Patent,Win Trust
+Var-erase,375,60 pc,0.06,,Tablets,Patent,Abhinav
+Dipodem,180,10 pc,0.005,,Tablets,Patent,Meridian
+Trimalip,399,60 pc,0.075,,Tablets,Patent,AIMIL
+Dokuzod,90,10 pc,0.01,,Tablets,Patent,Meridian
+Flatuna,135,10 pc,0.01,,Tablets,Patent,Meridian
+Merycos,230,15 pc,0.02,,Tablets,Patent,Vasu Health care
+Neem+,300,60 pc,0.1,,Tablets,Patent,Charak
+Arjuna+,309,60 pc,0.1,,Tablets,Patent,Charak
+Uricset,240,30 pc,0.045,,Tablets,Patent,SB Herbals
+Vitilocare,420,60 pc,0.06,,Tablets,Patent,Pentacrae Ayurpharma
+Glysikot,200,60 pc,0.06,06/01/2027,Tablets,Patent,Kottakkal
+Ural,80,10 pc,0.01,07/01/2027,Tablets,Patent,Vasu Health care
+Womaniya Forte,1050,60 pc,0.065,08/01/2027,Tablets,Patent,Jammi
+Man Mantra,1125,60 pc,0.075,09/01/2027,Tablets,Patent,Jammi
+Shiva Gutika,300,30 pc,0.04,10/01/2027,Tablets,Patent,Jaffman
+Septilin,220,60 pc,0.07,11/01/2027,Tablets,Patent,Himalaya
+Geriforte Big,215,100 pc,0.095,12/01/2027,Tablets,Patent,Himalaya
+Geriforte Small,164,60 pc,0.045,01/01/2028,Tablets,Patent,Himalaya
+LIV.52 DS,281,60 pc,0.05,02/01/2028,Tablets,Patent,Himalaya
+Shudha Shilajit,350,20 g,0.04,03/01/2028,Semi Solid,Patent,Jaffman
+Acigold,460,30 pc,0.03,04/01/2028,Tablets,Patent,Jamna Pharameceuticals
+Styplon,150,30 pc,0.03,05/01/2028,Tablets,Patent,Himalaya
+SuperAct-99,350,10 pc,0.01,06/01/2028,Tablets,Patent,SBH
+Sultha Forte,300,20 pc,0.025,07/01/2028,Tablets,Patent,Royal Ayurvedic
+Super Act Vital,125,10 pc,0.01,,Tablets,Patent,SB Herbals
+Spark Royal Cap,185,10 pc,0.02,,Tablets,Patent,Vasu Health care
+Muslikalp Cap,618,60 pc,0.07,,Tablets,Patent,Satyam
+Kaunch Pak,200,100 g,0.145,,Powder,Patent,WDPL
+Vetpalai Thaila,150,100 ml,0.11,,Oil,Classical,
+Psoraphyt Oil,500,100 ml,0.1,,Oil,Patent,
+Varuni Taam,225,100 ml,0.11,,Tablets,Patent,SNA Oushadasala
+Spermon,144,10 pc,0.01,,Tablets,Patent,Millennium Lyf Sciences
+Erozen,276,10 pc,0.025,,Tablets,Patent,Millennium Lyf Sciences
+HHGLIMN-M2,89,15 pc,0.02,,Tablets,Patent,H&H Pharmaceutic
+HHACECLD Plus,57,10 pc,0.01,,Tablets,Patent,H&H Pharmaceutic
+HHTELM-H,130,10 pc,0.01,,Tablets,Patent,H&H Pharmaceutic
+Panon,70,10 pc,0.005,,Tablets,Patent,Pax Vedic Science
+Tosigra-M,140,10 pc,0.01,,Tablets,Patent,Pax Vedic Science
+HHOMEGA+,230,10 pc,0.02,,Tablets,Patent,H&H Pharmaceutic
+Selzita,90,10 pc,0.02,,Tablets,Patent,H&H Pharmaceutic
+HHFEXO-M,195,10 pc,0.02,,Tablets,Patent,H&H Pharmaceutic
+Bilatis,122,10 pc,0.005,,Tablets,Patent,H&H Pharmaceutic
+Panon-DSR,98,10 pc,0.005,,Tablets,Patent,Pax Vedic Science
+P-Cob-VIF,150,10 pc,0.01,,Tablets,Patent,Pax Vedic Science
+Hanpro-SF,315,200 g,0.28,,Powder,Patent,Pax Vedic Science
+Kigns XP,180,10 pc,0.005,,Tablets,Patent,WelVeda
+Thichshoot Care,1200,30 pc,0.02,,Tablets,Patent,Aarux Pharmacy
+Andanu Fresh drop,350,30 ml,0.09,,Drops,Patent,SSL Biotech
+Daybo fresh powder,115,65 g,0.11,,Powder,Patent,SSL Biotech
+Gemfit-M,179,10 pc,0.03,,Tablets,Patent,Olamic Pharma
+Seemynco fresh,325,10 pc,0.11,,Tablets,Patent,SSL Biotech
+Neolife  Asthama Nivarana Churna,300,100 g,0.065,,Churna,Classical,Neolives
+Panchavalkala Quatha,200,100 g,0.1,,Churna,Classical,Neolives
+Neolife Rathi Churna,250,50 g,0.055,,Churna,Classical,Neolives
+Neolife Aswagandha,200,100 g,0.1,,Churna,Classical,Neolives
+Trifla Churna,100,50 g,0.05,,Churna,Classical,Neolives
+Medojjay Medocare,340,450 ml,0.565,,Syrup,Patent,Om Pharmaceuticals
+Pachojjay,371,450 ml,0.575,,Syrup,Patent,Om Pharmaceuticals
+Strength 99,450,400 ml,0.49,,Syrup,Patent,Grantham Botonical

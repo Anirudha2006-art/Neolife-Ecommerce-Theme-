@@ -1,0 +1,6 @@
+{
+  "name": "NeoLives Mart",
+  "description": "Authentic Ayurvedic wellness eCommerce platform and WordPress ecosystem by Neolives Wellness Private Limited — Traditional Healing. Modern Wellness.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

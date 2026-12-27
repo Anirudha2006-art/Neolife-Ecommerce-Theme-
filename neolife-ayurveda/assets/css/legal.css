@@ -1,0 +1,404 @@
+/* ==========================================================================
+   NeoLives Mart Enterprise — Legal & Policies Centre Styles (v2.0.0)
+   Palette: #073B2B, #0C5138, #477B55, #C6A45B, #F8F6EF, #FFFFFF, #202720
+   ========================================================================== */
+
+.nl-legal-hero {
+	padding: 3.25rem 0 2.75rem;
+}
+
+.nl-legal-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 0.9rem;
+	margin-top: 1rem;
+	font-size: 0.82rem;
+	color: #cbd5cb;
+}
+
+/* Search Bar inside Legal Centre Hero */
+.nl-legal-search {
+	max-width: 34rem;
+	margin-top: 1.5rem;
+}
+
+.nl-legal-search input[type="search"] {
+	border-radius: 999px;
+	padding: 0.82rem 1.25rem;
+	background-color: rgba(255, 255, 255, 0.97);
+	border: 1px solid rgba(197, 164, 91, 0.5);
+	font-size: 0.92rem;
+	color: var(--nl-deep);
+	box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+/* Draft / Legal Review Notice Banner */
+.nl-legal-notice {
+	padding: 1rem 1.25rem;
+	border-radius: var(--nl-radius);
+	background-color: #fbf6e8;
+	border: 1px solid rgba(197, 164, 91, 0.55);
+	color: #5b4312;
+	font-size: 0.86rem;
+	line-height: 1.6;
+	margin-bottom: 1.75rem;
+}
+
+.nl-legal-notice--review {
+	border-left: 4px solid var(--nl-gold);
+}
+
+/* Unfilled [PLACEHOLDER] highlight inside draft documents */
+.nl-placeholder {
+	display: inline-block;
+	padding: 0.05rem 0.38rem;
+	border-radius: 4px;
+	background-color: #fbf3d9;
+	border: 1px dashed #b98f31;
+	color: #6f4e0c;
+	font-size: 0.88em;
+	font-weight: 600;
+}
+
+/* Two-column Policy Reading Layout */
+.nl-legal-layout {
+	display: grid;
+	grid-template-columns: 270px minmax(0, 1fr);
+	gap: 2.25rem;
+	align-items: start;
+}
+
+.nl-legal-sidebar {
+	position: sticky;
+	top: 96px;
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+}
+
+.nl-legal-toc-card,
+.nl-legal-help-card {
+	background-color: var(--nl-white);
+	border: 1px solid var(--nl-border);
+	border-radius: calc(var(--nl-radius) + 2px);
+	padding: 1.25rem 1.35rem;
+}
+
+.nl-legal-toc-card__title,
+.nl-legal-help-card__title {
+	font-family: var(--nl-font-heading);
+	font-size: 0.92rem;
+	font-weight: 600;
+	color: var(--nl-deep);
+	margin: 0 0 0.75rem;
+	padding-bottom: 0.5rem;
+	border-bottom: 1px solid var(--nl-border);
+}
+
+.nl-toc-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+}
+
+.nl-toc-list a {
+	display: block;
+	font-size: 0.83rem;
+	line-height: 1.45;
+	color: var(--nl-muted);
+	text-decoration: none;
+	padding: 0.25rem 0 0.25rem 0.65rem;
+	border-left: 2px solid transparent;
+	transition: color 180ms ease, border-color 180ms ease;
+}
+
+.nl-toc-list a:hover,
+.nl-toc-list a.is-active {
+	color: var(--nl-forest);
+	border-left-color: var(--nl-gold);
+	font-weight: 600;
+}
+
+.nl-legal-help-card p {
+	font-size: 0.83rem;
+	color: var(--nl-muted);
+	line-height: 1.55;
+	margin: 0 0 1rem;
+}
+
+.nl-legal-help-card__actions {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.nl-legal-help-card__actions .nl-btn {
+	width: 100%;
+	text-align: center;
+	font-size: 0.83rem;
+	padding: 0.6rem 0.85rem;
+}
+
+/* Mobile Collapsible TOC */
+.nl-legal-toc-mobile {
+	display: none;
+	background-color: var(--nl-white);
+	border: 1px solid var(--nl-border);
+	border-radius: var(--nl-radius);
+	padding: 0.85rem 1.1rem;
+	margin-bottom: 1.5rem;
+}
+
+.nl-legal-toc-mobile summary {
+	font-weight: 600;
+	font-size: 0.88rem;
+	color: var(--nl-deep);
+	cursor: pointer;
+}
+
+.nl-legal-toc-mobile .nl-toc-list {
+	margin-top: 0.75rem;
+}
+
+/* Policy Article Typography */
+.nl-legal-article {
+	padding: 2.5rem;
+}
+
+.nl-legal-content {
+	max-width: 74ch;
+}
+
+.nl-legal-content h2 {
+	scroll-margin-top: 104px;
+	font-size: 1.32rem;
+	color: var(--nl-deep);
+	padding-bottom: 0.45rem;
+	border-bottom: 1px solid rgba(197, 164, 91, 0.3);
+	margin: 2rem 0 0.85rem;
+}
+
+.nl-legal-content h2:first-child {
+	margin-top: 0;
+}
+
+.nl-legal-content p,
+.nl-legal-content li {
+	font-size: 0.94rem;
+	line-height: 1.75;
+	color: var(--nl-text);
+}
+
+.nl-legal-article__footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	margin-top: 2.5rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--nl-border);
+}
+
+/* Legal Centre Grouped Directory */
+.nl-legal-hub-intro {
+	margin-bottom: 2rem;
+}
+
+.nl-legal-groups {
+	display: flex;
+	flex-direction: column;
+	gap: 2.75rem;
+}
+
+.nl-legal-group__header {
+	margin-bottom: 1.25rem;
+}
+
+.nl-legal-group__header p {
+	margin: 0.35rem 0 0;
+	color: var(--nl-muted);
+	font-size: 0.92rem;
+	max-width: 48rem;
+}
+
+.nl-legal-group__grid,
+.nl-legal-related__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.25rem;
+}
+
+.nl-policy-card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.55rem;
+	background-color: var(--nl-white);
+	border: 1px solid var(--nl-border);
+	border-radius: calc(var(--nl-radius) + 2px);
+	padding: 1.35rem 1.4rem;
+	text-decoration: none;
+	color: inherit;
+	transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.nl-policy-card:hover {
+	transform: translateY(-2px);
+	border-color: var(--nl-gold);
+	box-shadow: 0 12px 26px rgba(16, 59, 43, 0.08);
+}
+
+.nl-policy-card__top {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.nl-policy-card__title {
+	font-family: var(--nl-font-heading);
+	font-size: 0.98rem;
+	font-weight: 600;
+	color: var(--nl-deep);
+}
+
+.nl-policy-card__flag {
+	flex-shrink: 0;
+	font-size: 0.68rem;
+	font-weight: 600;
+	padding: 0.16rem 0.48rem;
+	border-radius: 999px;
+	background-color: #fbf3d9;
+	color: #7c560d;
+	border: 1px solid rgba(197, 164, 91, 0.45);
+}
+
+.nl-policy-card__desc {
+	font-size: 0.84rem;
+	line-height: 1.55;
+	color: var(--nl-muted);
+	flex: 1;
+}
+
+.nl-policy-card__cta {
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: var(--nl-forest);
+	margin-top: 0.25rem;
+}
+
+.nl-legal-related {
+	margin-top: 3rem;
+}
+
+/* Contact & Grievance Summary Strip */
+.nl-legal-contact-strip {
+	margin-top: 3rem;
+	background: linear-gradient(155deg, var(--nl-deep-dark) 0%, var(--nl-deep) 65%, var(--nl-forest) 100%);
+	color: var(--nl-white);
+	border-radius: calc(var(--nl-radius) + 4px);
+	padding: 2rem 2.25rem;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.25rem;
+	border: 1px solid rgba(197, 164, 91, 0.3);
+}
+
+/* Subtle policy links bar on Order Confirmation & My Account */
+.nl-order-policy-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1.15rem;
+	margin-top: 1.75rem;
+	padding: 1rem 1.25rem;
+	background-color: var(--nl-ivory);
+	border: 1px solid var(--nl-border);
+	border-radius: var(--nl-radius);
+	font-size: 0.82rem;
+}
+
+.nl-order-policy-links__label {
+	font-weight: 600;
+	color: var(--nl-deep);
+}
+
+.nl-order-policy-links a {
+	color: var(--nl-forest);
+	text-decoration: none;
+}
+
+.nl-order-policy-links a:hover {
+	text-decoration: underline;
+}
+
+/* Multi-column Legal Footer Grid (5 columns on desktop) */
+.nl-footer__grid--legal {
+	grid-template-columns: 1.35fr repeat(5, minmax(0, 1fr));
+	gap: 1.75rem;
+}
+
+@media (max-width: 1180px) {
+	.nl-footer__grid--legal {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 1024px) {
+	.nl-legal-layout {
+		grid-template-columns: 1fr;
+	}
+	.nl-legal-sidebar {
+		position: static;
+		order: 2;
+	}
+	.nl-legal-toc-card {
+		display: none;
+	}
+	.nl-legal-toc-mobile {
+		display: block;
+	}
+	.nl-legal-group__grid,
+	.nl-legal-related__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 640px) {
+	.nl-legal-article {
+		padding: 1.5rem 1.25rem;
+	}
+	.nl-legal-group__grid,
+	.nl-legal-related__grid,
+	.nl-footer__grid--legal {
+		grid-template-columns: 1fr;
+	}
+	.nl-legal-contact-strip {
+		padding: 1.5rem;
+	}
+}
+
+/* Print-friendly policy pages */
+@media print {
+	.nl-legal-sidebar,
+	.nl-legal-toc-mobile,
+	.nl-legal-article__footer,
+	.nl-legal-related,
+	.nl-legal-notice,
+	.nl-legal-search {
+		display: none !important;
+	}
+	.nl-legal-layout {
+		display: block;
+	}
+	.nl-legal-article {
+		border: 0;
+		padding: 0;
+	}
+}

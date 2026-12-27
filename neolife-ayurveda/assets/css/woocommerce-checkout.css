@@ -1,0 +1,477 @@
+/* ==========================================================================
+   NeoLives Mart Enterprise — Cart, Checkout & My Account Polish
+   Supports classic WooCommerce shortcodes AND Cart/Checkout Blocks.
+   Does NOT hide, override, or interfere with Razorpay, PayU, or Shiprocket.
+   ========================================================================== */
+
+/* Cart & Checkout Containers */
+.woocommerce-cart .woocommerce,
+.woocommerce-checkout .woocommerce {
+	display: block;
+}
+
+.woocommerce-cart table.cart {
+	border-radius: var(--nl-radius-lg);
+	overflow: hidden;
+	box-shadow: var(--nl-shadow-xs);
+}
+
+.woocommerce-cart table.cart img {
+	width: 68px;
+	height: 68px;
+	object-fit: cover;
+	border-radius: var(--nl-radius);
+	border: 1px solid var(--nl-border);
+}
+
+.woocommerce-cart table.cart td.actions .coupon {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.woocommerce-cart table.cart td.actions .coupon .input-text {
+	width: auto;
+	min-width: 190px;
+	margin: 0;
+}
+
+.woocommerce-cart .cart-collaterals .cart_totals {
+	background-color: var(--nl-white);
+	border: 1px solid var(--nl-border);
+	border-radius: var(--nl-radius-lg);
+	padding: 1.75rem;
+	box-shadow: var(--nl-shadow-xs);
+}
+
+.woocommerce-cart .cart-collaterals .cart_totals h2 {
+	font-size: 1.3rem;
+	padding-bottom: 0.75rem;
+	margin-bottom: 1rem;
+	border-bottom: 1px solid var(--nl-border);
+}
+
+.woocommerce-cart .wc-proceed-to-checkout a.checkout-button,
+.woocommerce-checkout #place_order,
+.wp-block-woocommerce-cart .wc-block-cart__submit-button,
+.wp-block-woocommerce-checkout .wc-block-components-checkout-place-order-button {
+	width: 100%;
+	background-color: var(--nl-deep) !important;
+	color: var(--nl-gold) !important;
+	border: 1px solid var(--nl-deep) !important;
+	border-radius: var(--nl-radius) !important;
+	padding: 0.95rem 1.5rem !important;
+	font-size: 0.95rem !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.02em;
+	transition: background-color var(--nl-transition), color var(--nl-transition) !important;
+}
+
+.woocommerce-cart .wc-proceed-to-checkout a.checkout-button:hover,
+.woocommerce-checkout #place_order:hover,
+.wp-block-woocommerce-cart .wc-block-cart__submit-button:hover,
+.wp-block-woocommerce-checkout .wc-block-components-checkout-place-order-button:hover {
+	background-color: var(--nl-forest) !important;
+	color: var(--nl-white) !important;
+}
+
+/* Checkout Two-Column Card Polish */
+.woocommerce-checkout #customer_details .col-1,
+.woocommerce-checkout #customer_details .col-2 {
+	background-color: var(--nl-white);
+	border: 1px solid var(--nl-border);
+	border-radius: var(--nl-radius-lg);
+	padding: 1.75rem;
+	margin-bottom: 1.5rem;
+	box-shadow: var(--nl-shadow-xs);
+}
+
+.woocommerce-checkout .woocommerce-checkout-review-order {
+	background-color: var(--nl-white);
+	border: 1px solid var(--nl-border);
+	border-radius: var(--nl-radius-lg);
+	padding: 1.75rem;
+	box-shadow: var(--nl-shadow-xs);
+}
+
+.woocommerce-checkout #payment {
+	background-color: var(--nl-ivory);
+	border: 1px solid var(--nl-border);
+	border-radius: var(--nl-radius);
+	margin-top: 1.25rem;
+}
+
+.woocommerce-checkout #payment ul.payment_methods {
+	border-bottom-color: var(--nl-border);
+	padding: 1.25rem;
+}
+
+.woocommerce-checkout #payment div.payment_box {
+	background-color: var(--nl-white);
+	color: var(--nl-text);
+	border: 1px solid var(--nl-border);
+	border-radius: var(--nl-radius);
+}
+
+.woocommerce-checkout #payment div.payment_box::before {
+	border-bottom-color: var(--nl-border);
+}
+
+/* WooCommerce Notices */
+.woocommerce-message,
+.woocommerce-info,
+.woocommerce-error {
+	background-color: var(--nl-white);
+	border: 1px solid var(--nl-border);
+	border-top: 3px solid var(--nl-forest);
+	border-radius: var(--nl-radius);
+	color: var(--nl-text);
+	padding: 1rem 1.25rem 1rem 3rem;
+}
+
+.woocommerce-error {
+	border-top-color: var(--nl-danger);
+}
+
+.woocommerce-info {
+	border-top-color: var(--nl-gold);
+}
+
+/* WooCommerce Blocks Spacing Polish */
+.wp-block-woocommerce-cart,
+.wp-block-woocommerce-checkout {
+	background-color: var(--nl-white);
+	border: 1px solid var(--nl-border);
+	border-radius: var(--nl-radius-lg);
+	padding: 2rem;
+	box-shadow: var(--nl-shadow-xs);
+}
+
+/* Leave WooCommerce My Account layout in its clean default style */
+
+.nl-social-login-slot {
+	margin-top: 1.5rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--nl-border);
+}
+
+/* Header Sign Up Action */
+.nl-header-signup {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.45rem 0.9rem;
+	font-size: 0.8rem;
+	font-weight: 700;
+	color: var(--nl-deep);
+	background: var(--nl-ivory);
+	border: 1px solid var(--nl-gold);
+	border-radius: 999px;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.nl-header-signup:hover {
+	background: var(--nl-forest);
+	border-color: var(--nl-forest);
+	color: var(--nl-white);
+	transform: translateY(-1px);
+}
+
+@media (max-width: 1024px) {
+	.nl-header-signup {
+		display: none;
+	}
+}
+
+/* Default WooCommerce Login/Register columns preserved — minimal card styling only for standalone shortcodes */
+.nl-auth-card {
+	background: var(--nl-white);
+	border: 1px solid var(--nl-border);
+	border-radius: var(--nl-radius);
+	padding: 1.75rem;
+	max-width: 560px;
+	margin: 0 auto;
+}
+
+.nl-auth-card__header {
+	margin-bottom: 1.5rem;
+}
+
+.nl-auth-eyebrow {
+	display: block;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--nl-herbal);
+	margin-bottom: 0.35rem;
+}
+
+.nl-auth-card h2 {
+	margin: 0 0 0.45rem;
+	font-size: 1.65rem;
+	color: var(--nl-deep);
+}
+
+.nl-auth-lead {
+	margin: 0;
+	font-size: 0.92rem;
+	color: var(--nl-muted);
+	line-height: 1.6;
+}
+
+.nl-auth-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.9rem;
+}
+
+.nl-auth-row .form-row-first,
+.nl-auth-row .form-row-last {
+	width: 100% !important;
+	float: none !important;
+}
+
+@media (max-width: 600px) {
+	.nl-auth-row {
+		grid-template-columns: 1fr;
+	}
+	.nl-auth-card {
+		padding: 1.4rem;
+	}
+}
+
+.nl-auth-hint {
+	font-size: 0.82rem;
+	color: var(--nl-muted);
+	background: var(--nl-ivory);
+	border: 1px solid var(--nl-border);
+	border-radius: var(--nl-radius);
+	padding: 0.75rem 0.9rem;
+}
+
+.nl-btn--full {
+	width: 100%;
+}
+
+.nl-auth-switch {
+	margin-top: 1.35rem;
+	padding-top: 1.15rem;
+	border-top: 1px solid var(--nl-border);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem;
+	font-size: 0.88rem;
+	color: var(--nl-muted);
+}
+
+.nl-auth-switch a {
+	color: var(--nl-forest);
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.nl-auth-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.7rem;
+	margin-top: 1.25rem;
+}
+
+.nl-auth-notice {
+	background: #FBF6E9;
+	border: 1px solid #E5D2A2;
+	border-radius: var(--nl-radius);
+	padding: 1rem 1.25rem;
+	margin: 1rem 0;
+	font-size: 0.88rem;
+	color: #5C3D0E;
+}
+
+/* Branded WooCommerce Thank-You & Payment Bill Banner */
+.nl-thankyou-banner {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.25rem;
+	padding: 1.35rem 1.65rem;
+	margin-bottom: 1.5rem;
+	background: linear-gradient(135deg, #05291E 0%, #073B2B 58%, #0F6A48 100%);
+	color: #FFFFFF;
+	border-top: 4px solid var(--nl-gold);
+	border-bottom: 2px solid var(--nl-gold);
+	border-radius: var(--nl-radius);
+	box-shadow: 0 14px 32px rgba(7, 59, 43, 0.14);
+}
+
+.nl-thankyou-banner__brand {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+.nl-thankyou-banner__logo {
+	width: 60px;
+	height: 60px;
+	padding: 2px;
+	border-radius: 999px;
+	background: linear-gradient(135deg, #E2C785, #C6A45B, #8E6E2B);
+	flex-shrink: 0;
+	display: inline-flex;
+	overflow: hidden;
+}
+
+.nl-thankyou-banner__logo img {
+	width: 100%;
+	height: 100%;
+	border-radius: 999px;
+	object-fit: cover;
+	background: #FFFFFF;
+}
+
+.nl-thankyou-banner__eyebrow {
+	margin: 0;
+	font-size: 0.65rem;
+	text-transform: uppercase;
+	letter-spacing: 0.22em;
+	color: #E2C785;
+	font-weight: 700;
+}
+
+.nl-thankyou-banner__title {
+	margin: 0.12rem 0 0;
+	font-family: var(--nl-font-header);
+	font-size: 1.3rem;
+	letter-spacing: 0.06em;
+	color: #FFFFFF;
+	line-height: 1.2;
+}
+
+.nl-thankyou-banner__entity {
+	margin: 0.15rem 0 0;
+	font-size: 0.78rem;
+	color: #DCECE3;
+}
+
+.nl-thankyou-banner__cta {
+	white-space: nowrap;
+}
+
+.nl-invoice-cta-wrap {
+	margin: 1.15rem 0 1.75rem;
+	display: flex;
+	justify-content: flex-end;
+}
+
+@media (max-width: 600px) {
+	.nl-thankyou-banner {
+		padding: 1.15rem 1.2rem;
+	}
+	.nl-thankyou-banner__cta {
+		width: 100%;
+		justify-content: center;
+	}
+	.nl-invoice-cta-wrap {
+		justify-content: stretch;
+	}
+	.nl-invoice-cta-wrap .nl-btn {
+		width: 100%;
+		justify-content: center;
+	}
+}
+
+/* Mini-Cart Free Shipping Progress Meter */
+.nl-shipping-meter {
+	margin: 0 0 0.9rem;
+	padding: 0.7rem 0.85rem;
+	background: var(--nl-leaf-wash, #EAF4EE);
+	border: 1px solid var(--nl-border, #E4DFD2);
+	border-radius: var(--nl-radius, 6px);
+}
+
+.nl-shipping-meter__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	font-size: 0.76rem;
+	color: var(--nl-deep, #073B2B);
+	margin-bottom: 0.42rem;
+}
+
+.nl-shipping-meter.is-unlocked .nl-shipping-meter__row span {
+	font-weight: 700;
+	color: var(--nl-forest, #0C5138);
+}
+
+.nl-shipping-meter__row strong {
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 0.72rem;
+	color: var(--nl-forest, #0C5138);
+}
+
+.nl-shipping-meter__track {
+	width: 100%;
+	height: 6px;
+	border-radius: 999px;
+	background: #FFFFFF;
+	border: 1px solid var(--nl-border, #E4DFD2);
+	overflow: hidden;
+}
+
+.nl-shipping-meter__fill {
+	display: block;
+	height: 100%;
+	border-radius: 999px;
+	background: linear-gradient(90deg, #0C5138 0%, #1B7D54 100%);
+	transition: width 0.4s ease;
+}
+
+.nl-shipping-meter.is-unlocked .nl-shipping-meter__fill {
+	background: linear-gradient(90deg, #073B2B 0%, #0F6A48 65%, #C6A45B 100%);
+}
+
+/* Checkout & Cart Ayurvedic Certification & Payment Icons Strip */
+.nl-trust-strip--checkout {
+	margin-top: 1.25rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--nl-border, #E4DFD2);
+	display: flex;
+	flex-direction: column;
+	gap: 0.9rem;
+}
+
+/* Razorpay Temporarily Unavailable Notice Banner */
+.nl-rzp-notice {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.7rem;
+	margin-bottom: 1rem;
+	padding: 0.85rem 1rem;
+	border-radius: 6px;
+	background: linear-gradient(90deg, #FFF8E7 0%, #FAF3DF 100%);
+	border: 1px solid #D8B45B;
+	color: #5C3D0E;
+	font-size: 0.82rem;
+	line-height: 1.5;
+}
+
+.nl-rzp-notice__icon {
+	display: inline-flex;
+	color: #B57C16;
+	flex-shrink: 0;
+	margin-top: 2px;
+}
+
+.nl-rzp-notice__body strong {
+	color: #4A3009;
+	font-weight: 700;
+}

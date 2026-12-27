@@ -1,0 +1,409 @@
+{
+  "sourceCount": 21,
+  "minPrice": 100.0,
+  "maxPrice": 800.0,
+  "types": [
+    {
+      "name": "Folklore",
+      "count": 9
+    },
+    {
+      "name": "Patent",
+      "count": 6
+    },
+    {
+      "name": "Classical",
+      "count": 6
+    }
+  ],
+  "dosageForms": [
+    {
+      "name": "Churna",
+      "count": 10
+    },
+    {
+      "name": "Kashayam",
+      "count": 7
+    },
+    {
+      "name": "Capsule",
+      "count": 2
+    },
+    {
+      "name": "Syrup",
+      "count": 1
+    },
+    {
+      "name": "Oil",
+      "count": 1
+    }
+  ],
+  "manufacturers": [
+    {
+      "name": "Neolives",
+      "count": 21
+    }
+  ],
+  "categories": [
+    {
+      "id": "folklore",
+      "name": "Folklore",
+      "count": 9,
+      "group": "type"
+    },
+    {
+      "id": "patent",
+      "name": "Patent",
+      "count": 6,
+      "group": "type"
+    },
+    {
+      "id": "classical",
+      "name": "Classical",
+      "count": 6,
+      "group": "type"
+    },
+    {
+      "id": "churna",
+      "name": "Churna",
+      "count": 10,
+      "group": "form"
+    },
+    {
+      "id": "kashayam",
+      "name": "Kashayam",
+      "count": 7,
+      "group": "form"
+    },
+    {
+      "id": "capsule",
+      "name": "Capsule",
+      "count": 2,
+      "group": "form"
+    },
+    {
+      "id": "syrup",
+      "name": "Syrup",
+      "count": 1,
+      "group": "form"
+    },
+    {
+      "id": "oil",
+      "name": "Oil",
+      "count": 1,
+      "group": "form"
+    }
+  ],
+  "products": [
+    {
+      "sku": "NL-0001",
+      "slug": "neodia-kashayam",
+      "name": "Neodia Kashayam",
+      "price": 450.0,
+      "priceLabel": "450",
+      "netQty": "500 ml",
+      "weightKg": "0.56",
+      "expiryDate": "04/30/2029",
+      "dosageForm": "Kashayam",
+      "medicineType": "Patent",
+      "manufacturer": "Neolives",
+      "featured": true
+    },
+    {
+      "sku": "NL-0002",
+      "slug": "neoliv",
+      "name": "Neoliv",
+      "price": 540.0,
+      "priceLabel": "540",
+      "netQty": "500 ml",
+      "weightKg": "0.6",
+      "expiryDate": "04/30/2029",
+      "dosageForm": "Syrup",
+      "medicineType": "Patent",
+      "manufacturer": "Neolives",
+      "featured": true
+    },
+    {
+      "sku": "NL-0003",
+      "slug": "neopainil-big",
+      "name": "NeoPainil Big",
+      "price": 690.0,
+      "priceLabel": "690",
+      "netQty": "60 pc",
+      "weightKg": "0.07",
+      "expiryDate": "04/30/2029",
+      "dosageForm": "Capsule",
+      "medicineType": "Patent",
+      "manufacturer": "Neolives",
+      "featured": true,
+      "image": "/assets/products/neopainil-big.jpg",
+      "gallery": [
+        "/assets/products/neopainil-big.jpg",
+        "/assets/products/neopainil-big-brass.jpg",
+        "/assets/products/neopainil-big-closeup.jpg",
+        "/assets/products/neopainil-big-lifestyle.jpg"
+      ]
+    },
+    {
+      "sku": "NL-0004",
+      "slug": "madhuniwarana-kwatha",
+      "name": "Madhuniwarana Kwatha",
+      "price": 200.0,
+      "priceLabel": "200",
+      "netQty": "200 ml",
+      "weightKg": "0.22",
+      "dosageForm": "Kashayam",
+      "medicineType": "Folklore",
+      "manufacturer": "Neolives",
+      "featured": true,
+      "image": "/assets/products/madhuniwarana-kwatha.jpg",
+      "gallery": [
+        "/assets/products/madhuniwarana-kwatha.jpg",
+        "/assets/products/madhuniwarana-kwatha-brass.jpg",
+        "/assets/products/madhuniwarana-kwatha-lifestyle.jpg"
+      ]
+    },
+    {
+      "sku": "NL-0005",
+      "slug": "vatahara-kashaya",
+      "name": "Vatahara Kashaya",
+      "price": 200.0,
+      "priceLabel": "200",
+      "netQty": "200 ml",
+      "weightKg": "0.23",
+      "dosageForm": "Kashayam",
+      "medicineType": "Folklore",
+      "manufacturer": "Neolives",
+      "featured": true,
+      "image": "/assets/products/vatahara-kashaya.jpg",
+      "gallery": [
+        "/assets/products/vatahara-kashaya.jpg",
+        "/assets/products/vatahara-kashaya-brass.jpg",
+        "/assets/products/vatahara-kashaya-lifestyle.jpg"
+      ]
+    },
+    {
+      "sku": "NL-0006",
+      "slug": "neolife-joints-care-churna",
+      "name": "Neolife Joints Care Churna",
+      "price": 500.0,
+      "priceLabel": "500",
+      "netQty": "200 g",
+      "weightKg": "0.2",
+      "dosageForm": "Churna",
+      "medicineType": "Folklore",
+      "manufacturer": "Neolives",
+      "featured": true,
+      "image": "/assets/products/neolife-joints-care-churna.jpg",
+      "gallery": [
+        "/assets/products/neolife-joints-care-churna.jpg",
+        "/assets/products/neolife-joints-care-churna-brass.jpg",
+        "/assets/products/neolife-joints-care-churna-closeup.jpg",
+        "/assets/products/neolife-joints-care-churna-lifestyle.jpg"
+      ]
+    },
+    {
+      "sku": "NL-0007",
+      "slug": "madhumeha-nivarana-churna",
+      "name": "Madhumeha Nivarana Churna",
+      "price": 250.0,
+      "priceLabel": "250",
+      "netQty": "100 g",
+      "weightKg": "0.1",
+      "dosageForm": "Churna",
+      "medicineType": "Folklore",
+      "manufacturer": "Neolives",
+      "featured": true
+    },
+    {
+      "sku": "NL-0008",
+      "slug": "charmavyadi-churna",
+      "name": "Charmavyadi Churna",
+      "price": 300.0,
+      "priceLabel": "300",
+      "netQty": "50 g",
+      "weightKg": "0.06",
+      "dosageForm": "Churna",
+      "medicineType": "Folklore",
+      "manufacturer": "Neolives",
+      "featured": true
+    },
+    {
+      "sku": "NL-0009",
+      "slug": "mulvyadi-churna",
+      "name": "Mulvyadi Churna",
+      "price": 500.0,
+      "priceLabel": "500",
+      "netQty": "100 g",
+      "weightKg": "0.11",
+      "dosageForm": "Churna",
+      "medicineType": "Folklore",
+      "manufacturer": "Neolives",
+      "featured": true
+    },
+    {
+      "sku": "NL-0010",
+      "slug": "weight-loss-churna",
+      "name": "Weight Loss Churna",
+      "price": 300.0,
+      "priceLabel": "300",
+      "netQty": "100 g",
+      "weightKg": "0.9",
+      "dosageForm": "Churna",
+      "medicineType": "Folklore",
+      "manufacturer": "Neolives",
+      "featured": true
+    },
+    {
+      "sku": "NL-0011",
+      "slug": "neolife-swasafree",
+      "name": "Neolife Swasafree",
+      "price": 200.0,
+      "priceLabel": "200",
+      "netQty": "200 ml",
+      "weightKg": "0.24",
+      "dosageForm": "Kashayam",
+      "medicineType": "Folklore",
+      "manufacturer": "Neolives",
+      "featured": true
+    },
+    {
+      "sku": "NL-0103",
+      "slug": "kalamegha",
+      "name": "Kalamegha",
+      "price": 100.0,
+      "priceLabel": "100",
+      "netQty": "200 ml",
+      "weightKg": "0.21",
+      "dosageForm": "Kashayam",
+      "medicineType": "Classical",
+      "manufacturer": "Neolives",
+      "featured": true
+    },
+    {
+      "sku": "NL-0104",
+      "slug": "neolife-chaitanya",
+      "name": "Neolife Chaitanya",
+      "price": 150.0,
+      "priceLabel": "150",
+      "netQty": "200 ml",
+      "weightKg": "0.21",
+      "dosageForm": "Kashayam",
+      "medicineType": "Patent",
+      "manufacturer": "Neolives",
+      "featured": true
+    },
+    {
+      "sku": "NL-0185",
+      "slug": "neolife-joint-cure-oil",
+      "name": "Neolife Joint Cure Oil",
+      "price": 200.0,
+      "priceLabel": "200",
+      "netQty": "100 ml",
+      "weightKg": "0.12",
+      "dosageForm": "Oil",
+      "medicineType": "Folklore",
+      "manufacturer": "Neolives",
+      "featured": true
+    },
+    {
+      "sku": "NL-0188",
+      "slug": "neopainil-small",
+      "name": "NeoPainil Small",
+      "price": 350.0,
+      "priceLabel": "350",
+      "netQty": "30 pc",
+      "weightKg": "0.02",
+      "dosageForm": "Capsule",
+      "medicineType": "Patent",
+      "manufacturer": "Neolives",
+      "featured": true,
+      "image": "/assets/products/neopainil-small.jpg",
+      "gallery": [
+        "/assets/products/neopainil-small.jpg",
+        "/assets/products/neopainil-small-brass.jpg",
+        "/assets/products/neopainil-small-closeup.jpg",
+        "/assets/products/neopainil-small-lifestyle.jpg"
+      ]
+    },
+    {
+      "sku": "NL-0272",
+      "slug": "tonicad",
+      "name": "Tonicad",
+      "price": 800.0,
+      "priceLabel": "800",
+      "netQty": "500 ml",
+      "weightKg": "0.62",
+      "expiryDate": "09/01/2027",
+      "dosageForm": "Kashayam",
+      "medicineType": "Patent",
+      "manufacturer": "Neolives",
+      "featured": true
+    },
+    {
+      "sku": "NL-0594",
+      "slug": "neolife-asthama-nivarana-churna",
+      "name": "Neolife  Asthama Nivarana Churna",
+      "price": 300.0,
+      "priceLabel": "300",
+      "netQty": "100 g",
+      "weightKg": "0.065",
+      "dosageForm": "Churna",
+      "medicineType": "Classical",
+      "manufacturer": "Neolives",
+      "featured": true
+    },
+    {
+      "sku": "NL-0595",
+      "slug": "panchavalkala-quatha",
+      "name": "Panchavalkala Quatha",
+      "price": 200.0,
+      "priceLabel": "200",
+      "netQty": "100 g",
+      "weightKg": "0.1",
+      "dosageForm": "Churna",
+      "medicineType": "Classical",
+      "manufacturer": "Neolives",
+      "featured": true
+    },
+    {
+      "sku": "NL-0596",
+      "slug": "neolife-rathi-churna",
+      "name": "Neolife Rathi Churna",
+      "price": 250.0,
+      "priceLabel": "250",
+      "netQty": "50 g",
+      "weightKg": "0.055",
+      "dosageForm": "Churna",
+      "medicineType": "Classical",
+      "manufacturer": "Neolives",
+      "featured": true
+    },
+    {
+      "sku": "NL-0597",
+      "slug": "neolife-aswagandha",
+      "name": "Neolife Aswagandha",
+      "price": 200.0,
+      "priceLabel": "200",
+      "netQty": "100 g",
+      "weightKg": "0.1",
+      "dosageForm": "Churna",
+      "medicineType": "Classical",
+      "manufacturer": "Neolives",
+      "featured": true
+    },
+    {
+      "sku": "NL-0598",
+      "slug": "trifla-churna",
+      "name": "Trifla Churna",
+      "price": 100.0,
+      "priceLabel": "100",
+      "netQty": "50 g",
+      "weightKg": "0.05",
+      "dosageForm": "Churna",
+      "medicineType": "Classical",
+      "manufacturer": "Neolives",
+      "featured": true
+    }
+  ]
+}
