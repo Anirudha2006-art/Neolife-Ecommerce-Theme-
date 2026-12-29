@@ -15,11 +15,24 @@
 		var qvBody = qvModal ? qvModal.querySelector('[data-nl-qv-body]') : null;
 		var backdrop = document.querySelector('[data-nl-backdrop]');
 
+		function setQvState(message) {
+			if (!qvBody) {
+				return;
+			}
+			while (qvBody.firstChild) {
+				qvBody.removeChild(qvBody.firstChild);
+			}
+			var div = document.createElement('div');
+			div.className = 'nl-search-state';
+			div.textContent = message;
+			qvBody.appendChild(div);
+		}
+
 		function openQuickView(productId) {
 			if (!qvModal || !qvBody || !cfg.ajaxUrl || !cfg.nonce) {
 				return;
 			}
-			qvBody.innerHTML = '<div class="nl-search-state">' + ((cfg.i18n && cfg.i18n.loading) || 'Loading product details…') + '</div>';
+			setQvState((cfg.i18n && cfg.i18n.loading) || 'Loading product details…');
 			qvModal.classList.add('is-open');
 			qvModal.setAttribute('aria-hidden', 'false');
 			if (backdrop) {
@@ -37,11 +50,11 @@
 					if (payload && payload.success && payload.data && payload.data.html) {
 						qvBody.innerHTML = payload.data.html;
 					} else {
-						qvBody.innerHTML = '<div class="nl-search-state">' + ((cfg.i18n && cfg.i18n.errorLoad) || 'Unable to load product preview.') + '</div>';
+						setQvState((cfg.i18n && cfg.i18n.errorLoad) || 'Unable to load product preview.');
 					}
 				})
 				.catch(function () {
-					qvBody.innerHTML = '<div class="nl-search-state">' + ((cfg.i18n && cfg.i18n.errorLoad) || 'Unable to load product preview.') + '</div>';
+					setQvState((cfg.i18n && cfg.i18n.errorLoad) || 'Unable to load product preview.');
 				});
 		}
 
@@ -127,15 +140,149 @@
 		});
 
 		// 4. Sticky Mobile Single Product Add to Cart button scrolls/clicks native form.
-		var stickyPdpBtn = document.querySelector('[data-nl-scroll-cart]');
-		if (stickyPdpBtn) {
-			stickyPdpBtn.addEventListener('click', function () {
+		var stickyPdpBtns = document.querySelectorAll('[data-nl-scroll-cart]');
+		stickyPdpBtns.forEach(function (btn) {
+			btn.addEventListener('click', function () {
 				var cartForm = document.querySelector('form.cart');
 				if (cartForm) {
 					cartForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
 				}
 			});
+		});
+
+		// 4b. Single Product Page "Buy Now" flag & variable-product state sync.
+		var cartForm = document.querySelector('form.cart');
+		if (cartForm) {
+			var addBtn = cartForm.querySelector('.single_add_to_cart_button');
+			var buyNowBtn = cartForm.querySelector('[data-nl-buy-now]');
+			var buyNowFlag = cartForm.querySelector('[data-nl-buy-now-flag]');
+
+			function syncBuyNowState() {
+				if (!addBtn || !buyNowBtn) {
+					return;
+				}
+				var isDisabled = addBtn.disabled || addBtn.classList.contains('disabled') || addBtn.classList.contains('wc-variation-selection-needed');
+				buyNowBtn.classList.toggle('disabled', isDisabled);
+				buyNowBtn.classList.toggle('wc-variation-selection-needed', addBtn.classList.contains('wc-variation-selection-needed'));
+				buyNowBtn.setAttribute('aria-disabled', isDisabled ? 'true' : 'false');
+			}
+
+			if (addBtn) {
+				addBtn.addEventListener('click', function () {
+					if (buyNowFlag) {
+						buyNowFlag.value = '0';
+					}
+				});
+			}
+
+			if (buyNowBtn) {
+				buyNowBtn.addEventListener('click', function (event) {
+					if (addBtn && (addBtn.disabled || addBtn.classList.contains('disabled') || addBtn.classList.contains('wc-variation-selection-needed'))) {
+						event.preventDefault();
+						addBtn.click();
+						return;
+					}
+					if (buyNowFlag) {
+						buyNowFlag.value = '1';
+					}
+				});
+
+				syncBuyNowState();
+				if (addBtn && typeof window.MutationObserver === 'function') {
+					var observer = new window.MutationObserver(syncBuyNowState);
+					observer.observe(addBtn, { attributes: true, attributeFilter: ['class', 'disabled'] });
+				}
+				if (window.jQuery) {
+					window.jQuery(cartForm).on('found_variation show_variation hide_variation reset_data woocommerce_variation_has_changed', function () {
+						window.setTimeout(syncBuyNowState, 0);
+					});
+				}
+			}
+
+			// 4c. Tactile +/- Quantity Stepper wrapping native WooCommerce qty input.
+			var qtyWraps = cartForm.querySelectorAll('.quantity');
+			qtyWraps.forEach(function (qtyWrap) {
+				if (qtyWrap.classList.contains('nl-qty-stepper')) {
+					return;
+				}
+				var input = qtyWrap.querySelector('input.qty');
+				if (!input || input.type === 'hidden') {
+					return;
+				}
+				qtyWrap.classList.add('nl-qty-stepper');
+
+				var minusBtn = document.createElement('button');
+				minusBtn.type = 'button';
+				minusBtn.className = 'nl-qty-btn nl-qty-btn--minus';
+				minusBtn.setAttribute('aria-label', 'Decrease quantity');
+				minusBtn.textContent = '−';
+
+				var plusBtn = document.createElement('button');
+				plusBtn.type = 'button';
+				plusBtn.className = 'nl-qty-btn nl-qty-btn--plus';
+				plusBtn.setAttribute('aria-label', 'Increase quantity');
+				plusBtn.textContent = '+';
+
+				qtyWrap.insertBefore(minusBtn, input);
+				qtyWrap.appendChild(plusBtn);
+
+				function stepQty(dir) {
+					var step = parseFloat(input.getAttribute('step') || '1') || 1;
+					var min = parseFloat(input.getAttribute('min') || '1');
+					var maxAttr = input.getAttribute('max');
+					var max = maxAttr && maxAttr !== '' ? parseFloat(maxAttr) : Infinity;
+					var curr = parseFloat(input.value || '1');
+					if (isNaN(curr)) {
+						curr = isNaN(min) ? 1 : min;
+					}
+					var next = curr + dir * step;
+					if (!isNaN(min)) {
+						next = Math.max(min, next);
+					}
+					if (next > max) {
+						next = max;
+					}
+					input.value = String(next);
+					input.dispatchEvent(new Event('input', { bubbles: true }));
+					input.dispatchEvent(new Event('change', { bubbles: true }));
+				}
+
+				minusBtn.addEventListener('click', function () {
+					stepQty(-1);
+				});
+				plusBtn.addEventListener('click', function () {
+					stepQty(1);
+				});
+			});
 		}
+
+		// 4d. Share Product button (Web Share API with clipboard fallback + toast).
+		document.querySelectorAll('[data-nl-share-url]').forEach(function (shareBtn) {
+			shareBtn.addEventListener('click', function () {
+				var shareUrl = shareBtn.getAttribute('data-nl-share-url') || window.location.href;
+				var shareTitle = shareBtn.getAttribute('data-nl-share-title') || document.title;
+
+				function emitToast(msg) {
+					document.dispatchEvent(new CustomEvent('neolife:toast', { detail: { message: msg } }));
+				}
+
+				if (navigator.share) {
+					navigator.share({ title: shareTitle, url: shareUrl }).catch(function () {
+						// User canceled share sheet.
+					});
+					return;
+				}
+				if (navigator.clipboard && navigator.clipboard.writeText) {
+					navigator.clipboard.writeText(shareUrl).then(function () {
+						emitToast('Product link copied to clipboard');
+					}).catch(function () {
+						emitToast('Share link: ' + shareUrl);
+					});
+				} else {
+					emitToast('Share link: ' + shareUrl);
+				}
+			});
+		});
 
 		// 5. Moving Auto-Slide Single Product Gallery (works natively with WooCommerce FlexSlider thumbnails).
 		var galleryWrap = document.querySelector('.woocommerce div.product div.images');
@@ -170,12 +317,12 @@
 				prevBtn.type = 'button';
 				prevBtn.className = 'nl-gallery-arrow';
 				prevBtn.setAttribute('aria-label', 'Previous product image');
-				prevBtn.innerHTML = '&#8249;';
+				prevBtn.textContent = '\u2039';
 				var nextBtn = document.createElement('button');
 				nextBtn.type = 'button';
 				nextBtn.className = 'nl-gallery-arrow';
 				nextBtn.setAttribute('aria-label', 'Next product image');
-				nextBtn.innerHTML = '&#8250;';
+				nextBtn.textContent = '\u203A';
 				navWrap.appendChild(prevBtn);
 				navWrap.appendChild(nextBtn);
 				galleryWrap.appendChild(navWrap);

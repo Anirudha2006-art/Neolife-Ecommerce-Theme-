@@ -265,16 +265,27 @@ function neolife_ajax_quick_view(): void {
 			<?php endif; ?>
 
 			<div class="nl-qv-actions">
-				<a
-					href="<?php echo esc_url( $cta_url ); ?>"
-					class="<?php echo esc_attr( $cta_classes ); ?>"
-					data-quantity="1"
-					data-product_id="<?php echo esc_attr( (string) $product_id ); ?>"
-					data-product_sku="<?php echo esc_attr( $sku ); ?>"
-				>
-					<?php echo esc_html( $cta_label ); ?>
-				</a>
-				<a href="<?php echo esc_url( $permalink ); ?>" class="nl-btn nl-btn--outline">
+				<div class="nl-cta-pair<?php echo $is_simple ? ' has-two-btns' : ''; ?>">
+					<a
+						href="<?php echo esc_url( $cta_url ); ?>"
+						class="<?php echo esc_attr( $cta_classes ); ?>"
+						data-quantity="1"
+						data-product_id="<?php echo esc_attr( (string) $product_id ); ?>"
+						data-product_sku="<?php echo esc_attr( $sku ); ?>"
+					>
+						<?php echo esc_html( $is_simple ? __( 'Add to Cart', 'neolife-ayurveda' ) : $cta_label ); ?>
+					</a>
+					<?php if ( $is_simple && function_exists( 'neolife_get_buy_now_url' ) ) : ?>
+						<a
+							href="<?php echo esc_url( neolife_get_buy_now_url( $product ) ); ?>"
+							class="nl-btn nl-btn--gold nl-buy-now-link"
+							rel="nofollow"
+						>
+							<?php esc_html_e( 'Buy Now', 'neolife-ayurveda' ); ?>
+						</a>
+					<?php endif; ?>
+				</div>
+				<a href="<?php echo esc_url( $permalink ); ?>" class="nl-btn nl-btn--outline nl-qv-details-link">
 					<?php esc_html_e( 'Full Product Details', 'neolife-ayurveda' ); ?>
 				</a>
 			</div>

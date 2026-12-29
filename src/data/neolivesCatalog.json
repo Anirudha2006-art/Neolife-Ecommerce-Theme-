@@ -107,7 +107,11 @@
       "dosageForm": "Kashayam",
       "medicineType": "Patent",
       "manufacturer": "Neolives",
-      "featured": true
+      "featured": true,
+      "image": "/assets/products/neodia-kashayam.jpg",
+      "gallery": [
+        "/assets/products/neodia-kashayam.jpg"
+      ]
     },
     {
       "sku": "NL-0002",
@@ -136,12 +140,9 @@
       "medicineType": "Patent",
       "manufacturer": "Neolives",
       "featured": true,
-      "image": "/assets/products/neopainil-big.jpg",
+      "image": "/assets/products/neopainil-big-real.jpg",
       "gallery": [
-        "/assets/products/neopainil-big.jpg",
-        "/assets/products/neopainil-big-brass.jpg",
-        "/assets/products/neopainil-big-closeup.jpg",
-        "/assets/products/neopainil-big-lifestyle.jpg"
+        "/assets/products/neopainil-big-real.jpg"
       ]
     },
     {
@@ -156,11 +157,9 @@
       "medicineType": "Folklore",
       "manufacturer": "Neolives",
       "featured": true,
-      "image": "/assets/products/madhuniwarana-kwatha.jpg",
+      "image": "/assets/products/madhuniwarana-kwatha-real.jpg",
       "gallery": [
-        "/assets/products/madhuniwarana-kwatha.jpg",
-        "/assets/products/madhuniwarana-kwatha-brass.jpg",
-        "/assets/products/madhuniwarana-kwatha-lifestyle.jpg"
+        "/assets/products/madhuniwarana-kwatha-real.jpg"
       ]
     },
     {
@@ -175,11 +174,9 @@
       "medicineType": "Folklore",
       "manufacturer": "Neolives",
       "featured": true,
-      "image": "/assets/products/vatahara-kashaya.jpg",
+      "image": "/assets/products/vatahara-kashaya-real.jpg",
       "gallery": [
-        "/assets/products/vatahara-kashaya.jpg",
-        "/assets/products/vatahara-kashaya-brass.jpg",
-        "/assets/products/vatahara-kashaya-lifestyle.jpg"
+        "/assets/products/vatahara-kashaya-real.jpg"
       ]
     },
     {
@@ -194,12 +191,9 @@
       "medicineType": "Folklore",
       "manufacturer": "Neolives",
       "featured": true,
-      "image": "/assets/products/neolife-joints-care-churna.jpg",
+      "image": "/assets/products/neolife-joints-care-churna-real.jpg",
       "gallery": [
-        "/assets/products/neolife-joints-care-churna.jpg",
-        "/assets/products/neolife-joints-care-churna-brass.jpg",
-        "/assets/products/neolife-joints-care-churna-closeup.jpg",
-        "/assets/products/neolife-joints-care-churna-lifestyle.jpg"
+        "/assets/products/neolife-joints-care-churna-real.jpg"
       ]
     },
     {
@@ -213,7 +207,11 @@
       "dosageForm": "Churna",
       "medicineType": "Folklore",
       "manufacturer": "Neolives",
-      "featured": true
+      "featured": true,
+      "image": "/assets/products/madhumeha-nivarana-churna.jpg",
+      "gallery": [
+        "/assets/products/madhumeha-nivarana-churna.jpg"
+      ]
     },
     {
       "sku": "NL-0008",
@@ -239,7 +237,12 @@
       "dosageForm": "Churna",
       "medicineType": "Folklore",
       "manufacturer": "Neolives",
-      "featured": true
+      "featured": true,
+      "image": "/assets/products/mulvyadi-churna.jpg",
+      "gallery": [
+        "/assets/products/mulvyadi-churna.jpg",
+        "/assets/products/mulvyadi-churna-benefits.jpg"
+      ]
     },
     {
       "sku": "NL-0010",
@@ -252,7 +255,11 @@
       "dosageForm": "Churna",
       "medicineType": "Folklore",
       "manufacturer": "Neolives",
-      "featured": true
+      "featured": true,
+      "image": "/assets/products/weight-loss-churna.jpg",
+      "gallery": [
+        "/assets/products/weight-loss-churna.jpg"
+      ]
     },
     {
       "sku": "NL-0011",
@@ -317,14 +324,7 @@
       "dosageForm": "Capsule",
       "medicineType": "Patent",
       "manufacturer": "Neolives",
-      "featured": true,
-      "image": "/assets/products/neopainil-small.jpg",
-      "gallery": [
-        "/assets/products/neopainil-small.jpg",
-        "/assets/products/neopainil-small-brass.jpg",
-        "/assets/products/neopainil-small-closeup.jpg",
-        "/assets/products/neopainil-small-lifestyle.jpg"
-      ]
+      "featured": true
     },
     {
       "sku": "NL-0272",

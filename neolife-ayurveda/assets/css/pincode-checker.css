@@ -1,0 +1,896 @@
+/* ==========================================================================
+   NeoLives Mart — Luxury Shiprocket Check Location & PIN Code Serviceability
+   Palette: Deep Forest (#073B2B / #0C5138 / #0F6A48), Ivory (#F8F6EF),
+            Antique Gold (#C6A45B / #E2C785)
+   ========================================================================== */
+
+/* 1. Header "Deliver to" Location Pill */
+body .nl-header-location {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.38rem 0.78rem 0.38rem 0.58rem;
+	border-radius: 999px;
+	border: 1px solid rgba(198, 164, 91, 0.48);
+	background: linear-gradient(135deg, rgba(248, 246, 239, 0.96) 0%, rgba(241, 236, 222, 0.92) 100%);
+	color: #073B2B;
+	cursor: pointer;
+	font-family: var(--nl-font-body, 'Plus Jakarta Sans', sans-serif);
+	text-align: left;
+	line-height: 1.1;
+	transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+	box-shadow: 0 2px 8px rgba(7, 59, 43, 0.06);
+	white-space: nowrap;
+}
+
+body .nl-header-location svg {
+	color: #0C5138;
+	flex-shrink: 0;
+	transition: transform 200ms ease, color 180ms ease;
+}
+
+body .nl-header-location:hover,
+body .nl-header-location:focus-visible {
+	border-color: #0C5138;
+	background: linear-gradient(135deg, #FFFFFF 0%, #F4EFE2 100%);
+	box-shadow: 0 6px 18px rgba(7, 59, 43, 0.14);
+	transform: translateY(-1px);
+	outline: none;
+}
+
+body .nl-header-location:hover svg {
+	color: #B58A32;
+	transform: translateY(-1px);
+}
+
+body .nl-header-location.is-serviceable {
+	border-color: rgba(15, 106, 72, 0.58);
+	background: linear-gradient(135deg, #F1F8F4 0%, #FFFFFF 100%);
+}
+
+body .nl-header-location.is-serviceable svg {
+	color: #0F6A48;
+}
+
+.nl-header-location__text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.nl-header-location__label {
+	font-size: 0.62rem;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: #5C6B61;
+}
+
+.nl-header-location__value {
+	font-size: 0.76rem;
+	font-weight: 700;
+	color: #073B2B;
+	max-width: 112px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* 2. Check Location Card (PDP, Cart, Shortcode, Modal Body) */
+body .nl-pin-card {
+	position: relative;
+	margin: 1.15rem 0;
+	padding: 1.15rem 1.2rem;
+	border-radius: 14px;
+	border: 1px solid rgba(198, 164, 91, 0.45);
+	background:
+		radial-gradient(circle at 100% 0%, rgba(198, 164, 91, 0.12), transparent 46%),
+		linear-gradient(165deg, #FFFFFF 0%, #FAF8F2 100%);
+	box-shadow: 0 10px 28px rgba(7, 59, 43, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+	overflow: hidden;
+}
+
+body .nl-pin-card::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	background: linear-gradient(90deg, #073B2B 0%, #0F6A48 48%, #C6A45B 100%);
+}
+
+body .nl-pin-card.is-compact {
+	padding: 0.95rem 1rem;
+	margin: 0 0 1rem;
+	border-radius: 12px;
+}
+
+body .nl-pin-card--modal {
+	margin: 0;
+	border: none;
+	box-shadow: none;
+	background: transparent;
+	padding: 0;
+}
+
+body .nl-pin-card--modal::before {
+	display: none;
+}
+
+.nl-pin-card__head {
+	display: flex;
+	align-items: center;
+	gap: 0.72rem;
+	margin-bottom: 0.85rem;
+}
+
+.nl-pin-card__icon {
+	width: 38px;
+	height: 38px;
+	flex-shrink: 0;
+	border-radius: 10px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(145deg, #073B2B 0%, #0F6A48 100%);
+	color: #E2C785;
+	box-shadow: 0 6px 14px rgba(7, 59, 43, 0.22);
+}
+
+.nl-pin-card__titles {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	flex: 1;
+}
+
+.nl-pin-card__title {
+	font-family: var(--nl-font-heading, 'Cormorant Garamond', Georgia, serif);
+	font-size: 1.18rem;
+	font-weight: 700;
+	line-height: 1.15;
+	color: #073B2B;
+	margin: 0;
+	cursor: pointer;
+}
+
+.nl-pin-card.is-compact .nl-pin-card__title {
+	font-size: 1.05rem;
+}
+
+.nl-pin-card__sub {
+	font-size: 0.74rem;
+	color: #5C6B61;
+	margin-top: 0.14rem;
+	line-height: 1.3;
+}
+
+.nl-pin-card__live {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.34rem;
+	padding: 0.24rem 0.56rem;
+	border-radius: 999px;
+	background: rgba(15, 106, 72, 0.1);
+	border: 1px solid rgba(15, 106, 72, 0.28);
+	color: #0C5138;
+	font-size: 0.66rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	flex-shrink: 0;
+}
+
+.nl-pin-card__pulse {
+	width: 7px;
+	height: 7px;
+	border-radius: 999px;
+	background: #0F6A48;
+	box-shadow: 0 0 0 0 rgba(15, 106, 72, 0.65);
+	animation: nlPinPulse 2s ease-out infinite;
+}
+
+@keyframes nlPinPulse {
+	0% {
+		box-shadow: 0 0 0 0 rgba(15, 106, 72, 0.55);
+	}
+	70% {
+		box-shadow: 0 0 0 6px rgba(15, 106, 72, 0);
+	}
+	100% {
+		box-shadow: 0 0 0 0 rgba(15, 106, 72, 0);
+	}
+}
+
+/* 3. Integrated Input + Gold/Forest Action Bar */
+.nl-pin-form {
+	display: flex;
+	align-items: stretch;
+	gap: 0.5rem;
+}
+
+.nl-pin-form.is-shaking {
+	animation: nlPinShake 360ms ease;
+}
+
+@keyframes nlPinShake {
+	0%, 100% { transform: translateX(0); }
+	20% { transform: translateX(-6px); }
+	45% { transform: translateX(6px); }
+	70% { transform: translateX(-3px); }
+}
+
+.nl-pin-input-wrap {
+	position: relative;
+	flex: 1;
+	display: flex;
+	align-items: center;
+}
+
+body .nl-pin-input {
+	width: 100% !important;
+	min-height: 46px !important;
+	padding: 0.65rem 2.2rem 0.65rem 0.95rem !important;
+	border: 1.5px solid #D8D0BC !important;
+	border-radius: 10px !important;
+	background: #FFFFFF !important;
+	color: #073B2B !important;
+	font-size: 0.92rem !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.08em;
+	font-variant-numeric: tabular-nums;
+	box-shadow: inset 0 1px 2px rgba(7, 59, 43, 0.04);
+	transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+body .nl-pin-input::placeholder {
+	letter-spacing: 0;
+	font-weight: 400;
+	color: #8C8B7E;
+}
+
+body .nl-pin-input:focus {
+	outline: none !important;
+	border-color: #0C5138 !important;
+	box-shadow: 0 0 0 3px rgba(12, 81, 56, 0.14) !important;
+}
+
+.nl-pin-clear {
+	position: absolute;
+	right: 0.5rem;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 26px;
+	height: 26px;
+	border: none;
+	border-radius: 999px;
+	background: rgba(7, 59, 43, 0.08);
+	color: #073B2B;
+	font-size: 1rem;
+	line-height: 1;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: background 150ms ease, color 150ms ease;
+}
+
+.nl-pin-clear:hover {
+	background: rgba(7, 59, 43, 0.18);
+}
+
+.nl-pin-clear[hidden] {
+	display: none !important;
+}
+
+body .nl-pin-submit {
+	position: relative;
+	min-width: 108px;
+	min-height: 46px;
+	padding: 0.65rem 1.25rem;
+	border: 1px solid #073B2B;
+	border-radius: 10px;
+	background: linear-gradient(135deg, #073B2B 0%, #0C5138 55%, #0F6A48 100%);
+	color: #FFFFFF;
+	font-size: 0.84rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem;
+	box-shadow: 0 6px 16px rgba(7, 59, 43, 0.22);
+	transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+body .nl-pin-submit:hover:not(:disabled) {
+	transform: translateY(-1px);
+	box-shadow: 0 10px 22px rgba(7, 59, 43, 0.3);
+	filter: brightness(1.06);
+}
+
+body .nl-pin-submit:disabled {
+	opacity: 0.78;
+	cursor: wait;
+}
+
+.nl-pin-submit__spinner {
+	display: none;
+	width: 15px;
+	height: 15px;
+	border-radius: 999px;
+	border: 2px solid rgba(255, 255, 255, 0.35);
+	border-top-color: #E2C785;
+	animation: nlPinSpin 0.7s linear infinite;
+}
+
+.nl-pin-submit.is-loading .nl-pin-submit__label {
+	display: none;
+}
+
+.nl-pin-submit.is-loading .nl-pin-submit__spinner {
+	display: inline-block;
+}
+
+@keyframes nlPinSpin {
+	to { transform: rotate(360deg); }
+}
+
+/* 4. Result Panel States */
+.nl-pin-result {
+	margin-top: 0.85rem;
+	padding: 0.92rem 1rem;
+	border-radius: 12px;
+	border: 1px solid #E4DFD2;
+	background: #FFFFFF;
+	animation: nlPinReveal 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nl-pin-result[hidden] {
+	display: none !important;
+}
+
+@keyframes nlPinReveal {
+	from { opacity: 0; transform: translateY(6px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+.nl-pin-result.is-serviceable {
+	border-color: rgba(15, 106, 72, 0.36);
+	background: linear-gradient(155deg, #F1F9F4 0%, #FFFFFF 100%);
+	box-shadow: 0 6px 20px rgba(15, 106, 72, 0.09);
+}
+
+.nl-pin-result.is-prepaid {
+	border-color: rgba(198, 164, 91, 0.55);
+	background: linear-gradient(155deg, #FCF8EC 0%, #FFFFFF 100%);
+}
+
+.nl-pin-result.is-pending {
+	border-color: rgba(198, 164, 91, 0.42);
+	background: linear-gradient(155deg, #FAF7EE 0%, #FFFFFF 100%);
+}
+
+.nl-pin-result.is-unavailable,
+.nl-pin-result.is-error {
+	border-color: rgba(155, 44, 44, 0.32);
+	background: linear-gradient(155deg, #FDF3F2 0%, #FFFFFF 100%);
+}
+
+.nl-pin-result__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 0.65rem;
+}
+
+.nl-pin-result__loc {
+	display: flex;
+	flex-direction: column;
+	gap: 0.16rem;
+	min-width: 0;
+}
+
+.nl-pin-result__pin {
+	font-size: 0.9rem;
+	font-weight: 700;
+	color: #073B2B;
+	line-height: 1.25;
+}
+
+.nl-pin-result__note {
+	font-size: 0.78rem;
+	color: #425249;
+	line-height: 1.38;
+}
+
+.nl-pin-pill {
+	flex-shrink: 0;
+	padding: 0.24rem 0.62rem;
+	border-radius: 999px;
+	font-size: 0.66rem;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+.nl-pin-pill.is-ok {
+	background: #0C5138;
+	color: #FFFFFF;
+}
+
+.nl-pin-pill.is-prepaid {
+	background: #C6A45B;
+	color: #073B2B;
+}
+
+.nl-pin-pill.is-pending {
+	background: #EFE7CE;
+	color: #5C4716;
+}
+
+.nl-pin-pill.is-unavailable {
+	background: #9B2C2C;
+	color: #FFFFFF;
+}
+
+.nl-pin-status-row {
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+}
+
+.nl-pin-badge.is-error {
+	width: 22px;
+	height: 22px;
+	flex-shrink: 0;
+	border-radius: 999px;
+	background: #9B2C2C;
+	color: #FFFFFF;
+	font-size: 0.78rem;
+	font-weight: 800;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.nl-pin-msg {
+	margin: 0;
+	font-size: 0.8rem;
+	color: #7A2323;
+	line-height: 1.4;
+}
+
+/* 5. Real Shiprocket Metric Tiles Grid */
+.nl-pin-metrics {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.5rem;
+	margin-top: 0.8rem;
+}
+
+.nl-pin-metric {
+	padding: 0.6rem 0.72rem;
+	border-radius: 9px;
+	border: 1px solid rgba(7, 59, 43, 0.1);
+	background: rgba(255, 255, 255, 0.92);
+	display: flex;
+	flex-direction: column;
+	gap: 0.12rem;
+}
+
+.nl-pin-metric.is-highlight {
+	border-color: rgba(15, 106, 72, 0.28);
+	background: linear-gradient(135deg, #073B2B 0%, #0C5138 100%);
+	color: #FFFFFF;
+}
+
+.nl-pin-metric.is-highlight .nl-pin-metric__label {
+	color: #E2C785;
+}
+
+.nl-pin-metric.is-highlight .nl-pin-metric__value {
+	color: #FFFFFF;
+}
+
+.nl-pin-metric.is-ok .nl-pin-metric__value {
+	color: #0F6A48;
+}
+
+.nl-pin-metric.is-muted .nl-pin-metric__value {
+	color: #7D6735;
+}
+
+.nl-pin-metric__label {
+	font-size: 0.65rem;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: #637268;
+}
+
+.nl-pin-metric__value {
+	font-size: 0.84rem;
+	font-weight: 700;
+	color: #073B2B;
+	line-height: 1.25;
+}
+
+/* 6. Expandable Live Courier Partners Table */
+.nl-pin-couriers {
+	margin-top: 0.75rem;
+	border-top: 1px dashed rgba(7, 59, 43, 0.16);
+	padding-top: 0.62rem;
+}
+
+.nl-pin-couriers__summary {
+	cursor: pointer;
+	font-size: 0.76rem;
+	font-weight: 700;
+	color: #0C5138;
+	list-style: none;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.18rem 0;
+}
+
+.nl-pin-couriers__summary::-webkit-details-marker {
+	display: none;
+}
+
+.nl-pin-couriers__summary::after {
+	content: '+';
+	font-size: 1rem;
+	font-weight: 600;
+	color: #B58A32;
+	transition: transform 180ms ease;
+}
+
+.nl-pin-couriers[open] .nl-pin-couriers__summary::after {
+	content: '−';
+}
+
+.nl-pin-couriers__list {
+	list-style: none;
+	margin: 0.52rem 0 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.42rem;
+}
+
+.nl-pin-courier {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.65rem;
+	padding: 0.52rem 0.68rem;
+	border-radius: 8px;
+	background: #F8F6EF;
+	border: 1px solid #E4DFD2;
+}
+
+.nl-pin-courier__name {
+	font-size: 0.8rem;
+	color: #073B2B;
+	display: block;
+}
+
+.nl-pin-courier__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.3rem;
+	margin-top: 0.2rem;
+}
+
+.nl-pin-tag {
+	font-size: 0.62rem;
+	font-weight: 700;
+	padding: 0.12rem 0.4rem;
+	border-radius: 4px;
+	background: #FFFFFF;
+	border: 1px solid #D8D0BC;
+	color: #425249;
+}
+
+.nl-pin-tag.is-cod {
+	background: rgba(15, 106, 72, 0.1);
+	border-color: rgba(15, 106, 72, 0.25);
+	color: #0C5138;
+}
+
+.nl-pin-tag.is-rating {
+	background: #FFF9E8;
+	border-color: rgba(198, 164, 91, 0.45);
+	color: #7D5E18;
+}
+
+.nl-pin-courier__right {
+	text-align: right;
+	flex-shrink: 0;
+}
+
+.nl-pin-courier__rate {
+	display: block;
+	font-size: 0.86rem;
+	color: #073B2B;
+}
+
+.nl-pin-courier__eta {
+	font-size: 0.68rem;
+	color: #5C6B61;
+}
+
+/* 7. Result Actions, Admin Setup Link & Footnote */
+.nl-pin-result__actions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.65rem;
+	margin-top: 0.78rem;
+	padding-top: 0.62rem;
+	border-top: 1px solid rgba(7, 59, 43, 0.08);
+	flex-wrap: wrap;
+}
+
+body .nl-pin-checkout-btn {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.42rem 0.86rem;
+	border-radius: 8px;
+	background: linear-gradient(135deg, #C6A45B 0%, #DFC37E 100%);
+	color: #073B2B !important;
+	font-size: 0.76rem;
+	font-weight: 700;
+	text-decoration: none !important;
+	transition: transform 160ms ease, filter 160ms ease;
+}
+
+body .nl-pin-checkout-btn:hover {
+	transform: translateY(-1px);
+	filter: brightness(1.04);
+}
+
+.nl-pin-link-btn {
+	border: none;
+	background: transparent;
+	color: #0C5138;
+	font-size: 0.76rem;
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	cursor: pointer;
+	padding: 0.25rem 0;
+}
+
+.nl-pin-link-btn:hover {
+	color: #B58A32;
+}
+
+.nl-pin-admin-link {
+	display: inline-block;
+	margin-top: 0.55rem;
+	font-size: 0.76rem;
+	font-weight: 700;
+	color: #0C5138;
+	text-decoration: underline;
+}
+
+.nl-pin-timestamp {
+	margin: 0.48rem 0 0;
+	font-size: 0.66rem;
+	color: #6B776F;
+	letter-spacing: 0.01em;
+}
+
+.nl-pin-card__foot {
+	margin-top: 0.7rem;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.nl-pin-card__hint {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.36rem;
+	font-size: 0.74rem;
+	color: #5C6B61;
+}
+
+.nl-pin-card__hint svg {
+	color: #0C5138;
+}
+
+/* 8. Shimmer Skeleton Loader */
+.nl-pin-skeleton {
+	display: flex;
+	flex-direction: column;
+	gap: 0.55rem;
+}
+
+.nl-pin-skeleton__grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 0.5rem;
+}
+
+.nl-pin-skeleton__bar {
+	display: block;
+	height: 36px;
+	border-radius: 8px;
+	background: linear-gradient(90deg, #EFEBE0 25%, #FAF8F1 50%, #EFEBE0 75%);
+	background-size: 200% 100%;
+	animation: nlPinShimmer 1.3s ease-in-out infinite;
+}
+
+.nl-pin-skeleton__bar.is-lg {
+	height: 22px;
+	width: 72%;
+}
+
+.nl-pin-skeleton__bar.is-sm {
+	height: 14px;
+	width: 48%;
+}
+
+@keyframes nlPinShimmer {
+	from { background-position: 200% 0; }
+	to { background-position: -200% 0; }
+}
+
+/* 9. Global Check Location Modal */
+.nl-pin-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 100020;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1rem;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 220ms ease, visibility 220ms ease;
+}
+
+.nl-pin-modal.is-open {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+}
+
+.nl-pin-modal__dialog {
+	width: 100%;
+	max-width: 500px;
+	max-height: 90vh;
+	overflow-y: auto;
+	border-radius: 18px;
+	background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F2 100%);
+	border: 1px solid rgba(198, 164, 91, 0.52);
+	box-shadow: 0 28px 70px rgba(4, 31, 22, 0.36);
+	transform: translateY(18px) scale(0.97);
+	transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nl-pin-modal.is-open .nl-pin-modal__dialog {
+	transform: translateY(0) scale(1);
+}
+
+.nl-pin-modal__banner {
+	position: relative;
+	padding: 1.35rem 3.2rem 1.2rem 1.45rem;
+	background:
+		radial-gradient(circle at 92% 18%, rgba(198, 164, 91, 0.28), transparent 44%),
+		linear-gradient(135deg, #041F16 0%, #073B2B 60%, #0C5138 100%);
+	color: #FFFFFF;
+	border-bottom: 2px solid #C6A45B;
+}
+
+.nl-pin-modal__eyebrow {
+	display: inline-block;
+	font-size: 0.66rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: #E2C785;
+	margin-bottom: 0.28rem;
+}
+
+.nl-pin-modal__title {
+	margin: 0;
+	font-family: var(--nl-font-heading, 'Cormorant Garamond', Georgia, serif);
+	font-size: 1.55rem;
+	font-weight: 700;
+	line-height: 1.15;
+	color: #FFFFFF;
+}
+
+.nl-pin-modal__desc {
+	margin: 0.35rem 0 0;
+	font-size: 0.8rem;
+	line-height: 1.45;
+	color: rgba(248, 246, 239, 0.86);
+}
+
+.nl-pin-modal__close {
+	position: absolute;
+	top: 1rem;
+	right: 1rem;
+	width: 34px;
+	height: 34px;
+	border-radius: 999px;
+	border: 1px solid rgba(226, 199, 133, 0.45);
+	background: rgba(255, 255, 255, 0.08);
+	color: #F8F6EF;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: background 180ms ease, transform 180ms ease;
+}
+
+.nl-pin-modal__close:hover {
+	background: rgba(226, 199, 133, 0.22);
+	transform: rotate(90deg);
+}
+
+.nl-pin-modal__body {
+	padding: 1.3rem 1.45rem 1.45rem;
+}
+
+/* 10. Mobile & Reduced-Motion Tuning */
+@media (max-width: 780px) {
+	body .nl-header-location {
+		padding: 0.42rem;
+		border-radius: 10px;
+		min-width: 38px;
+		min-height: 38px;
+		justify-content: center;
+	}
+	.nl-header-location__text {
+		display: none;
+	}
+}
+
+@media (max-width: 480px) {
+	.nl-pin-form {
+		flex-direction: column;
+	}
+	body .nl-pin-submit {
+		width: 100%;
+	}
+	.nl-pin-metrics {
+		grid-template-columns: 1fr;
+	}
+	.nl-pin-result__head {
+		flex-direction: column;
+	}
+	.nl-pin-modal__body,
+	.nl-pin-modal__banner {
+		padding-left: 1.1rem;
+		padding-right: 1.1rem;
+	}
+	.nl-pin-modal__banner {
+		padding-right: 3.1rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nl-pin-card__pulse,
+	.nl-pin-skeleton__bar,
+	.nl-pin-submit__spinner,
+	.nl-pin-result,
+	.nl-pin-form.is-shaking {
+		animation: none !important;
+	}
+	.nl-pin-modal,
+	.nl-pin-modal__dialog,
+	body .nl-header-location,
+	body .nl-pin-submit {
+		transition: none !important;
+	}
+}

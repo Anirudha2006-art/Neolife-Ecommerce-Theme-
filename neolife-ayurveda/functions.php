@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEOLIFE_THEME_VERSION', '2.19.0' );
+define( 'NEOLIFE_THEME_VERSION', '2.29.0' );
 define( 'NEOLIFE_THEME_DIR', get_template_directory() );
 define( 'NEOLIFE_THEME_URI', get_template_directory_uri() );
 
@@ -316,6 +316,32 @@ function neolife_ayurveda_enqueue_assets(): void {
 		);
 	}
 
+	$pin_abs = NEOLIFE_THEME_DIR . '/assets/js/pincode-checker.js';
+	if ( is_readable( $pin_abs ) ) {
+		wp_enqueue_script(
+			'neolife-pincode-checker',
+			NEOLIFE_THEME_URI . '/assets/js/pincode-checker.js',
+			[],
+			NEOLIFE_THEME_VERSION . '.' . (string) filemtime( $pin_abs ),
+			true
+		);
+		wp_localize_script(
+			'neolife-pincode-checker',
+			'neolifePinCfg',
+			[
+				'ajaxUrl'       => admin_url( 'admin-ajax.php' ),
+				'nonce'         => wp_create_nonce( 'neolife_storefront_nonce' ),
+				'checkoutUrl'   => class_exists( 'WooCommerce' ) ? wc_get_checkout_url() : '',
+				'isAdmin'       => current_user_can( 'manage_options' ),
+				'adminSetupUrl' => current_user_can( 'manage_options' ) ? admin_url( 'themes.php?page=neolife-shiprocket-pin' ) : '',
+				'i18n'          => [
+					'checkPin'   => __( 'Check PIN', 'neolife-ayurveda' ),
+					'invalidPin' => __( 'Please enter a valid 6-digit Indian PIN code (e.g. 576101).', 'neolife-ayurveda' ),
+				],
+			]
+		);
+	}
+
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}
@@ -399,6 +425,9 @@ $neolife_includes = [
 	'/inc/legal-content.php',
 	'/inc/legal-manager.php',
 	'/inc/invoice.php',
+	'/inc/order-tracking.php',
+	'/inc/shiprocket-pincode.php',
+	'/inc/seo.php',
 	'/inc/brand-protection.php',
 	'/inc/trust-badges.php',
 ];

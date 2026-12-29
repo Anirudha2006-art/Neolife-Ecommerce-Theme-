@@ -1,9 +1,9 @@
 PROPRIETARY SOFTWARE & DESIGN LICENSE
 ========================================================================
 Theme Name: NeoLives Mart Enterprise Ayurveda
-Owner: Neolives Wellness Private Limited
+Owner: NEOLIVES WELLNESS CENTER PRIVATE LIMITED (CIN: U21003KA2026PTC227457)
 Official Website: https://neolivesmart.store
-Version: 2.13.0
+Version: 2.29.0
 
 ALL RIGHTS RESERVED.
 
@@ -11,7 +11,7 @@ This WordPress and WooCommerce theme, including all PHP templates, CSS
 stylesheets, JavaScript source code, visual layouts, ornamental motifs,
 invoice/bill templates, product data schemas, and bespoke design assets,
 is the exclusive proprietary intellectual property of Neolives Wellness
-Private Limited.
+Center Private Limited.
 
 UNAUTHORIZED USE PROHIBITED:
 - Copying, cloning, duplicating, or reverse-engineering this theme for
@@ -20,7 +20,7 @@ UNAUTHORIZED USE PROHIBITED:
   repositories, or stripping copyright/provenance notices is prohibited.
 - Product photography and brand marks ("NeoLives Mart", "Neolife", and
   the NeoLives emblem) may not be extracted or reused without prior
-  written authorization from Neolives Wellness Private Limited.
+  written authorization from Neolives Wellness Center Private Limited.
 
 This software is licensed solely for authorized deployment by Neolives
-Wellness Private Limited on its approved storefront domains.
+Wellness Center Private Limited on its approved storefront domains.

@@ -8,14 +8,16 @@
 
 	var DICT = {
 		'NeoLives Mart': 'ನಿಯೋಲೈವ್ಸ್ ಮಾರ್ಟ್',
-		'Neolives Wellness Private Limited': 'ನಿಯೋಲೈವ್ಸ್ ವೆಲ್ನೆಸ್ ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್',
-		'NeoLife Wellness Private Limited': 'ನಿಯೋಲೈವ್ಸ್ ವೆಲ್ನೆಸ್ ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್',
+		'Neolives Wellness Center Private Limited': 'ನಿಯೋಲೈವ್ಸ್ ವೆಲ್ನೆಸ್ ಸೆಂಟರ್ ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್',
+		'NEOLIVES WELLNESS CENTER PRIVATE LIMITED': 'ನಿಯೋಲೈವ್ಸ್ ವೆಲ್ನೆಸ್ ಸೆಂಟರ್ ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್',
+		'Neolives Wellness Private Limited': 'ನಿಯೋಲೈವ್ಸ್ ವೆಲ್ನೆಸ್ ಸೆಂಟರ್ ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್',
+		'NeoLife Wellness Private Limited': 'ನಿಯೋಲೈವ್ಸ್ ವೆಲ್ನೆಸ್ ಸೆಂಟರ್ ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್',
 		'Traditional Healing. Modern Wellness.': 'ಸಾಂಪ್ರದಾಯಿಕ ಚಿಕಿತ್ಸೆ. ಆಧುನಿಕ ಆರೋಗ್ಯ.',
 		'Ancient Wisdom. Modern Wellness.': 'ಪ್ರಾಚೀನ ಜ್ಞಾನ. ಆಧುನಿಕ ಆರೋಗ್ಯ.',
 		'neolivesmart.store · Ancient Wisdom. Modern Wellness.': 'neolivesmart.store · ಪ್ರಾಚೀನ ಜ್ಞಾನ. ಆಧುನಿಕ ಆರೋಗ್ಯ.',
 		'neolivesmart.store · Traditional Healing. Modern Wellness.': 'neolivesmart.store · ಸಾಂಪ್ರದಾಯಿಕ ಚಿಕಿತ್ಸೆ. ಆಧುನಿಕ ಆರೋಗ್ಯ.',
-		'Ancient Wisdom. Modern Wellness. Customer-facing online store of Neolives Wellness Private Limited serving customers across India (INR ₹).':
-			'ಪ್ರಾಚೀನ ಜ್ಞಾನ. ಆಧುನಿಕ ಆರೋಗ್ಯ. ಭಾರತದಾದ್ಯಂತ ಗ್ರಾಹಕರಿಗೆ ಸೇವೆ ಸಲ್ಲಿಸುವ ನಿಯೋಲೈವ್ಸ್ ವೆಲ್ನೆಸ್ ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್‌ನ ಆನ್‌ಲೈನ್ ಮಳಿಗೆ (INR ₹).',
+		'Ancient Wisdom. Modern Wellness. Customer-facing online store of Neolives Wellness Center Private Limited serving customers across India (INR ₹).':
+			'ಪ್ರಾಚೀನ ಜ್ಞಾನ. ಆಧುನಿಕ ಆರೋಗ್ಯ. ಭಾರತದಾದ್ಯಂತ ಗ್ರಾಹಕರಿಗೆ ಸೇವೆ ಸಲ್ಲಿಸುವ ನಿಯೋಲೈವ್ಸ್ ವೆಲ್ನೆಸ್ ಸೆಂಟರ್ ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್‌ನ ಆನ್‌ಲೈನ್ ಮಳಿಗೆ (INR ₹).',
 		'Complimentary standard shipping across India on orders above ₹999 · Secure UPI, Cards & COD':
 			'₹999 ಮೇಲ್ಪಟ್ಟ ಆರ್ಡರ್‌ಗಳಿಗೆ ಭಾರತದಾದ್ಯಂತ ಉಚಿತ ವಿತರಣೆ · ಸುರಕ್ಷಿತ UPI, ಕಾರ್ಡ್‌ಗಳು ಮತ್ತು COD',
 		'Home': 'ಮುಖಪುಟ',

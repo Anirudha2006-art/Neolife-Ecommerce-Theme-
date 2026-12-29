@@ -639,7 +639,7 @@ function neolife_customize_register( WP_Customize_Manager $wp_customize ): void 
 	$wp_customize->add_setting(
 		'nl_razorpay_unavailable',
 		[
-			'default'           => true,
+			'default'           => false,
 			'sanitize_callback' => 'neolife_sanitize_checkbox',
 		]
 	);
@@ -906,7 +906,7 @@ function neolife_customize_register( WP_Customize_Manager $wp_customize ): void 
 	$wp_customize->add_setting(
 		'nl_footer_about_text',
 		[
-			'default'           => __( 'Ancient Wisdom. Modern Wellness. Customer-facing online store of Neolives Wellness Private Limited serving customers across India (INR ₹).', 'neolife-ayurveda' ),
+			'default'           => __( 'Ancient Wisdom. Modern Wellness. Customer-facing online store of Neolives Wellness Center Private Limited serving customers across India (INR ₹).', 'neolife-ayurveda' ),
 			'sanitize_callback' => 'sanitize_textarea_field',
 		]
 	);

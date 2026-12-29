@@ -10,10 +10,10 @@ import {
 
 export const IMAGES = {
   hero: '/src/assets/images/hero_ayurveda_botanicals_1798272008118.jpg',
-  rasayana: '/src/assets/images/product_rasayana_jar_1798272011484.jpg',
-  oil: '/src/assets/images/product_herbal_oil_1798272011794.jpg',
-  capsules: '/src/assets/images/product_herbal_capsules_1798272012174.jpg',
-  tea: '/src/assets/images/product_herbal_tea_1798272011699.jpg',
+  rasayana: '/src/assets/images/wellness_herbs_mortar_1798278791549.jpg',
+  oil: '/src/assets/images/wellness_spa_abhyanga_1798278790436.jpg',
+  capsules: '/src/assets/images/wellness_consultation_room_1798278792278.jpg',
+  tea: '/src/assets/images/wellness_morning_ritual_1798278790924.jpg',
   center: '/src/assets/images/editorial_wellness_center_1798272012962.jpg',
   wellnessAbhyanga: '/src/assets/images/wellness_spa_abhyanga_1798278790436.jpg',
   wellnessMorning: '/src/assets/images/wellness_morning_ritual_1798278790924.jpg',
@@ -146,10 +146,10 @@ export const CATALOG_META = {
 };
 
 const TYPE_IMAGE_MAP: Record<string, string> = {
-  patent: IMAGES.capsules,
-  classical: IMAGES.rasayana,
-  panchagavya: IMAGES.oil,
-  folklore: IMAGES.tea,
+  patent: IMAGES.wellnessConsultation,
+  classical: IMAGES.wellnessHerbs,
+  panchagavya: IMAGES.wellnessAbhyanga,
+  folklore: IMAGES.wellnessMorning,
 };
 
 export const CATEGORIES: CategoryItem[] = rawCategories.map((c) => ({
@@ -157,7 +157,7 @@ export const CATEGORIES: CategoryItem[] = rawCategories.map((c) => ({
   name: c.name,
   nameKn: c.name,
   description: c.group === 'type' ? `${c.count} ${c.name} formulations` : `${c.count} ${c.name} products`,
-  image: TYPE_IMAGE_MAP[c.id] || (c.group === 'form' ? IMAGES.wellnessHerbs : IMAGES.rasayana),
+  image: TYPE_IMAGE_MAP[c.id] || IMAGES.wellnessHerbs,
   count: c.count,
 }));
 

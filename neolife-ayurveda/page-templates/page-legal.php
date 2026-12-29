@@ -71,7 +71,7 @@ $nl_updated_label = '' !== trim( (string) ( $nl_settings['last_updated_override'
 						?>
 					</span>
 					<span aria-hidden="true">·</span>
-					<span><?php echo esc_html( $nl_settings['legal_business_name'] ?? 'Neolives Wellness Private Limited' ); ?></span>
+					<span><?php echo esc_html( $nl_settings['legal_business_name'] ?? 'NEOLIVES WELLNESS CENTER PRIVATE LIMITED' ); ?></span>
 				</div>
 			</div>
 		</section>

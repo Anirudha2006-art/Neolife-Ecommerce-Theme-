@@ -2,7 +2,7 @@
 /**
  * Proprietary Brand Protection, Signature Styling & Security Hardening
  *
- * Owner: Neolives Wellness Private Limited (https://neolivesmart.store)
+ * Owner: Neolives Wellness Center Private Limited (https://neolivesmart.store)
  * Unauthorized copying, cloning, resale, or redistribution of this theme is
  * strictly prohibited under applicable intellectual property laws.
  *
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEOLIFE_PROPRIETARY_OWNER', 'Neolives Wellness Private Limited' );
+define( 'NEOLIFE_PROPRIETARY_OWNER', 'Neolives Wellness Center Private Limited' );
 define( 'NEOLIFE_PROPRIETARY_ORIGIN', 'https://neolivesmart.store' );
 define( 'NEOLIFE_THEME_FINGERPRINT', strtoupper( substr( hash( 'sha256', 'NeolivesWellnessPvtLtd|neolivesmart.store|' . NEOLIFE_THEME_VERSION ), 0, 16 ) ) );
 

@@ -31,7 +31,7 @@ function neolife_get_legal_groups(): array {
 	return [
 		'company' => [
 			'title'       => __( 'Company Information', 'neolife-ayurveda' ),
-			'description' => __( 'Learn about Neolives Wellness Private Limited, the NeoLives Mart brand, how to reach us, and answers to common questions.', 'neolife-ayurveda' ),
+			'description' => __( 'Learn about Neolives Wellness Center Private Limited, the NeoLives Mart brand, how to reach us, and answers to common questions.', 'neolife-ayurveda' ),
 		],
 		'shopping' => [
 			'title'       => __( 'Shopping Policies', 'neolife-ayurveda' ),
@@ -86,7 +86,7 @@ function neolife_get_legal_pages_registry(): array {
 		'about-us' => [
 			'title'       => __( 'About Us', 'neolife-ayurveda' ),
 			'group'       => 'company',
-			'excerpt'     => __( 'Overview of Neolives Wellness Private Limited and the NeoLives Mart online Ayurvedic storefront.', 'neolife-ayurveda' ),
+			'excerpt'     => __( 'Overview of Neolives Wellness Center Private Limited and the NeoLives Mart online Ayurvedic storefront.', 'neolife-ayurveda' ),
 			'template'    => 'page-templates/page-legal.php',
 			'review_flag' => false,
 			'alt_slugs'   => [ 'about' ],
@@ -95,14 +95,21 @@ function neolife_get_legal_pages_registry(): array {
 <p><strong>NeoLives Mart</strong> (<a href="[WEBSITE_URL]">[WEBSITE_URL]</a>) is the customer-facing online retail brand of <strong>[LEGAL_BUSINESS_NAME]</strong>, operating in India with pricing listed in Indian Rupees (INR / ₹).</p>
 
 <h2>2. Corporate &amp; Statutory Details</h2>
-<p>Administrators must verify and populate the following entity details before publishing this page:</p>
+<p>Verified from official Ministry of Corporate Affairs (MCA), GST, Income Tax, and Ministry of MSME certificates:</p>
 <ul>
 	<li><strong>Legal Entity Name:</strong> [LEGAL_BUSINESS_NAME]</li>
 	<li><strong>Customer-Facing Brand:</strong> [BRAND_NAME]</li>
+	<li><strong>Date of Incorporation:</strong> [INCORPORATION_DATE] (Private Limited Company, Limited by Shares)</li>
+	<li><strong>Authorized Share Capital:</strong> ₹10,00,000 (1,00,000 Equity Shares of ₹10 each)</li>
 	<li><strong>Corporate Identification Number (CIN):</strong> [CIN_NUMBER]</li>
-	<li><strong>GSTIN:</strong> [GSTIN_NUMBER]</li>
+	<li><strong>GSTIN:</strong> [GSTIN_NUMBER] (Regular · Effective [GST_REGISTRATION_DATE] · Udupi Division, Centre)</li>
+	<li><strong>Company PAN:</strong> [PAN_NUMBER]</li>
+	<li><strong>Company TAN:</strong> [TAN_NUMBER]</li>
+	<li><strong>Udyam Registration Number (MSME):</strong> [UDYAM_NUMBER] (Micro Enterprise · Manufacturing)</li>
+	<li><strong>NIC Codes:</strong> [NIC_CODES]</li>
+	<li><strong>Board of Directors:</strong> [DIRECTORS_LIST]</li>
 	<li><strong>Registered Office Address:</strong> [REGISTERED_OFFICE_ADDRESS]</li>
-	<li><strong>Principal Place of Business / Dispatch Address:</strong> [PRINCIPAL_BUSINESS_ADDRESS]</li>
+	<li><strong>Principal Place of Business (GST REG-06):</strong> [PRINCIPAL_BUSINESS_ADDRESS]</li>
 </ul>
 
 <h2>3. Our Focus</h2>
@@ -339,7 +346,7 @@ HTML,
 <ul>
 	<li>All prices are displayed in Indian Rupees (INR / ₹).</li>
 	<li>Applicability of GST (inclusive or exclusive) and any shipping or COD charges are displayed clearly at checkout prior to payment confirmation.</li>
-	<li>Tax invoices are issued in accordance with applicable Indian GST rules once configured in WooCommerce/invoicing plugins. Seller GSTIN: [GSTIN_NUMBER].</li>
+	<li>Tax invoices are issued in accordance with applicable Indian GST rules. Seller GSTIN: <strong>[GSTIN_NUMBER]</strong> · Seller PAN: <strong>[PAN_NUMBER]</strong> · CIN: <strong>[CIN_NUMBER]</strong>.</li>
 </ul>
 
 <h2>3. Order Placement &amp; Contract Formation</h2>
@@ -428,7 +435,10 @@ HTML,
 <h2>3. Permitted &amp; Restricted Uses</h2>
 <p>You may view, bookmark, and print individual pages solely for personal, non-commercial shopping and record-keeping. Reproduction, framing, scraping, automated catalog republishing, trademark imitation, or commercial redistribution without prior written permission is prohibited.</p>
 
-<h2>4. Reporting Intellectual Property Concerns</h2>
+<h2>4. Trademark Representation</h2>
+<p>Trademark filings, prosecution, and related IP matters for <strong>[LEGAL_BUSINESS_NAME]</strong> are authorized under Power of Attorney (dated 10/10/2026, Udupi) through Navaneetha D, Advocate, DE-NOVA LAW ASSOCIATES, Bangalore (Attorney Agent No. 28307).</p>
+
+<h2>5. Reporting Intellectual Property Concerns</h2>
 <p>If you believe content hosted on <a href="[WEBSITE_URL]">[WEBSITE_URL]</a> infringes your copyright, trademark, or other intellectual property rights, please submit a written notice including proof of ownership, exact URL(s), and contact details to [SUPPORT_EMAIL] or our Grievance Officer listed in the Grievance Redressal Policy.</p>
 HTML,
 		],
@@ -770,22 +780,29 @@ HTML,
  */
 function neolife_get_legal_settings_defaults(): array {
 	return [
-		'legal_business_name'       => 'Neolives Wellness Private Limited',
+		'legal_business_name'       => 'NEOLIVES WELLNESS CENTER PRIVATE LIMITED',
 		'brand_name'                => 'NeoLives Mart',
 		'website_url'               => 'https://neolivesmart.store',
-		'cin_number'                => '',
-		'gstin_number'              => '',
+		'cin_number'                => 'U21003KA2026PTC227457',
+		'gstin_number'              => '29AAMCN0647B1ZI',
+		'pan_number'                => 'AAMCN0647B',
+		'tan_number'                => 'BLRN28099B',
+		'udyam_number'              => 'UDYAM-KR-26-0065761',
+		'incorporation_date'        => '08/09/2026',
+		'gst_registration_date'     => '08/10/2026',
+		'directors_list'            => 'Muraleedhara Neelavara Gopalakrishna, Leelavathi',
+		'nic_codes'                 => '21003 (Ayurvedic/Unani Pharmaceutical Prep), 10795 (Grinding & Processing of Spices), 10791 (Tea Processing & Blending)',
 		'drug_licence_info'         => '',
-		'registered_office_address' => '',
-		'principal_business_address'=> '',
-		'support_email'             => '',
-		'support_phone'             => '',
+		'registered_office_address' => 'B. No. 4-1-38 (1), Behind Lions Bhavana, Brahmagiri, Bannanje, Udupi - 576101, Karnataka, India',
+		'principal_business_address'=> 'B. No. 4-1-38 (1), Saptapadhi, Behind Lions Bhavana, Nayarkere 3rd Cross Road, Near Infinitevl Technologies, Brahmagiri, Amablpady, Udupi - 576101, Karnataka, India',
+		'support_email'             => 'neolivesprivatelimited@gmail.com',
+		'support_phone'             => '+91 7353969969',
 		'support_hours'             => '',
 		'grievance_officer_name'    => '',
 		'grievance_officer_title'   => '',
-		'grievance_officer_address' => '',
-		'grievance_officer_email'   => '',
-		'grievance_officer_phone'   => '',
+		'grievance_officer_address' => 'B. No. 4-1-38 (1), Behind Lions Bhavana, Brahmagiri, Bannanje, Udupi - 576101, Karnataka, India',
+		'grievance_officer_email'   => 'neolivesprivatelimited@gmail.com',
+		'grievance_officer_phone'   => '+91 7353969969',
 		'grievance_ack_window'      => '',
 		'grievance_res_window'      => '',
 		'dispatch_window'           => '',
@@ -797,7 +814,7 @@ function neolife_get_legal_settings_defaults(): array {
 		'unopened_return_policy'    => '',
 		'refund_window'             => '',
 		'data_retention_summary'    => '',
-		'governing_jurisdiction'    => '',
+		'governing_jurisdiction'    => 'Udupi, Karnataka',
 		'prescription_status'       => '',
 		'warranty_status'           => '',
 		'review_status'             => 'draft', // 'draft' or 'verified'.
@@ -807,17 +824,27 @@ function neolife_get_legal_settings_defaults(): array {
 
 /**
  * Retrieve saved legal settings merged with defaults.
+ * Auto-fills empty saved fields from verified corporate certificate defaults
+ * so existing installations immediately receive verified CIN/GSTIN/PAN/TAN/Udyam
+ * while still allowing admins to override any value.
  *
  * @return array<string, string>
  */
 function neolife_get_legal_settings(): array {
-	$saved = get_option( 'neolife_legal_settings', [] );
+	$defaults = neolife_get_legal_settings_defaults();
+	$saved    = get_option( 'neolife_legal_settings', [] );
 	if ( ! is_array( $saved ) ) {
 		$saved = [];
 	}
-	$merged = array_merge( neolife_get_legal_settings_defaults(), array_map( 'strval', $saved ) );
-	if ( 'NeoLife Wellness Private Limited' === trim( $merged['legal_business_name'] ) ) {
-		$merged['legal_business_name'] = 'Neolives Wellness Private Limited';
+	$merged = $defaults;
+	foreach ( $saved as $key => $val ) {
+		$clean = trim( (string) $val );
+		if ( '' !== $clean && array_key_exists( $key, $defaults ) ) {
+			$merged[ $key ] = $clean;
+		}
+	}
+	if ( in_array( $merged['legal_business_name'], [ 'NeoLife Wellness Private Limited', 'Neolives Wellness Private Limited' ], true ) ) {
+		$merged['legal_business_name'] = 'NEOLIVES WELLNESS CENTER PRIVATE LIMITED';
 	}
 	return $merged;
 }

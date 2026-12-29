@@ -12,6 +12,7 @@ import {
   Pause,
   Play,
   Plus,
+  Share2,
   ShieldCheck,
   ShoppingBag,
   Star,
@@ -426,7 +427,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ store, pro
             </div>
           )}
 
-          {/* Quantity & Primary Purchase Actions */}
+          {/* Quantity & Primary Purchase Actions (Add to Cart + Buy Now) */}
           <div className="space-y-3 pt-1">
             <div className="flex flex-wrap items-center gap-3">
               <div className="inline-flex items-center border border-[var(--nl-border)] rounded-lg bg-[var(--nl-ivory)]">
@@ -451,14 +452,28 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ store, pro
                 </button>
               </div>
 
-              <button
-                type="button"
-                onClick={() => store.addToCart(product.id, variant.id, qty)}
-                className="flex-1 min-w-[180px] h-12 px-6 inline-flex items-center justify-center gap-2 text-sm font-semibold text-white bg-[var(--nl-forest)] rounded-lg nl-green-btn nl-btn-sheen shadow-md"
-              >
-                <ShoppingBag className="w-4 h-4" />
-                <span>Add to Bag · {formatINR(variant.price * qty)}</span>
-              </button>
+              <div className="flex-1 min-w-[240px] grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => store.addToCart(product.id, variant.id, qty)}
+                  className="h-12 px-5 inline-flex items-center justify-center gap-2 text-sm font-semibold text-white bg-[var(--nl-forest)] rounded-lg nl-green-btn nl-btn-sheen shadow-md whitespace-nowrap"
+                >
+                  <ShoppingBag className="w-4 h-4 shrink-0" />
+                  <span>Add to Cart</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    store.addToCart(product.id, variant.id, qty);
+                    onNavigate('checkout');
+                  }}
+                  className="h-12 px-5 inline-flex items-center justify-center gap-2 text-sm font-semibold text-[#073B2B] bg-[var(--nl-gold)] hover:bg-[var(--nl-gold-hover)] border border-[#B08D42]/60 rounded-lg nl-btn-sheen transition-all shadow-md whitespace-nowrap"
+                >
+                  <Zap className="w-4 h-4 shrink-0" />
+                  <span>Buy Now · {formatINR(variant.price * qty)}</span>
+                </button>
+              </div>
 
               <button
                 type="button"
@@ -470,17 +485,61 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ store, pro
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                store.addToCart(product.id, variant.id, qty);
-                onNavigate('checkout');
-              }}
-              className="w-full h-11 inline-flex items-center justify-center gap-2 text-sm font-semibold text-[#073B2B] bg-[var(--nl-gold)] hover:bg-[var(--nl-gold-hover)] rounded-lg nl-btn-sheen transition-all shadow-sm"
-            >
-              <Zap className="w-4 h-4" />
-              <span>Buy Now · Proceed to Checkout</span>
-            </button>
+            {/* Live ₹999 Free Pan-India Shipping Qualifier & Share Action */}
+            {(() => {
+              const goal = 999;
+              const combined = Math.max(variant.price * qty, store.cartSubtotal);
+              const pct = Math.min(100, Math.round((combined / goal) * 100));
+              const remaining = Math.max(0, goal - combined);
+              const unlocked = remaining <= 0;
+              return (
+                <div
+                  className={`rounded-xl border px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3 ${
+                    unlocked
+                      ? 'border-[#2E8B57]/45 bg-gradient-to-r from-[#EAF5EE] to-[#FBF8EF]'
+                      : 'border-[var(--nl-gold)]/45 bg-gradient-to-r from-[#FBF8EF] to-[#F2F7F3]'
+                  }`}
+                >
+                  <div className="flex-1 min-w-[180px] space-y-1.5">
+                    <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[var(--nl-deep)]">
+                      <span>
+                        {unlocked
+                          ? 'Qualifies for Free Pan-India Shipping!'
+                          : `Add ${formatINR(remaining)} more for Free Shipping`}
+                      </span>
+                      <span className="tabular-nums text-[var(--nl-emerald)]">{pct}%</span>
+                    </div>
+                    <div className="h-1.5 w-full rounded-full bg-[var(--nl-deep)]/12 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-[var(--nl-forest)] via-[var(--nl-emerald)] to-[var(--nl-gold)] transition-all duration-500"
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const shareUrl = window.location.href;
+                      if (navigator.share) {
+                        navigator.share({ title: product.name, url: shareUrl }).catch(() => {});
+                      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard
+                          .writeText(shareUrl)
+                          .then(() => store.showToast('Product link copied'))
+                          .catch(() => store.showToast('Share ready'));
+                      } else {
+                        store.showToast('Share ready');
+                      }
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--nl-border)] bg-white text-xs font-semibold text-[var(--nl-deep)] hover:border-[var(--nl-gold)] hover:bg-[var(--nl-leaf-wash)] transition-colors whitespace-nowrap"
+                  >
+                    <Share2 className="w-3.5 h-3.5 text-[var(--nl-emerald)]" />
+                    <span>Share</span>
+                  </button>
+                </div>
+              );
+            })()}
           </div>
 
           {/* 4 Factual Highlight / Assurance Tiles */}
@@ -705,6 +764,10 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ store, pro
                   isWishlisted={store.wishlist.includes(rel.id)}
                   onSelect={(slug) => onNavigate('product', slug)}
                   onAddToCart={store.addToCart}
+                  onBuyNow={(pid, vid) => {
+                    store.addToCart(pid, vid, 1);
+                    onNavigate('checkout');
+                  }}
                   onToggleWishlist={store.toggleWishlist}
                 />
               </Reveal>
@@ -713,26 +776,38 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ store, pro
         </section>
       )}
 
-      {/* Sticky Mobile Add-to-Bag Bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-[var(--nl-border-strong)] shadow-[0_-10px_28px_rgba(7,59,43,0.14)] px-3.5 py-2.5 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 min-w-0">
+      {/* Sticky Mobile Add to Cart + Buy Now Bar */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-[var(--nl-border-strong)] shadow-[0_-10px_28px_rgba(7,59,43,0.14)] px-3 py-2.5 flex items-center justify-between gap-2.5">
+        <div className="flex items-center gap-2 min-w-0">
           {gallery[activeIndex] && (
-            <div className="w-10 h-10 rounded-lg overflow-hidden border border-[var(--nl-border)] shrink-0">
+            <div className="w-9 h-9 rounded-lg overflow-hidden border border-[var(--nl-border)] shrink-0">
               <SafeImage src={gallery[activeIndex]} alt={product.name} className="w-full h-full object-cover" />
             </div>
           )}
           <div className="min-w-0">
-            <div className="text-xs font-semibold text-[var(--nl-deep)] truncate">{product.name}</div>
-            <div className="text-sm font-bold text-[var(--nl-forest)] tabular-nums">{formatINR(variant.price * qty)}</div>
+            <div className="text-[11px] font-semibold text-[var(--nl-deep)] truncate max-w-[110px]">{product.name}</div>
+            <div className="text-xs font-bold text-[var(--nl-forest)] tabular-nums">{formatINR(variant.price * qty)}</div>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={() => store.addToCart(product.id, variant.id, qty)}
-          className="px-4 py-2.5 rounded-lg bg-[var(--nl-forest)] text-white text-xs font-semibold nl-green-btn whitespace-nowrap shrink-0"
-        >
-          Add to Bag
-        </button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => store.addToCart(product.id, variant.id, qty)}
+            className="px-3 py-2 rounded-lg bg-[var(--nl-forest)] text-white text-[11px] font-semibold nl-green-btn whitespace-nowrap"
+          >
+            Add to Cart
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              store.addToCart(product.id, variant.id, qty);
+              onNavigate('checkout');
+            }}
+            className="px-3 py-2 rounded-lg bg-[var(--nl-gold)] text-[#073B2B] text-[11px] font-semibold border border-[#B08D42]/60 whitespace-nowrap"
+          >
+            Buy Now
+          </button>
+        </div>
       </div>
 
       {/* Fullscreen Lightbox Zoom Modal */}

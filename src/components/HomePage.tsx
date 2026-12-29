@@ -10,6 +10,7 @@ import {
   ShoppingBag,
   Truck,
   X,
+  Zap,
 } from 'lucide-react';
 import {
   CATALOG_META,
@@ -35,7 +36,8 @@ export const QuickViewModal: React.FC<{
   store: NeoLifeStore;
   onClose: () => void;
   onOpenFull: (slug: string) => void;
-}> = ({ product, store, onClose, onOpenFull }) => {
+  onBuyNow?: (productId: string, variantId: string) => void;
+}> = ({ product, store, onClose, onOpenFull, onBuyNow }) => {
   const [variantId, setVariantId] = useState(product.variants[0].id);
   const gallery = product.gallery && product.gallery.length > 0 ? product.gallery : product.image ? [product.image] : [];
   const [activeImg, setActiveImg] = useState(gallery[0] || product.image);
@@ -132,17 +134,32 @@ export const QuickViewModal: React.FC<{
           </div>
 
           <div className="mt-auto pt-4 flex flex-col gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                store.addToCart(product.id, variant.id);
-                onClose();
-              }}
-              className="w-full py-3 text-sm font-semibold bg-[var(--nl-forest)] text-white nl-green-btn nl-btn inline-flex items-center justify-center gap-2 whitespace-nowrap"
-            >
-              <ShoppingBag className="w-4 h-4" />
-              <span>Add to Cart</span>
-            </button>
+            <div className={`grid gap-2 ${onBuyNow ? 'grid-cols-2' : 'grid-cols-1'}`}>
+              <button
+                type="button"
+                onClick={() => {
+                  store.addToCart(product.id, variant.id);
+                  onClose();
+                }}
+                className="w-full py-3 px-3 text-sm font-semibold bg-[var(--nl-forest)] text-white nl-green-btn nl-btn inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+              >
+                <ShoppingBag className="w-4 h-4 shrink-0" />
+                <span>Add to Cart</span>
+              </button>
+              {onBuyNow && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onBuyNow(product.id, variant.id);
+                    onClose();
+                  }}
+                  className="w-full py-3 px-3 text-sm font-semibold bg-[var(--nl-gold)] hover:bg-[var(--nl-gold-hover)] text-[#073B2B] border border-[#B08D42]/60 nl-btn nl-btn-sheen inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                >
+                  <Zap className="w-4 h-4 shrink-0" />
+                  <span>Buy Now</span>
+                </button>
+              )}
+            </div>
             <button
               type="button"
               onClick={() => {
@@ -231,6 +248,10 @@ export const HomePage: React.FC<HomePageProps> = ({ store, onNavigate, onOpenCat
               isWishlisted={store.wishlist.includes(product.id)}
               onSelect={(slug) => onNavigate('product', slug)}
               onAddToCart={store.addToCart}
+              onBuyNow={(pid, vid) => {
+                store.addToCart(pid, vid, 1);
+                onNavigate('checkout');
+              }}
               onToggleWishlist={store.toggleWishlist}
               onQuickView={setQuickViewProduct}
             />
@@ -287,8 +308,8 @@ export const HomePage: React.FC<HomePageProps> = ({ store, onNavigate, onOpenCat
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="nl-hero-copy text-xs font-medium tracking-wide text-[var(--nl-gold)]">
                 {store.language === 'kn'
-                  ? 'ನಿಯೋಲೈವ್ಸ್ ವೆಲ್ನೆಸ್ ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್ · ಅಧಿಕೃತ ಆಯುರ್ವೇದ'
-                  : 'Neolives Wellness Private Limited · Authentic Ayurveda'}
+                  ? 'ನಿಯೋಲೈವ್ಸ್ ವೆಲ್ನೆಸ್ ಸೆಂಟರ್ ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್ · ಅಧಿಕೃತ ಆಯುರ್ವೇದ'
+                  : 'Neolives Wellness Center Private Limited · Authentic Ayurveda'}
               </span>
 
               <div
@@ -499,7 +520,7 @@ export const HomePage: React.FC<HomePageProps> = ({ store, onNavigate, onOpenCat
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {store.categories.slice(0, 4).map((cat, idx) => {
               const catDirs = ['left', 'down', 'up', 'right'] as const;
-              const fallbacks = [IMAGES.rasayana, IMAGES.oil, IMAGES.capsules, IMAGES.tea];
+              const fallbacks = [IMAGES.wellnessHerbs, IMAGES.wellnessAbhyanga, IMAGES.wellnessMorning, IMAGES.wellnessConsultation];
               return (
                 <Reveal key={cat.id} direction={catDirs[idx % catDirs.length]} delay={idx * 90}>
                   <button
@@ -737,7 +758,7 @@ export const HomePage: React.FC<HomePageProps> = ({ store, onNavigate, onOpenCat
                           {heroProd.name}
                         </h3>
                         <p className="text-xs sm:text-sm text-[#DCECE3] max-w-md leading-relaxed">
-                          {v?.label} · Prepared under Neolives Wellness Private Limited quality standards.
+                          {v?.label} · Prepared under Neolives Wellness Center Private Limited quality standards.
                         </p>
                         <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/15">
                           <span className="font-heading text-2xl font-semibold text-white tabular-nums">
@@ -746,18 +767,24 @@ export const HomePage: React.FC<HomePageProps> = ({ store, onNavigate, onOpenCat
                           <div className="flex flex-wrap gap-2">
                             <button
                               type="button"
-                              onClick={() => onNavigate('product', heroProd.slug)}
-                              className="px-4 py-2 text-xs font-semibold border border-white/35 text-white hover:bg-white/10 nl-btn"
+                              onClick={() => v && store.addToCart(heroProd.id, v.id)}
+                              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-white/15 hover:bg-white/25 border border-white/40 text-white nl-btn"
                             >
-                              View Details
+                              <ShoppingBag className="w-3.5 h-3.5" />
+                              <span>Add to Cart</span>
                             </button>
                             <button
                               type="button"
-                              onClick={() => v && store.addToCart(heroProd.id, v.id)}
+                              onClick={() => {
+                                if (v) {
+                                  store.addToCart(heroProd.id, v.id, 1);
+                                  onNavigate('checkout');
+                                }
+                              }}
                               className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-[var(--nl-gold)] text-[#05291E] hover:bg-[#D4B570] nl-btn"
                             >
-                              <ShoppingBag className="w-3.5 h-3.5" />
-                              <span>Add to Bag</span>
+                              <Zap className="w-3.5 h-3.5" />
+                              <span>Buy Now</span>
                             </button>
                           </div>
                         </div>
@@ -799,18 +826,33 @@ export const HomePage: React.FC<HomePageProps> = ({ store, onNavigate, onOpenCat
                             </button>
                             <span className="text-xs text-[var(--nl-muted)]">{v?.label}</span>
                           </div>
-                          <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--nl-border)]/70">
-                            <span className="font-heading text-lg font-semibold text-[var(--nl-deep)] tabular-nums">
+                          <div className="space-y-2 pt-2 border-t border-[var(--nl-border)]/70">
+                            <div className="font-heading text-lg font-semibold text-[var(--nl-deep)] tabular-nums">
                               {formatINR(v?.price ?? 0)}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => v && store.addToCart(prod.id, v.id)}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 text-[11px] font-semibold text-white bg-[var(--nl-forest)] hover:bg-[var(--nl-deep)] nl-btn"
-                            >
-                              <ShoppingBag className="w-3 h-3" />
-                              <span>Add</span>
-                            </button>
+                            </div>
+                            <div className="grid grid-cols-2 gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => v && store.addToCart(prod.id, v.id)}
+                                className="inline-flex items-center justify-center gap-1 px-2 py-1.5 text-[11px] font-semibold text-white bg-[var(--nl-forest)] hover:bg-[var(--nl-deep)] nl-btn whitespace-nowrap"
+                              >
+                                <ShoppingBag className="w-3 h-3 shrink-0" />
+                                <span>Add to Cart</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (v) {
+                                    store.addToCart(prod.id, v.id, 1);
+                                    onNavigate('checkout');
+                                  }
+                                }}
+                                className="inline-flex items-center justify-center gap-1 px-2 py-1.5 text-[11px] font-semibold text-[#073B2B] bg-[var(--nl-gold)] hover:bg-[var(--nl-gold-hover)] nl-btn whitespace-nowrap"
+                              >
+                                <Zap className="w-3 h-3 shrink-0" />
+                                <span>Buy Now</span>
+                              </button>
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -1103,7 +1145,7 @@ export const HomePage: React.FC<HomePageProps> = ({ store, onNavigate, onOpenCat
         <div className="nl-container px-4 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl space-y-2">
             <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--nl-herbal)]">
-              Neolives Wellness Private Limited
+              Neolives Wellness Center Private Limited
             </div>
             <h2 className="font-heading text-2xl lg:text-3xl font-semibold text-[var(--nl-deep)] leading-tight">
               From Coastal Karnataka to Your Home
@@ -1200,6 +1242,10 @@ export const HomePage: React.FC<HomePageProps> = ({ store, onNavigate, onOpenCat
           store={store}
           onClose={() => setQuickViewProduct(null)}
           onOpenFull={(slug) => onNavigate('product', slug)}
+          onBuyNow={(pid, vid) => {
+            store.addToCart(pid, vid, 1);
+            onNavigate('checkout');
+          }}
         />
       )}
 

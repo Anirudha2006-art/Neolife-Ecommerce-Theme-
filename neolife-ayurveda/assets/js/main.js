@@ -303,5 +303,83 @@
 					});
 			});
 		});
+
+		// 7. Emerald-and-Gold Toast Notifications (safe DOM construction, zero innerHTML).
+		var toastStack = null;
+		function ensureToastStack() {
+			if (!toastStack) {
+				toastStack = document.createElement('div');
+				toastStack.className = 'nl-toast-stack';
+				toastStack.setAttribute('aria-live', 'polite');
+				toastStack.setAttribute('aria-atomic', 'false');
+				document.body.appendChild(toastStack);
+			}
+			return toastStack;
+		}
+
+		function showToast(message) {
+			if (!message) {
+				return;
+			}
+			var stack = ensureToastStack();
+			var toast = document.createElement('div');
+			toast.className = 'nl-toast';
+			toast.setAttribute('role', 'status');
+
+			var dot = document.createElement('span');
+			dot.className = 'nl-toast__dot';
+			dot.setAttribute('aria-hidden', 'true');
+
+			var text = document.createElement('span');
+			text.className = 'nl-toast__text';
+			text.textContent = String(message);
+
+			toast.appendChild(dot);
+			toast.appendChild(text);
+			stack.appendChild(toast);
+
+			window.requestAnimationFrame(function () {
+				toast.classList.add('is-visible');
+			});
+
+			window.setTimeout(function () {
+				toast.classList.remove('is-visible');
+				window.setTimeout(function () {
+					if (toast.parentNode) {
+						toast.parentNode.removeChild(toast);
+					}
+				}, 280);
+			}, 3800);
+		}
+
+		window.neolifeShowToast = showToast;
+		document.addEventListener('neolife:toast', function (event) {
+			if (event && event.detail && event.detail.message) {
+				showToast(event.detail.message);
+			}
+		});
+
+		if (window.jQuery) {
+			window.jQuery(document.body).on('added_to_cart', function () {
+				showToast('Added to your cart');
+			});
+		}
+
+		// 8. Press "/" outside inputs to jump smoothly to product search.
+		document.addEventListener('keydown', function (event) {
+			if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) {
+				return;
+			}
+			var tag = event.target && event.target.tagName ? event.target.tagName.toLowerCase() : '';
+			if (tag === 'input' || tag === 'textarea' || tag === 'select' || (event.target && event.target.isContentEditable)) {
+				return;
+			}
+			var searchInput = document.querySelector('input[type="search"], .nl-search-input');
+			if (searchInput) {
+				event.preventDefault();
+				searchInput.focus();
+				searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+			}
+		});
 	});
 })();

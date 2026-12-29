@@ -77,51 +77,84 @@ function neolife_wc_maybe_replace_breadcrumbs(): void {
 add_action( 'wp', 'neolife_wc_maybe_replace_breadcrumbs' );
 
 /**
- * Map the 5 bundled Neolives medicine SKUs/names to their exact theme product photos.
+ * Map Neolives medicine SKUs/names strictly to real uploaded medicine photos.
+ * All dummy/AI-generated studio medicine photos have been removed.
  *
  * @return array<string, array{primary: string, hover: string}>
  */
 function neolife_get_bundled_product_image_map(): array {
 	return [
+		'nl-0001'                    => [
+			'primary' => 'neodia-kashayam.jpg',
+			'hover'   => '',
+		],
+		'neodia kashayam'            => [
+			'primary' => 'neodia-kashayam.jpg',
+			'hover'   => '',
+		],
 		'nl-0003'                    => [
-			'primary' => 'neopainil-big.jpg',
-			'hover'   => 'neopainil-big-brass.jpg',
+			'primary' => 'neopainil-big-real.jpg',
+			'hover'   => '',
 		],
 		'neopainil big'              => [
-			'primary' => 'neopainil-big.jpg',
-			'hover'   => 'neopainil-big-brass.jpg',
-		],
-		'nl-0188'                    => [
-			'primary' => 'neopainil-small.jpg',
-			'hover'   => 'neopainil-small-brass.jpg',
-		],
-		'neopainil small'            => [
-			'primary' => 'neopainil-small.jpg',
-			'hover'   => 'neopainil-small-brass.jpg',
+			'primary' => 'neopainil-big-real.jpg',
+			'hover'   => '',
 		],
 		'nl-0004'                    => [
-			'primary' => 'madhuniwarana-kwatha.jpg',
-			'hover'   => 'madhuniwarana-kwatha-brass.jpg',
+			'primary' => 'madhuniwarana-kwatha-real.jpg',
+			'hover'   => '',
 		],
 		'madhuniwarana kwatha'       => [
-			'primary' => 'madhuniwarana-kwatha.jpg',
-			'hover'   => 'madhuniwarana-kwatha-brass.jpg',
+			'primary' => 'madhuniwarana-kwatha-real.jpg',
+			'hover'   => '',
 		],
 		'nl-0005'                    => [
-			'primary' => 'vatahara-kashaya.jpg',
-			'hover'   => 'vatahara-kashaya-brass.jpg',
+			'primary' => 'vatahara-kashaya-real.jpg',
+			'hover'   => '',
 		],
 		'vatahara kashaya'           => [
-			'primary' => 'vatahara-kashaya.jpg',
-			'hover'   => 'vatahara-kashaya-brass.jpg',
+			'primary' => 'vatahara-kashaya-real.jpg',
+			'hover'   => '',
 		],
 		'nl-0006'                    => [
-			'primary' => 'neolife-joints-care-churna.jpg',
-			'hover'   => 'neolife-joints-care-churna-brass.jpg',
+			'primary' => 'neolife-joints-care-churna-real.jpg',
+			'hover'   => '',
 		],
 		'neolife joints care churna' => [
-			'primary' => 'neolife-joints-care-churna.jpg',
-			'hover'   => 'neolife-joints-care-churna-brass.jpg',
+			'primary' => 'neolife-joints-care-churna-real.jpg',
+			'hover'   => '',
+		],
+		'nl-0007'                    => [
+			'primary' => 'madhumeha-nivarana-churna.jpg',
+			'hover'   => '',
+		],
+		'madhumeha nivarana churna'  => [
+			'primary' => 'madhumeha-nivarana-churna.jpg',
+			'hover'   => '',
+		],
+		'nl-0009'                    => [
+			'primary' => 'mulvyadi-churna.jpg',
+			'hover'   => 'mulvyadi-churna-benefits.jpg',
+		],
+		'mulvyadi churna'            => [
+			'primary' => 'mulvyadi-churna.jpg',
+			'hover'   => 'mulvyadi-churna-benefits.jpg',
+		],
+		'nl-0010'                    => [
+			'primary' => 'weight-loss-churna.jpg',
+			'hover'   => '',
+		],
+		'weight loss churna'         => [
+			'primary' => 'weight-loss-churna.jpg',
+			'hover'   => '',
+		],
+		'neo9 kh'                    => [
+			'primary' => 'neo9-kh-syrup.jpg',
+			'hover'   => '',
+		],
+		'neo9 kh syrup'              => [
+			'primary' => 'neo9-kh-syrup.jpg',
+			'hover'   => '',
 		],
 	];
 }
@@ -145,39 +178,146 @@ function neolife_match_bundled_product_images( WC_Product $product ): ?array {
 }
 
 /**
- * Return a clean, unbranded Ayurvedic vessel fallback photo matching dosage form / category.
- * Prevents WooCommerce's grey placeholder box on products awaiting custom photography.
+ * Safely resolve a real WordPress Media Library attachment URL with size fallbacks
+ * so even newly uploaded photos without regenerated thumbnails display immediately.
  */
-function neolife_get_product_form_fallback_url( WC_Product $product ): string {
-	$img_uri = trailingslashit( NEOLIFE_THEME_URI ) . 'assets/images/';
-	$form    = strtolower( trim( (string) get_post_meta( $product->get_id(), '_nl_dosage_form', true ) ) );
-	$name    = strtolower( trim( $product->get_name() ) );
-	$cats    = wc_get_product_category_list( $product->get_id(), ' ' );
-	$hay     = $form . ' ' . $name . ' ' . strtolower( wp_strip_all_tags( is_string( $cats ) ? $cats : '' ) );
-
-	if ( str_contains( $hay, 'oil' ) || str_contains( $hay, 'taila' ) || str_contains( $hay, 'thaila' ) ) {
-		return $img_uri . 'cat-taila.jpg';
+function neolife_get_attachment_url_safe( int $attachment_id, string $size = 'woocommerce_thumbnail' ): string {
+	if ( $attachment_id <= 0 ) {
+		return '';
 	}
-	if ( str_contains( $hay, 'capsule' ) || str_contains( $hay, 'tablet' ) || str_contains( $hay, 'vati' ) ) {
-		return $img_uri . 'cat-capsules.jpg';
+	$sizes = array_values( array_unique( [ $size, 'woocommerce_single', 'large', 'full' ] ) );
+	foreach ( $sizes as $candidate ) {
+		$url = wp_get_attachment_image_url( $attachment_id, $candidate );
+		if ( is_string( $url ) && '' !== $url ) {
+			return $url;
+		}
 	}
-	if ( str_contains( $hay, 'churna' ) || str_contains( $hay, 'powder' ) || str_contains( $hay, 'tea' ) || str_contains( $hay, 'quatha' ) ) {
-		return $img_uri . 'cat-tea.jpg';
-	}
-	return $img_uri . 'cat-rasayana.jpg';
+	return '';
 }
 
 /**
- * Resolve the best available product image URL:
- * 1) Real WordPress Media Library Featured Image
- * 2) Exact matching bundled medicine photo in assets/images/products/
- * 3) Clean unbranded dosage-form Ayurvedic photo in assets/images/
+ * Find the real WordPress Media Library image ID uploaded for a product:
+ * 1) Featured / Product Image (_thumbnail_id)
+ * 2) First Product Gallery image (_product_image_gallery)
+ * 3) First Variation image (for variable products)
+ * 4) First image attachment uploaded directly to the product post
+ *
+ * Returns 0 only when the store owner has not uploaded any real image yet.
+ */
+function neolife_find_real_uploaded_product_image_id( WC_Product $product ): int {
+	static $cache     = [];
+	static $resolving = false;
+
+	$pid = (int) $product->get_id();
+	if ( isset( $cache[ $pid ] ) ) {
+		return $cache[ $pid ];
+	}
+	if ( $resolving ) {
+		return 0;
+	}
+	$resolving = true;
+
+	try {
+		// 1. Real Featured Image (always highest priority).
+		$raw_thumb_id = (int) get_post_thumbnail_id( $pid );
+		if ( $raw_thumb_id <= 0 ) {
+			$raw_thumb_id = (int) $product->get_meta( '_thumbnail_id', true );
+		}
+		if ( $raw_thumb_id > 0 && '' !== neolife_get_attachment_url_safe( $raw_thumb_id, 'full' ) ) {
+			$cache[ $pid ] = $raw_thumb_id;
+			return $raw_thumb_id;
+		}
+
+		// 2. Real Product Gallery images (if uploaded into Gallery without setting Featured Image).
+		$gallery_ids = $product->get_gallery_image_ids();
+		if ( is_array( $gallery_ids ) ) {
+			foreach ( $gallery_ids as $gid ) {
+				$gid = (int) $gid;
+				if ( $gid > 0 && '' !== neolife_get_attachment_url_safe( $gid, 'full' ) ) {
+					$cache[ $pid ] = $gid;
+					return $gid;
+				}
+			}
+		}
+
+		// 3. Real Variation image (for variable products).
+		if ( $product->is_type( 'variable' ) ) {
+			foreach ( $product->get_children() as $child_id ) {
+				$var_thumb_id = (int) get_post_thumbnail_id( (int) $child_id );
+				if ( $var_thumb_id > 0 && '' !== neolife_get_attachment_url_safe( $var_thumb_id, 'full' ) ) {
+					$cache[ $pid ] = $var_thumb_id;
+					return $var_thumb_id;
+				}
+			}
+		}
+
+		// 4. Real image attached directly to the product post via WordPress Media Library.
+		if ( $pid > 0 ) {
+			$attached = get_attached_media( 'image', $pid );
+			if ( is_array( $attached ) && ! empty( $attached ) ) {
+				$first_att = reset( $attached );
+				if ( $first_att instanceof WP_Post ) {
+					$att_id = (int) $first_att->ID;
+					if ( $att_id > 0 && '' !== neolife_get_attachment_url_safe( $att_id, 'full' ) ) {
+						$cache[ $pid ] = $att_id;
+						return $att_id;
+					}
+				}
+			}
+		}
+
+		$cache[ $pid ] = 0;
+		return 0;
+	} finally {
+		$resolving = false;
+	}
+}
+
+/**
+ * Automatically expose a product's real uploaded Gallery / Variation / attached image
+ * as its front-end image ID when no Featured Image is explicitly assigned.
+ * Never modifies the WordPress Admin product edit screen.
+ *
+ * @param mixed      $value   Current image ID.
+ * @param WC_Product $product Product object.
+ * @return mixed
+ */
+function neolife_wc_auto_resolve_uploaded_image_id( $value, $product ) {
+	if ( is_admin() && ! wp_doing_ajax() ) {
+		return $value;
+	}
+	if ( (int) $value > 0 || ! $product instanceof WC_Product ) {
+		return $value;
+	}
+	$found_id = neolife_find_real_uploaded_product_image_id( $product );
+	return $found_id > 0 ? $found_id : $value;
+}
+add_filter( 'woocommerce_product_get_image_id', 'neolife_wc_auto_resolve_uploaded_image_id', 15, 2 );
+
+/**
+ * Return an honest neutral product placeholder SVG when no real photo is uploaded yet.
+ * Never substitutes a generic amber jar or unrelated category photo for a medicine.
+ */
+function neolife_get_product_form_fallback_url( WC_Product $product ): string {
+	unset( $product );
+	$svg_abs = NEOLIFE_THEME_DIR . '/assets/images/product-photo-pending.svg';
+	if ( is_readable( $svg_abs ) ) {
+		return trailingslashit( NEOLIFE_THEME_URI ) . 'assets/images/product-photo-pending.svg';
+	}
+	return function_exists( 'wc_placeholder_img_src' ) ? wc_placeholder_img_src( 'woocommerce_single' ) : '';
+}
+
+/**
+ * Resolve the best available REAL product image URL:
+ * 1) Real uploaded WordPress Media Library image (Featured, Gallery, Variation, or Attached)
+ * 2) Exact matching bundled medicine label photo (only for the 5 real bundled SKUs when no photo is uploaded yet)
+ * 3) Clean neutral "Real Product Photo Pending" placeholder SVG (never a generic category jar)
  */
 function neolife_resolve_product_image_url( WC_Product $product, string $size = 'woocommerce_thumbnail' ): string {
-	$img_id = (int) $product->get_image_id();
-	if ( $img_id > 0 ) {
-		$url = wp_get_attachment_image_url( $img_id, $size );
-		if ( is_string( $url ) && '' !== $url ) {
+	$real_id = neolife_find_real_uploaded_product_image_id( $product );
+	if ( $real_id > 0 ) {
+		$url = neolife_get_attachment_url_safe( $real_id, $size );
+		if ( '' !== $url ) {
 			return $url;
 		}
 	}
@@ -191,19 +331,31 @@ function neolife_resolve_product_image_url( WC_Product $product, string $size = 
 }
 
 /**
- * Resolve secondary hover image URL from WooCommerce gallery or bundled -brass.jpg photo.
+ * Resolve secondary hover image URL from WooCommerce gallery.
+ * Uses only real uploaded gallery photos or exact mapped real secondary photos.
  */
 function neolife_resolve_product_hover_image_url( WC_Product $product, string $size = 'woocommerce_thumbnail' ): string {
-	$gallery_ids = $product->get_gallery_image_ids();
-	if ( ! empty( $gallery_ids ) ) {
-		$secondary_url = wp_get_attachment_image_url( (int) $gallery_ids[0], $size );
-		if ( is_string( $secondary_url ) && '' !== $secondary_url ) {
-			return $secondary_url;
+	$real_primary_id = neolife_find_real_uploaded_product_image_id( $product );
+	$gallery_ids     = $product->get_gallery_image_ids();
+	if ( is_array( $gallery_ids ) && ! empty( $gallery_ids ) ) {
+		foreach ( $gallery_ids as $gid ) {
+			$gid = (int) $gid;
+			if ( $gid > 0 && $gid !== $real_primary_id ) {
+				$secondary_url = neolife_get_attachment_url_safe( $gid, $size );
+				if ( '' !== $secondary_url ) {
+					return $secondary_url;
+				}
+			}
 		}
 	}
 
+	// Only use bundled hover image when no real WordPress photo has been uploaded.
+	if ( $real_primary_id > 0 ) {
+		return '';
+	}
+
 	$bundled = neolife_match_bundled_product_images( $product );
-	if ( null !== $bundled && is_readable( NEOLIFE_THEME_DIR . '/assets/images/products/' . $bundled['hover'] ) ) {
+	if ( null !== $bundled && '' !== $bundled['hover'] && is_readable( NEOLIFE_THEME_DIR . '/assets/images/products/' . $bundled['hover'] ) ) {
 		return trailingslashit( NEOLIFE_THEME_URI ) . 'assets/images/products/' . $bundled['hover'];
 	}
 
@@ -211,20 +363,20 @@ function neolife_resolve_product_hover_image_url( WC_Product $product, string $s
 }
 
 /**
- * Use a clean unbranded Ayurvedic bottle photo anywhere WooCommerce requests a placeholder.
+ * Replace WooCommerce's grey placeholder with an honest neutral ivory/gold SVG.
  */
 function neolife_wc_placeholder_img_src( string $src ): string {
-	if ( is_readable( NEOLIFE_THEME_DIR . '/assets/images/cat-rasayana.jpg' ) ) {
-		return trailingslashit( NEOLIFE_THEME_URI ) . 'assets/images/cat-rasayana.jpg';
+	if ( is_readable( NEOLIFE_THEME_DIR . '/assets/images/product-photo-pending.svg' ) ) {
+		return trailingslashit( NEOLIFE_THEME_URI ) . 'assets/images/product-photo-pending.svg';
 	}
 	return $src;
 }
 add_filter( 'woocommerce_placeholder_img_src', 'neolife_wc_placeholder_img_src', 20 );
 
 /**
- * Replace WooCommerce placeholder product <img> tags on Shop, Archives, Shortcodes,
- * Cart, and Mini-Cart with the exact bundled medicine photo or dosage-form photo.
- * Never overrides a product that already has a valid WordPress Media Library image.
+ * Ensure Shop, Archives, Shortcodes, Cart, and Mini-Cart always display the real
+ * uploaded medicine photo (Featured, Gallery, Variation, or Attached). Never
+ * overrides a product that already has a valid WordPress Media Library image.
  *
  * @param string               $image   HTML <img> output.
  * @param WC_Product|null      $product Product instance.
@@ -235,16 +387,14 @@ function neolife_wc_product_get_image_fallback( string $image, $product, $size =
 	if ( ! $product instanceof WC_Product ) {
 		return $image;
 	}
-	$img_id = (int) $product->get_image_id();
-	if ( $img_id > 0 ) {
-		$existing_url = wp_get_attachment_image_url( $img_id, is_string( $size ) ? $size : 'woocommerce_thumbnail' );
-		if ( is_string( $existing_url ) && '' !== $existing_url ) {
-			return $image;
-		}
+	$size_str = is_string( $size ) ? $size : 'woocommerce_thumbnail';
+	$img_id   = (int) get_post_thumbnail_id( $product->get_id() );
+	if ( $img_id > 0 && '' !== neolife_get_attachment_url_safe( $img_id, $size_str ) ) {
+		return $image;
 	}
 
-	$resolved_url = neolife_resolve_product_image_url( $product, is_string( $size ) ? $size : 'woocommerce_thumbnail' );
-	$class        = 'attachment-' . ( is_string( $size ) ? $size : 'woocommerce_thumbnail' ) . ' size-' . ( is_string( $size ) ? $size : 'woocommerce_thumbnail' ) . ' wp-post-image nl-fallback-product-img';
+	$resolved_url = neolife_resolve_product_image_url( $product, $size_str );
+	$class        = 'attachment-' . $size_str . ' size-' . $size_str . ' wp-post-image nl-fallback-product-img';
 	if ( is_array( $attr ) && ! empty( $attr['class'] ) ) {
 		$class .= ' ' . (string) $attr['class'];
 	}
@@ -260,15 +410,13 @@ function neolife_wc_product_get_image_fallback( string $image, $product, $size =
 add_filter( 'woocommerce_product_get_image', 'neolife_wc_product_get_image_fallback', 20, 4 );
 
 /**
- * Ensure Single Product Pages display the matching bundled medicine photo or clean
- * dosage-form vessel photo when no Media Library featured image is attached yet.
+ * Ensure Single Product Pages ALWAYS show the real uploaded medicine image first
+ * (Featured, Gallery, Variation, or Attached Media) with full zoom/lightbox support.
+ * Only uses the exact bundled SKU photo or honest pending SVG when nothing is uploaded.
  */
 function neolife_wc_single_product_image_fallback( string $html, $post_thumbnail_id ): string {
-	if ( (int) $post_thumbnail_id > 0 ) {
-		$existing_url = wp_get_attachment_image_url( (int) $post_thumbnail_id, 'woocommerce_single' );
-		if ( is_string( $existing_url ) && '' !== $existing_url ) {
-			return $html;
-		}
+	if ( (int) $post_thumbnail_id > 0 && '' !== neolife_get_attachment_url_safe( (int) $post_thumbnail_id, 'woocommerce_single' ) ) {
+		return $html;
 	}
 
 	global $product;
@@ -276,9 +424,32 @@ function neolife_wc_single_product_image_fallback( string $html, $post_thumbnail
 		return $html;
 	}
 
+	// Prefer any real uploaded image from Gallery, Variations, or post attachments.
+	$real_id = neolife_find_real_uploaded_product_image_id( $product );
+	if ( $real_id > 0 ) {
+		$full_url   = neolife_get_attachment_url_safe( $real_id, 'full' );
+		$single_url = neolife_get_attachment_url_safe( $real_id, 'woocommerce_single' );
+		$thumb_url  = neolife_get_attachment_url_safe( $real_id, 'woocommerce_gallery_thumbnail' );
+		if ( '' !== $single_url ) {
+			return sprintf(
+				'<div data-thumb="%s" data-thumb-alt="%s" class="woocommerce-product-gallery__image"><a href="%s"><img src="%s" alt="%s" class="wp-post-image nl-real-uploaded-img" data-src="%s" data-large_image="%s" decoding="async" /></a></div>',
+				esc_url( $thumb_url ?: $single_url ),
+				esc_attr( $product->get_name() ),
+				esc_url( $full_url ?: $single_url ),
+				esc_url( $single_url ),
+				esc_attr( $product->get_name() ),
+				esc_url( $full_url ?: $single_url ),
+				esc_url( $full_url ?: $single_url )
+			);
+		}
+	}
+
 	$resolved_url = neolife_resolve_product_image_url( $product, 'woocommerce_single' );
+	$is_pending   = str_ends_with( $resolved_url, 'product-photo-pending.svg' );
+	$extra_class  = $is_pending ? ' nl-product-photo-pending' : '';
 	return sprintf(
-		'<div class="woocommerce-product-gallery__image woocommerce-product-gallery__image--placeholder"><img src="%s" alt="%s" class="wp-post-image nl-fallback-product-img" width="800" height="800" decoding="async" /></div>',
+		'<div class="woocommerce-product-gallery__image woocommerce-product-gallery__image--placeholder%s"><img src="%s" alt="%s" class="wp-post-image nl-fallback-product-img" width="800" height="800" decoding="async" /></div>',
+		esc_attr( $extra_class ),
 		esc_url( $resolved_url ),
 		esc_attr( $product->get_name() )
 	);
@@ -571,13 +742,72 @@ add_filter( 'woocommerce_product_tabs', 'neolife_wc_conditional_product_tabs', 2
  * Provide clean delivery / Shiprocket PIN checker extension slot + policy note on PDP.
  */
 function neolife_wc_single_product_trust_slot(): void {
+	global $product;
+	$product_id = $product instanceof WC_Product ? (int) $product->get_id() : 0;
+	if ( function_exists( 'neolife_render_pincode_checker_widget' ) ) {
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Helper escapes all dynamic output.
+		echo neolife_render_pincode_checker_widget(
+			[
+				'context'    => 'pdp',
+				'product_id' => $product_id,
+				'heading'    => __( 'Check Delivery & Location', 'neolife-ayurveda' ),
+			]
+		);
+	}
+	$goal          = 999.0;
+	$product_price = $product instanceof WC_Product ? (float) $product->get_price() : 0.0;
+	$cart_total    = ( function_exists( 'WC' ) && WC()->cart ) ? (float) WC()->cart->get_subtotal() : 0.0;
+	$combined      = max( $cart_total, $product_price );
+	$ship_pct      = (int) min( 100, round( ( $combined / $goal ) * 100 ) );
+	$ship_rem      = max( 0.0, $goal - $combined );
+	$ship_free     = $ship_rem <= 0.0;
+	$share_title   = $product instanceof WC_Product ? $product->get_name() : get_bloginfo( 'name' );
+	$share_url     = $product instanceof WC_Product ? (string) $product->get_permalink() : home_url( '/' );
 	?>
+	<div class="nl-pdp-free-ship<?php echo $ship_free ? ' is-unlocked' : ''; ?>">
+		<div class="nl-pdp-free-ship__row">
+			<span>
+				<?php
+				if ( $ship_free ) {
+					esc_html_e( 'Qualifies for Free Pan-India Shipping!', 'neolife-ayurveda' );
+				} else {
+					printf(
+						/* translators: %s: remaining formatted INR amount */
+						esc_html__( 'Add %s more for Free Pan-India Shipping', 'neolife-ayurveda' ),
+						wp_kses_post( function_exists( 'wc_price' ) ? wc_price( $ship_rem ) : '₹' . number_format( $ship_rem, 0 ) )
+					);
+				}
+				?>
+			</span>
+			<strong><?php echo esc_html( $ship_pct . '%' ); ?></strong>
+		</div>
+		<div class="nl-pdp-free-ship__track" role="progressbar" aria-valuenow="<?php echo esc_attr( (string) $ship_pct ); ?>" aria-valuemin="0" aria-valuemax="100">
+			<span class="nl-pdp-free-ship__fill" style="width:<?php echo esc_attr( (string) $ship_pct ); ?>%;"></span>
+		</div>
+	</div>
 	<div class="nl-pdp-assurance">
 		<div class="nl-pdp-assurance__row">
 			<span><?php esc_html_e( 'Pan-India delivery to serviceable PIN codes', 'neolife-ayurveda' ); ?></span>
 		</div>
 		<div class="nl-pdp-assurance__row">
 			<span><?php esc_html_e( 'Secure checkout: UPI, cards, net banking & COD (where available)', 'neolife-ayurveda' ); ?></span>
+		</div>
+		<div class="nl-pdp-assurance__actions">
+			<button
+				type="button"
+				class="nl-pdp-share-btn"
+				data-nl-share-url="<?php echo esc_url( $share_url ); ?>"
+				data-nl-share-title="<?php echo esc_attr( $share_title ); ?>"
+			>
+				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<circle cx="18" cy="5" r="3"></circle>
+					<circle cx="6" cy="12" r="3"></circle>
+					<circle cx="18" cy="19" r="3"></circle>
+					<line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+					<line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+				</svg>
+				<span><?php esc_html_e( 'Share Product', 'neolife-ayurveda' ); ?></span>
+			</button>
 		</div>
 		<?php do_action( 'neolife_after_single_product_summary_meta' ); ?>
 	</div>
@@ -586,17 +816,141 @@ function neolife_wc_single_product_trust_slot(): void {
 add_action( 'woocommerce_single_product_summary', 'neolife_wc_single_product_trust_slot', 45 );
 
 /**
- * Sticky mobile Add to Cart bar on Single Product Pages.
+ * Build direct WooCommerce Checkout URL that adds a simple product and skips the cart page.
+ */
+function neolife_get_buy_now_url( WC_Product $product ): string {
+	$checkout_url = function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : home_url( '/checkout/' );
+	return add_query_arg(
+		[
+			'add-to-cart'     => $product->get_id(),
+			'neolife_buy_now' => '1',
+		],
+		$checkout_url
+	);
+}
+
+/**
+ * Redirect straight to Checkout whenever a shopper clicks a Buy Now button.
+ *
+ * @param string|false $url Default WooCommerce redirect URL.
+ * @return string|false
+ */
+function neolife_wc_buy_now_redirect( $url ) {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- WooCommerce handles add-to-cart form action; flag only selects redirect target.
+	$flag = isset( $_REQUEST['neolife_buy_now'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['neolife_buy_now'] ) ) : '';
+	if ( '1' !== $flag ) {
+		return $url;
+	}
+	if ( function_exists( 'wc_notice_count' ) && wc_notice_count( 'error' ) > 0 ) {
+		return $url;
+	}
+	if ( function_exists( 'WC' ) && WC()->cart && ! WC()->cart->is_empty() && function_exists( 'wc_get_checkout_url' ) ) {
+		return wc_get_checkout_url();
+	}
+	return $url;
+}
+add_filter( 'woocommerce_add_to_cart_redirect', 'neolife_wc_buy_now_redirect', 20 );
+
+/**
+ * Standardize primary add-to-cart label to "Add to Cart" for purchasable simple products.
+ *
+ * @param string     $text    Default WooCommerce label.
+ * @param WC_Product $product Product object.
+ */
+function neolife_wc_add_to_cart_label( string $text, $product ): string {
+	if ( $product instanceof WC_Product && $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock() ) {
+		return __( 'Add to Cart', 'neolife-ayurveda' );
+	}
+	return $text;
+}
+add_filter( 'woocommerce_product_single_add_to_cart_text', 'neolife_wc_add_to_cart_label', 20, 2 );
+add_filter( 'woocommerce_product_add_to_cart_text', 'neolife_wc_add_to_cart_label', 20, 2 );
+
+/**
+ * Render Buy Now button directly alongside Add to Cart inside Single Product form.cart.
+ * Supports both simple and variable products natively with zero plugins.
+ */
+function neolife_wc_single_buy_now_button(): void {
+	global $product;
+	if ( ! $product instanceof WC_Product || ! $product->is_purchasable() || ! $product->is_in_stock() ) {
+		return;
+	}
+	$is_variable = $product->is_type( 'variable' );
+	if ( ! $is_variable && ! $product->is_type( 'simple' ) ) {
+		return;
+	}
+	$product_id  = (int) $product->get_id();
+	$form_action = add_query_arg( 'neolife_buy_now', '1', $product->get_permalink() );
+	$btn_classes = 'nl-btn nl-btn--gold nl-buy-now-btn' . ( $is_variable ? ' disabled wc-variation-selection-needed' : '' );
+	?>
+	<input type="hidden" name="neolife_buy_now" value="0" data-nl-buy-now-flag>
+	<button
+		type="submit"
+		<?php if ( ! $is_variable ) : ?>
+			name="add-to-cart"
+			value="<?php echo esc_attr( (string) $product_id ); ?>"
+		<?php endif; ?>
+		class="<?php echo esc_attr( $btn_classes ); ?>"
+		data-nl-buy-now="1"
+		formaction="<?php echo esc_url( $form_action ); ?>"
+		<?php echo $is_variable ? 'aria-disabled="true"' : ''; ?>
+	>
+		<?php esc_html_e( 'Buy Now', 'neolife-ayurveda' ); ?>
+	</button>
+	<?php
+}
+add_action( 'woocommerce_after_add_to_cart_button', 'neolife_wc_single_buy_now_button', 15 );
+
+/**
+ * Render Add to Cart + Buy Now side by side on WooCommerce Shop & Archive product cards.
+ */
+function neolife_wc_loop_cta_buttons(): void {
+	global $product;
+	if ( ! $product instanceof WC_Product ) {
+		return;
+	}
+	$is_simple_ready = $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock();
+	?>
+	<div class="nl-loop-cta-row<?php echo $is_simple_ready ? ' has-two-btns' : ''; ?>">
+		<?php woocommerce_template_loop_add_to_cart(); ?>
+		<?php if ( $is_simple_ready ) : ?>
+			<a
+				href="<?php echo esc_url( neolife_get_buy_now_url( $product ) ); ?>"
+				class="nl-btn nl-btn--gold nl-buy-now-link"
+				rel="nofollow"
+				aria-label="<?php echo esc_attr( sprintf( /* translators: %s: product title */ __( 'Buy %s now', 'neolife-ayurveda' ), $product->get_name() ) ); ?>"
+			>
+				<?php esc_html_e( 'Buy Now', 'neolife-ayurveda' ); ?>
+			</a>
+		<?php endif; ?>
+	</div>
+	<?php
+}
+
+/**
+ * Swap WooCommerce's standalone loop button for our dual Add to Cart + Buy Now row.
+ */
+function neolife_wc_setup_loop_dual_buttons(): void {
+	if ( function_exists( 'woocommerce_template_loop_add_to_cart' ) ) {
+		remove_action( 'woocommerce_after_shop_loop_item', 'woocommerce_template_loop_add_to_cart', 10 );
+		add_action( 'woocommerce_after_shop_loop_item', 'neolife_wc_loop_cta_buttons', 10 );
+	}
+}
+add_action( 'init', 'neolife_wc_setup_loop_dual_buttons', 25 );
+
+/**
+ * Sticky mobile Add to Cart + Buy Now bar on Single Product Pages.
  */
 function neolife_wc_sticky_mobile_pdp_bar(): void {
 	if ( ! is_product() ) {
 		return;
 	}
 	global $product;
-	if ( ! $product instanceof WC_Product || ! $product->is_purchasable() ) {
+	if ( ! $product instanceof WC_Product || ! $product->is_purchasable() || ! $product->is_in_stock() ) {
 		return;
 	}
-	$img_url = neolife_resolve_product_image_url( $product, 'thumbnail' );
+	$img_url         = neolife_resolve_product_image_url( $product, 'thumbnail' );
+	$is_simple_ready = $product->is_type( 'simple' );
 	?>
 	<div class="nl-mobile-pdp-bar" data-nl-sticky-pdp aria-label="<?php esc_attr_e( 'Quick purchase bar', 'neolife-ayurveda' ); ?>">
 		<div class="nl-mobile-pdp-bar__info">
@@ -606,9 +960,20 @@ function neolife_wc_sticky_mobile_pdp_bar(): void {
 				<span><?php echo wp_kses_post( $product->get_price_html() ); ?></span>
 			</div>
 		</div>
-		<button type="button" class="nl-btn nl-btn--gold nl-btn--sm" data-nl-scroll-cart>
-			<?php echo $product->is_type( 'variable' ) ? esc_html__( 'Choose Options', 'neolife-ayurveda' ) : esc_html__( 'Add to Bag', 'neolife-ayurveda' ); ?>
-		</button>
+		<div class="nl-mobile-pdp-bar__actions">
+			<button type="button" class="nl-btn nl-btn--primary nl-btn--sm" data-nl-scroll-cart>
+				<?php echo $is_simple_ready ? esc_html__( 'Add to Cart', 'neolife-ayurveda' ) : esc_html__( 'Options', 'neolife-ayurveda' ); ?>
+			</button>
+			<?php if ( $is_simple_ready ) : ?>
+				<a href="<?php echo esc_url( neolife_get_buy_now_url( $product ) ); ?>" class="nl-btn nl-btn--gold nl-btn--sm nl-buy-now-link" rel="nofollow">
+					<?php esc_html_e( 'Buy Now', 'neolife-ayurveda' ); ?>
+				</a>
+			<?php else : ?>
+				<button type="button" class="nl-btn nl-btn--gold nl-btn--sm" data-nl-scroll-cart>
+					<?php esc_html_e( 'Buy Now', 'neolife-ayurveda' ); ?>
+				</button>
+			<?php endif; ?>
+		</div>
 	</div>
 	<?php
 }
@@ -673,4 +1038,5 @@ function neolife_wc_mini_cart_shipping_meter(): void {
 	<?php
 }
 add_action( 'woocommerce_widget_shopping_cart_before_buttons', 'neolife_wc_mini_cart_shipping_meter', 5 );
+add_action( 'woocommerce_before_cart_totals', 'neolife_wc_mini_cart_shipping_meter', 5 );
 

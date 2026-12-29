@@ -222,10 +222,10 @@ function neolife_render_trust_strip( string $variant = 'footer' ): void {
 }
 
 /**
- * Whether Razorpay is marked temporarily unavailable in Customizer (default true until live activation).
+ * Whether Razorpay is marked temporarily unavailable in Customizer (default false so connected Razorpay shows automatically).
  */
 function neolife_is_razorpay_unavailable(): bool {
-	return (bool) get_theme_mod( 'nl_razorpay_unavailable', true );
+	return (bool) get_theme_mod( 'nl_razorpay_unavailable', false );
 }
 
 /**

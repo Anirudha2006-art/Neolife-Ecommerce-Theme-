@@ -475,3 +475,113 @@
 	color: #4A3009;
 	font-weight: 700;
 }
+
+/* Order Reference & Shiprocket / Courier Tracking Card */
+.nl-tracking-card {
+	margin: 1.75rem 0;
+	padding: 1.5rem 1.6rem;
+	border-radius: 10px;
+	background: linear-gradient(145deg, #FFFFFF 0%, #F8F6EF 100%);
+	border: 1px solid #C6A45B;
+	box-shadow: 0 10px 28px rgba(7, 59, 43, 0.08);
+}
+
+.nl-tracking-card__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding-bottom: 1rem;
+	margin-bottom: 1.15rem;
+	border-bottom: 1px solid var(--nl-border, #E4DFD2);
+}
+
+.nl-tracking-card__eyebrow {
+	display: block;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: #9A7B36;
+	margin-bottom: 0.25rem;
+}
+
+.nl-tracking-card__title {
+	margin: 0;
+	font-family: var(--nl-font-heading, 'Cormorant Garamond', Georgia, serif);
+	font-size: 1.5rem;
+	line-height: 1.2;
+	color: #073B2B;
+}
+
+.nl-tracking-card__status {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.3rem 0.75rem;
+	border-radius: 999px;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	background: #FFF6DF;
+	color: #8A5D0A;
+	border: 1px solid #DFC278;
+}
+
+.nl-tracking-card__status.is-ready {
+	background: #EAF4EE;
+	color: #0C5138;
+	border-color: #2E8B57;
+}
+
+.nl-tracking-card__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+	gap: 1rem;
+}
+
+.nl-tracking-card__item {
+	padding: 0.9rem 1rem;
+	border-radius: 8px;
+	background: #FFFFFF;
+	border: 1px solid var(--nl-border, #E4DFD2);
+}
+
+.nl-tracking-card__label {
+	display: block;
+	font-size: 0.74rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--nl-muted, #556157);
+	margin-bottom: 0.35rem;
+}
+
+.nl-tracking-card__value {
+	display: block;
+	font-size: 1.08rem;
+	font-weight: 700;
+	color: #073B2B;
+	word-break: break-word;
+}
+
+.nl-mono {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	letter-spacing: 0.03em;
+}
+
+.nl-tracking-card__pending {
+	display: block;
+	font-size: 0.84rem;
+	line-height: 1.45;
+	color: var(--nl-muted, #556157);
+}
+
+.nl-tracking-card__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 1.25rem;
+}
+

@@ -401,6 +401,10 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                     isWishlisted={store.wishlist.includes(product.id)}
                     onSelect={(slug) => onNavigate('product', slug)}
                     onAddToCart={store.addToCart}
+                    onBuyNow={(pid, vid) => {
+                      store.addToCart(pid, vid, 1);
+                      onNavigate('checkout');
+                    }}
                     onToggleWishlist={store.toggleWishlist}
                     onQuickView={setQuickViewProduct}
                   />
@@ -429,6 +433,10 @@ export const ShopPage: React.FC<ShopPageProps> = ({
           store={store}
           onClose={() => setQuickViewProduct(null)}
           onOpenFull={(slug) => onNavigate('product', slug)}
+          onBuyNow={(pid, vid) => {
+            store.addToCart(pid, vid, 1);
+            onNavigate('checkout');
+          }}
         />
       )}
     </div>

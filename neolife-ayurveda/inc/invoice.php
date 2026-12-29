@@ -199,10 +199,13 @@ function neolife_maybe_render_branded_invoice(): void {
 	};
 
 	$brand_name     = $clean( 'brand_name' ) ?: 'NeoLives Mart';
-	$legal_name     = $clean( 'legal_business_name' ) ?: 'Neolives Wellness Private Limited';
+	$legal_name     = $clean( 'legal_business_name' ) ?: 'NEOLIVES WELLNESS CENTER PRIVATE LIMITED';
 	$website_url    = $clean( 'website_url' ) ?: home_url( '/' );
 	$cin            = $clean( 'cin_number' );
 	$gstin          = $clean( 'gstin_number' );
+	$pan            = $clean( 'pan_number' );
+	$tan            = $clean( 'tan_number' );
+	$udyam          = $clean( 'udyam_number' );
 	$licence        = $clean( 'drug_licence_info' );
 	$reg_address    = $clean( 'registered_office_address' );
 	$biz_address    = $clean( 'principal_business_address' );
@@ -218,6 +221,9 @@ function neolife_maybe_render_branded_invoice(): void {
 	$status_label   = wc_get_order_status_name( $status_slug );
 	$payment_title  = $order->get_payment_method_title() ?: __( 'Standard Checkout', 'neolife-ayurveda' );
 	$txn_id         = $order->get_transaction_id();
+	$tracking_info  = function_exists( 'neolife_get_order_tracking_info' )
+		? neolife_get_order_tracking_info( $order )
+		: [ 'tracking_id' => '', 'courier' => '', 'tracking_url' => '', 'shiprocket_order_id' => '' ];
 	$doc_title      = '' !== $gstin ? __( 'Tax Invoice / Payment Bill', 'neolife-ayurveda' ) : __( 'Order Bill / Receipt', 'neolife-ayurveda' );
 
 	$billing_addr   = $order->get_formatted_billing_address();
@@ -713,13 +719,22 @@ function neolife_maybe_render_branded_invoice(): void {
 		<div class="hairline-gold"></div>
 
 		<main class="body">
-			<?php if ( '' !== $gstin || '' !== $cin || '' !== $licence || '' !== $reg_address || '' !== $biz_address ) : ?>
+			<?php if ( '' !== $gstin || '' !== $cin || '' !== $pan || '' !== $tan || '' !== $udyam || '' !== $licence || '' !== $reg_address || '' !== $biz_address ) : ?>
 				<div class="statutory-strip">
 					<?php if ( '' !== $gstin ) : ?>
 						<span><strong><?php esc_html_e( 'GSTIN:', 'neolife-ayurveda' ); ?></strong> <?php echo esc_html( $gstin ); ?></span>
 					<?php endif; ?>
 					<?php if ( '' !== $cin ) : ?>
 						<span><strong><?php esc_html_e( 'CIN:', 'neolife-ayurveda' ); ?></strong> <?php echo esc_html( $cin ); ?></span>
+					<?php endif; ?>
+					<?php if ( '' !== $pan ) : ?>
+						<span><strong><?php esc_html_e( 'PAN:', 'neolife-ayurveda' ); ?></strong> <?php echo esc_html( $pan ); ?></span>
+					<?php endif; ?>
+					<?php if ( '' !== $tan ) : ?>
+						<span><strong><?php esc_html_e( 'TAN:', 'neolife-ayurveda' ); ?></strong> <?php echo esc_html( $tan ); ?></span>
+					<?php endif; ?>
+					<?php if ( '' !== $udyam ) : ?>
+						<span><strong><?php esc_html_e( 'Udyam:', 'neolife-ayurveda' ); ?></strong> <?php echo esc_html( $udyam ); ?></span>
 					<?php endif; ?>
 					<?php if ( '' !== $licence ) : ?>
 						<span><strong><?php esc_html_e( 'Licence:', 'neolife-ayurveda' ); ?></strong> <?php echo esc_html( $licence ); ?></span>
@@ -765,6 +780,12 @@ function neolife_maybe_render_branded_invoice(): void {
 					<div class="kv"><span><?php esc_html_e( 'Payment Method', 'neolife-ayurveda' ); ?></span><span><?php echo esc_html( $payment_title ); ?></span></div>
 					<?php if ( '' !== $txn_id ) : ?>
 						<div class="kv"><span><?php esc_html_e( 'Transaction ID', 'neolife-ayurveda' ); ?></span><span class="mono"><?php echo esc_html( $txn_id ); ?></span></div>
+					<?php endif; ?>
+					<?php if ( '' !== $tracking_info['tracking_id'] ) : ?>
+						<div class="kv"><span><?php esc_html_e( 'Tracking ID / AWB', 'neolife-ayurveda' ); ?></span><span class="mono"><?php echo esc_html( $tracking_info['tracking_id'] ); ?></span></div>
+					<?php endif; ?>
+					<?php if ( '' !== $tracking_info['courier'] ) : ?>
+						<div class="kv"><span><?php esc_html_e( 'Courier Partner', 'neolife-ayurveda' ); ?></span><span><?php echo esc_html( $tracking_info['courier'] ); ?></span></div>
 					<?php endif; ?>
 					<div class="kv"><span><?php esc_html_e( 'Currency', 'neolife-ayurveda' ); ?></span><span><?php echo esc_html( $order->get_currency() ); ?></span></div>
 					<?php if ( '' !== $shipping_addr && $shipping_addr !== $billing_addr ) : ?>
@@ -932,12 +953,12 @@ function neolife_thankyou_branded_header( int $order_id ): void {
 	<section class="nl-thankyou-banner" aria-label="<?php esc_attr_e( 'Neolives order receipt header', 'neolife-ayurveda' ); ?>">
 		<div class="nl-thankyou-banner__brand">
 			<span class="nl-thankyou-banner__logo">
-				<img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php esc_attr_e( 'Neolives Wellness Private Limited logo', 'neolife-ayurveda' ); ?>" width="56" height="56">
+				<img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php esc_attr_e( 'Neolives Wellness Center Private Limited logo', 'neolife-ayurveda' ); ?>" width="56" height="56">
 			</span>
 			<div>
 				<p class="nl-thankyou-banner__eyebrow"><?php esc_html_e( 'Authentic Ayurveda', 'neolife-ayurveda' ); ?></p>
 				<h2 class="nl-thankyou-banner__title"><?php esc_html_e( 'NEOLIVES MART', 'neolife-ayurveda' ); ?></h2>
-				<p class="nl-thankyou-banner__entity"><?php esc_html_e( 'Neolives Wellness Private Limited · Order Receipt', 'neolife-ayurveda' ); ?></p>
+				<p class="nl-thankyou-banner__entity"><?php esc_html_e( 'Neolives Wellness Center Private Limited · Order Receipt', 'neolife-ayurveda' ); ?></p>
 			</div>
 		</div>
 		<a href="<?php echo esc_url( $invoice_url ); ?>" target="_blank" rel="noopener noreferrer" class="nl-btn nl-btn--gold nl-btn--sm nl-thankyou-banner__cta">

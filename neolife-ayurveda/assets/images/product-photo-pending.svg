@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Product photo pending upload">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F2"/>
+      <stop offset="100%" stop-color="#EFEADF"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#073B2B"/>
+      <stop offset="50%" stop-color="#C6A45B"/>
+      <stop offset="100%" stop-color="#073B2B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect x="34" y="34" width="732" height="732" rx="18" fill="none" stroke="#C6A45B" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="46" y="46" width="708" height="708" rx="12" fill="none" stroke="#073B2B" stroke-opacity="0.12" stroke-width="1"/>
+  <g transform="translate(400 340)">
+    <circle r="76" fill="#FFFFFF" stroke="#C6A45B" stroke-opacity="0.65" stroke-width="2"/>
+    <path d="M-24 22c0-28 22-48 48-48 0 28-20 48-48 48z" fill="none" stroke="#0C5138" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M-24 22c14-14 30-28 48-48" fill="none" stroke="#C6A45B" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-12 36h24" fill="none" stroke="#073B2B" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <rect x="320" y="446" width="160" height="2" fill="url(#gold)"/>
+  <text x="400" y="492" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="600" fill="#073B2B" letter-spacing="1">Real Product Photo</text>
+  <text x="400" y="528" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#5C6B61" letter-spacing="0.5">Upload in WordPress to Display Here</text>
+  <text x="400" y="580" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#B58A32" letter-spacing="4">NEOLIVES MART</text>
+</svg>

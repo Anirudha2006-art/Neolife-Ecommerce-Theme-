@@ -119,7 +119,7 @@ export const PaymentBill: React.FC<PaymentBillProps> = ({
               <div className="w-full h-full rounded-full overflow-hidden bg-white">
                 <SafeImage
                   src={NEOLIVES_LOGO_URL}
-                  alt="Neolives Wellness Private Limited logo"
+                  alt="Neolives Wellness Center Private Limited logo"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -132,10 +132,10 @@ export const PaymentBill: React.FC<PaymentBillProps> = ({
                 NEOLIVES MART
               </h2>
               <p className="text-xs text-[#DCECE3] mt-0.5 font-medium">
-                Neolives Wellness Private Limited
+                NEOLIVES WELLNESS CENTER PRIVATE LIMITED
               </p>
               <p className="text-[11px] text-[#B8D7C6] mt-0.5">
-                Udupi &amp; Brahmavara, Karnataka, India · neolivesmart.store
+                B. No. 4-1-38 (1), Behind Lions Bhavana, Brahmagiri, Bannanje, Udupi - 576101, Karnataka · +91 7353969969
               </p>
             </div>
           </div>
@@ -161,6 +161,15 @@ export const PaymentBill: React.FC<PaymentBillProps> = ({
 
       {/* Body */}
       <div className={compact ? 'p-5 sm:p-6 space-y-5' : 'p-6 sm:p-8 space-y-6'}>
+        {/* Verified Statutory Details Strip */}
+        <div className="flex flex-wrap gap-x-4 gap-y-1 px-3.5 py-2.5 bg-[#F8F6EF] border border-[var(--nl-border)] text-[11px] text-[var(--nl-deep)]">
+          <span><strong>GSTIN:</strong> 29AAMCN0647B1ZI</span>
+          <span><strong>CIN:</strong> U21003KA2026PTC227457</span>
+          <span><strong>PAN:</strong> AAMCN0647B</span>
+          <span><strong>TAN:</strong> BLRN28099B</span>
+          <span><strong>Udyam:</strong> UDYAM-KR-26-0065761</span>
+        </div>
+
         {/* Status Banner */}
         <div className={`flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 border text-xs ${statusTone}`}>
           <div className="flex items-center gap-2 font-semibold">
@@ -345,12 +354,12 @@ export const PaymentBill: React.FC<PaymentBillProps> = ({
               <span>Thank you for choosing NeoLives Mart</span>
             </p>
             <p className="leading-relaxed">
-              This is a computer-generated order bill / payment summary issued by Neolives Wellness Private Limited and does not require a physical signature.
+              This is a computer-generated order bill / payment summary issued by Neolives Wellness Center Private Limited and does not require a physical signature.
             </p>
           </div>
           <div className="sm:text-right shrink-0">
             <p className="text-[10px] uppercase tracking-[0.18em] text-[#A8863E] font-semibold">
-              For Neolives Wellness Pvt. Ltd.
+              For Neolives Wellness Center Pvt. Ltd.
             </p>
             <p className="text-[11px] text-[var(--nl-deep)] font-medium mt-0.5">
               Authorized Electronic Receipt

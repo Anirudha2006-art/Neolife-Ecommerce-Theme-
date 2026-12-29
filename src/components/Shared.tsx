@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Heart, Leaf, ShoppingBag, Star } from 'lucide-react';
+import { Heart, Leaf, ShoppingBag, Star, Zap } from 'lucide-react';
 import { Language, Product } from '../types';
 
 export const NEOLIVES_LOGO_URL =
@@ -56,6 +56,7 @@ interface ProductCardProps {
   isWishlisted: boolean;
   onSelect: (slug: string) => void;
   onAddToCart: (productId: string, variantId: string) => void;
+  onBuyNow?: (productId: string, variantId: string) => void;
   onToggleWishlist: (productId: string) => void;
   onQuickView?: (product: Product) => void;
 }
@@ -66,6 +67,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   isWishlisted,
   onSelect,
   onAddToCart,
+  onBuyNow,
   onToggleWishlist,
   onQuickView,
 }) => {
@@ -203,15 +205,27 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <span className="text-[11px] text-[var(--nl-muted)] tabular-nums">{baseVariant.label}</span>
           </div>
 
-          <button
-            type="button"
-            disabled={isOut}
-            onClick={() => onAddToCart(product.id, baseVariant.id)}
-            className="w-full nl-green-btn inline-flex items-center justify-center gap-2 py-2.5 px-3 text-xs font-semibold tracking-wide text-white bg-[var(--nl-forest)] border border-[var(--nl-forest)] disabled:opacity-50 disabled:cursor-not-allowed nl-btn shadow-sm whitespace-nowrap"
-          >
-            <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
-            <span>{isOut ? 'Out of Stock' : 'Add to Cart'}</span>
-          </button>
+          <div className={`grid gap-2 ${onBuyNow && !isOut ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'}`}>
+            <button
+              type="button"
+              disabled={isOut}
+              onClick={() => onAddToCart(product.id, baseVariant.id)}
+              className="w-full nl-green-btn inline-flex items-center justify-center gap-1.5 py-2.5 px-2.5 text-xs font-semibold tracking-wide text-white bg-[var(--nl-forest)] border border-[var(--nl-forest)] disabled:opacity-50 disabled:cursor-not-allowed nl-btn shadow-sm whitespace-nowrap"
+            >
+              <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
+              <span>{isOut ? 'Out of Stock' : 'Add to Cart'}</span>
+            </button>
+            {onBuyNow && !isOut && (
+              <button
+                type="button"
+                onClick={() => onBuyNow(product.id, baseVariant.id)}
+                className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-2.5 text-xs font-semibold tracking-wide text-[#073B2B] bg-[var(--nl-gold)] hover:bg-[var(--nl-gold-hover)] border border-[#B08D42]/60 nl-btn nl-btn-sheen shadow-sm whitespace-nowrap transition-all"
+              >
+                <Zap className="w-3.5 h-3.5 shrink-0" />
+                <span>Buy Now</span>
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </article>

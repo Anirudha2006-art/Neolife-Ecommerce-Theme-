@@ -270,6 +270,10 @@ export const AccountPage: React.FC<AccountPageProps> = ({ store, onNavigate }) =
                 isWishlisted
                 onSelect={(slug) => onNavigate('product', slug)}
                 onAddToCart={store.addToCart}
+                onBuyNow={(pid, vid) => {
+                  store.addToCart(pid, vid, 1);
+                  onNavigate('checkout');
+                }}
                 onToggleWishlist={store.toggleWishlist}
               />
             ))}

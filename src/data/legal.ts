@@ -26,7 +26,7 @@ export const LEGAL_GROUPS: LegalGroup[] = [
     key: 'company',
     title: 'Company Information',
     description:
-      'Learn about Neolives Wellness Private Limited, the NeoLives Mart brand, how to reach us, and answers to common questions.',
+      'Learn about Neolives Wellness Center Private Limited, the NeoLives Mart brand, how to reach us, and answers to common questions.',
   },
   {
     key: 'shopping',
@@ -60,25 +60,32 @@ export const LEGAL_PAGES: LegalPageEntry[] = [
     slug: 'about-us',
     title: 'About Us',
     group: 'company',
-    excerpt: 'Overview of Neolives Wellness Private Limited and the NeoLives Mart online Ayurvedic storefront.',
+    excerpt: 'Overview of Neolives Wellness Center Private Limited and the NeoLives Mart online Ayurvedic storefront.',
     reviewFlag: false,
     sections: [
       {
         heading: '1. Who We Are',
         paragraphs: [
-          'NeoLives Mart ([WEBSITE_URL]) is the customer-facing online retail brand of Neolives Wellness Private Limited, operating in India with pricing listed in Indian Rupees (INR / ₹).',
+          'NeoLives Mart (https://neolivesmart.store) is the customer-facing online retail brand of Neolives Wellness Center Private Limited, operating in India with pricing listed in Indian Rupees (INR / ₹).',
         ],
       },
       {
         heading: '2. Corporate & Statutory Details',
-        paragraphs: ['Administrators must verify and populate the following entity details before publishing this page:'],
+        paragraphs: ['Verified from official Ministry of Corporate Affairs (MCA), GST, Income Tax, and Ministry of MSME certificates:'],
         bullets: [
-          'Legal Entity Name: Neolives Wellness Private Limited',
+          'Legal Entity Name: NEOLIVES WELLNESS CENTER PRIVATE LIMITED',
           'Customer-Facing Brand: NeoLives Mart',
-          'Corporate Identification Number (CIN): [CIN_NUMBER]',
-          'GSTIN: [GSTIN_NUMBER]',
-          'Registered Office Address: [REGISTERED_OFFICE_ADDRESS]',
-          'Principal Place of Business / Dispatch Address: [PRINCIPAL_BUSINESS_ADDRESS]',
+          'Date of Incorporation: 08/09/2026 (Private Limited Company, Limited by Shares)',
+          'Authorized Share Capital: ₹10,00,000 (1,00,000 Equity Shares of ₹10 each)',
+          'Corporate Identification Number (CIN): U21003KA2026PTC227457',
+          'GSTIN: 29AAMCN0647B1ZI (Regular · Effective 08/10/2026 · Udupi Division, Centre)',
+          'Company PAN: AAMCN0647B',
+          'Company TAN: BLRN28099B',
+          'Udyam Registration Number (MSME): UDYAM-KR-26-0065761 (Micro Enterprise · Manufacturing)',
+          'NIC Codes: 21003 (Ayurvedic/Unani Pharmaceutical Prep), 10795 (Grinding & Processing of Spices), 10791 (Tea Processing & Blending)',
+          'Board of Directors: Muraleedhara Neelavara Gopalakrishna, Leelavathi',
+          'Registered Office Address: B. No. 4-1-38 (1), Behind Lions Bhavana, Brahmagiri, Bannanje, Udupi - 576101, Karnataka, India',
+          'Principal Place of Business (GST REG-06): B. No. 4-1-38 (1), Saptapadhi, Behind Lions Bhavana, Nayarkere 3rd Cross Road, Near Infinitevl Technologies, Brahmagiri, Amablpady, Udupi - 576101, Karnataka, India',
         ],
       },
       {
@@ -90,7 +97,7 @@ export const LEGAL_PAGES: LegalPageEntry[] = [
       {
         heading: '4. Customer Communication',
         paragraphs: [
-          'For questions about our company, product catalog, or policies, please reach us via our Contact Us page or email [SUPPORT_EMAIL].',
+          'For questions about our company, product catalog, or policies, please reach us via our Contact Us page or email neolivesprivatelimited@gmail.com.',
         ],
       },
     ],
@@ -106,19 +113,19 @@ export const LEGAL_PAGES: LegalPageEntry[] = [
         heading: '1. Customer Support Contact Details',
         paragraphs: ['Please verify and update the following contact details in Appearance → Legal & Policies before publishing:'],
         bullets: [
-          'Legal Entity: Neolives Wellness Private Limited',
+          'Legal Entity: Neolives Wellness Center Private Limited',
           'Brand: NeoLives Mart',
           'Website: https://neolivesmart.store',
-          'Customer Support Email: [SUPPORT_EMAIL]',
-          'Customer Support Telephone: [SUPPORT_PHONE]',
+          'Customer Support Email: neolivesprivatelimited@gmail.com',
+          'Customer Support Telephone: +91 7353969969',
           'Support Operating Hours: [SUPPORT_HOURS]',
         ],
       },
       {
         heading: '2. Postal Addresses',
         bullets: [
-          'Registered Office Address: [REGISTERED_OFFICE_ADDRESS]',
-          'Dispatch / Customer Service Address: [PRINCIPAL_BUSINESS_ADDRESS]',
+          'Registered Office Address: B. No. 4-1-38 (1), Behind Lions Bhavana, Brahmagiri, Bannanje, Udupi - 576101, Karnataka, India',
+          'Dispatch / Customer Service Address: B. No. 4-1-38 (1), Saptapadhi, Behind Lions Bhavana, Nayarkere 3rd Cross Road, Near Infinitevl Technologies, Brahmagiri, Amablpady, Udupi - 576101, Karnataka, India',
         ],
       },
       {
@@ -145,7 +152,7 @@ export const LEGAL_PAGES: LegalPageEntry[] = [
       {
         heading: '1. Traditional Healing. Modern Wellness.',
         paragraphs: [
-          'NeoLives Mart extends the wellness mission of Neolives Wellness Private Limited into a calm, accessible online shopping destination for customers across India.',
+          'NeoLives Mart extends the wellness mission of Neolives Wellness Center Private Limited into a calm, accessible online shopping destination for customers across India.',
         ],
       },
       {
@@ -219,7 +226,7 @@ export const LEGAL_PAGES: LegalPageEntry[] = [
       {
         heading: '1. Introduction & Applicable Framework',
         paragraphs: [
-          'This Privacy Policy explains how Neolives Wellness Private Limited, operating NeoLives Mart at https://neolivesmart.store, handles personal data collected through our WordPress and WooCommerce website. This draft references the Information Technology Act, 2000 and the Digital Personal Data Protection Act, 2023 (subject to applicable rules and commencement notifications). It must be reviewed by qualified Indian legal counsel prior to publication.',
+          'This Privacy Policy explains how Neolives Wellness Center Private Limited, operating NeoLives Mart at https://neolivesmart.store, handles personal data collected through our WordPress and WooCommerce website. This draft references the Information Technology Act, 2000 and the Digital Personal Data Protection Act, 2023 (subject to applicable rules and commencement notifications). It must be reviewed by qualified Indian legal counsel prior to publication.',
         ],
       },
       {
@@ -261,10 +268,10 @@ export const LEGAL_PAGES: LegalPageEntry[] = [
           'Subject to applicable Indian law, you may request access, correction, updating, or erasure of your personal data by contacting our privacy team or Grievance Officer.',
         ],
         bullets: [
-          'Privacy / Support Email: [SUPPORT_EMAIL]',
+          'Privacy / Support Email: neolivesprivatelimited@gmail.com',
           'Grievance Officer: [GRIEVANCE_OFFICER_NAME], [GRIEVANCE_OFFICER_DESIGNATION]',
-          'Official Address: [GRIEVANCE_OFFICER_ADDRESS]',
-          'Grievance Email & Phone: [GRIEVANCE_OFFICER_EMAIL] | [GRIEVANCE_OFFICER_PHONE]',
+          'Official Address: B. No. 4-1-38 (1), Behind Lions Bhavana, Brahmagiri, Bannanje, Udupi - 576101, Karnataka, India',
+          'Grievance Email & Phone: neolivesprivatelimited@gmail.com | +91 7353969969',
         ],
       },
     ],
@@ -279,7 +286,7 @@ export const LEGAL_PAGES: LegalPageEntry[] = [
       {
         heading: '1. Acceptance of Terms',
         paragraphs: [
-          'These Terms & Conditions govern access to and use of https://neolivesmart.store, operated by Neolives Wellness Private Limited under the brand NeoLives Mart. Nothing in these Terms waives, limits, or excludes mandatory consumer rights under Indian law, including the Consumer Protection Act, 2019.',
+          'These Terms & Conditions govern access to and use of https://neolivesmart.store, operated by Neolives Wellness Center Private Limited under the brand NeoLives Mart. Nothing in these Terms waives, limits, or excludes mandatory consumer rights under Indian law, including the Consumer Protection Act, 2019.',
         ],
       },
       {
@@ -297,13 +304,13 @@ export const LEGAL_PAGES: LegalPageEntry[] = [
       {
         heading: '4. Limitation of Liability',
         paragraphs: [
-          'To the extent permitted by applicable Indian law—and without limiting mandatory statutory consumer protections, product-liability obligations, or liability for fraud or gross negligence—Neolives Wellness Private Limited is not liable for indirect losses arising solely from temporary website downtime or unauthorized misuse.',
+          'To the extent permitted by applicable Indian law—and without limiting mandatory statutory consumer protections, product-liability obligations, or liability for fraud or gross negligence—Neolives Wellness Center Private Limited is not liable for indirect losses arising solely from temporary website downtime or unauthorized misuse.',
         ],
       },
       {
         heading: '5. Governing Law & Dispute Resolution',
         paragraphs: [
-          'These Terms are governed by the laws of India. Subject to mandatory consumer-forum jurisdiction rules, courts located at [GOVERNING_JURISDICTION_CITY_STATE] shall have jurisdiction over disputes.',
+          'These Terms are governed by the laws of India. Subject to mandatory consumer-forum jurisdiction rules, courts located at Udupi, Karnataka shall have jurisdiction over disputes.',
         ],
       },
     ],
@@ -320,7 +327,7 @@ export const LEGAL_PAGES: LegalPageEntry[] = [
         bullets: [
           'All prices are displayed in Indian Rupees (INR / ₹).',
           'Applicable GST and any shipping or COD charges are shown clearly at checkout before payment.',
-          'Seller GSTIN: [GSTIN_NUMBER].',
+          'Seller GSTIN: 29AAMCN0647B1ZI · Seller PAN: AAMCN0647B · CIN: U21003KA2026PTC227457.',
         ],
       },
       {
@@ -391,13 +398,19 @@ export const LEGAL_PAGES: LegalPageEntry[] = [
       {
         heading: '1. Ownership & Permitted Use',
         paragraphs: [
-          'Website text, design elements, graphics, and brand marks including NeoLives Mart and the NeoLives emblem are owned by or licensed to Neolives Wellness Private Limited. Content may be viewed and printed strictly for personal, non-commercial shopping.',
+          'Website text, design elements, graphics, and brand marks including NeoLives Mart and the NeoLives emblem are owned by or licensed to Neolives Wellness Center Private Limited. Content may be viewed and printed strictly for personal, non-commercial shopping.',
         ],
       },
       {
-        heading: '2. Reporting Infringement',
+        heading: '2. Trademark Representation',
         paragraphs: [
-          'Written IP concerns with proof of ownership and relevant URLs may be submitted to [SUPPORT_EMAIL] or our Grievance Officer.',
+          'Trademark filings, prosecution, and related IP matters for NEOLIVES WELLNESS CENTER PRIVATE LIMITED are authorized under Power of Attorney (dated 10/10/2026, Udupi) through Navaneetha D, Advocate, DE-NOVA LAW ASSOCIATES, Bangalore (Attorney Agent No. 28307).',
+        ],
+      },
+      {
+        heading: '3. Reporting Infringement',
+        paragraphs: [
+          'Written IP concerns with proof of ownership and relevant URLs may be submitted to neolivesprivatelimited@gmail.com or our Grievance Officer.',
         ],
       },
     ],
@@ -434,7 +447,7 @@ export const LEGAL_PAGES: LegalPageEntry[] = [
       {
         heading: '4. Damaged or Missing Shipments',
         paragraphs: [
-          'Please photograph any damaged, leaking, or tampered parcel on arrival and contact [SUPPORT_EMAIL] promptly so we can review and assist under our Return & Refund Policy.',
+          'Please photograph any damaged, leaking, or tampered parcel on arrival and contact neolivesprivatelimited@gmail.com promptly so we can review and assist under our Return & Refund Policy.',
         ],
       },
     ],
@@ -477,7 +490,7 @@ export const LEGAL_PAGES: LegalPageEntry[] = [
       {
         heading: '1. Cancellation Before & After Dispatch',
         paragraphs: [
-          'Request cancellation before dispatch by contacting [SUPPORT_EMAIL] or [SUPPORT_PHONE] with your Order ID. Orders already handed to the courier with an active AWB generally cannot be intercepted as a standard cancellation.',
+          'Request cancellation before dispatch by contacting neolivesprivatelimited@gmail.com or +91 7353969969 with your Order ID. Orders already handed to the courier with an active AWB generally cannot be intercepted as a standard cancellation.',
         ],
       },
       {
@@ -504,7 +517,7 @@ export const LEGAL_PAGES: LegalPageEntry[] = [
       {
         heading: '2. Failed or Duplicate Debits',
         paragraphs: [
-          'If a debit occurs on a pending or failed order, allow automatic gateway reconciliation before reordering, and share the payment reference ID with [SUPPORT_EMAIL] if unresolved.',
+          'If a debit occurs on a pending or failed order, allow automatic gateway reconciliation before reordering, and share the payment reference ID with neolivesprivatelimited@gmail.com if unresolved.',
         ],
       },
     ],
@@ -572,7 +585,7 @@ export const LEGAL_PAGES: LegalPageEntry[] = [
       {
         heading: '2. Adverse Reactions',
         paragraphs: [
-          'If any unexpected reaction occurs, discontinue use immediately and consult a qualified healthcare professional. Notify [SUPPORT_EMAIL] with the batch number for quality tracking.',
+          'If any unexpected reaction occurs, discontinue use immediately and consult a qualified healthcare professional. Notify neolivesprivatelimited@gmail.com with the batch number for quality tracking.',
         ],
       },
     ],
@@ -628,9 +641,9 @@ export const LEGAL_PAGES: LegalPageEntry[] = [
         bullets: [
           'Grievance Officer Name: [GRIEVANCE_OFFICER_NAME]',
           'Designation: [GRIEVANCE_OFFICER_DESIGNATION]',
-          'Official Postal Address: [GRIEVANCE_OFFICER_ADDRESS]',
-          'Official Email Address: [GRIEVANCE_OFFICER_EMAIL]',
-          'Contact Telephone Number: [GRIEVANCE_OFFICER_PHONE]',
+          'Official Postal Address: B. No. 4-1-38 (1), Behind Lions Bhavana, Brahmagiri, Bannanje, Udupi - 576101, Karnataka, India',
+          'Official Email Address: neolivesprivatelimited@gmail.com',
+          'Contact Telephone Number: +91 7353969969',
           'Operating Hours: [SUPPORT_HOURS]',
         ],
       },
@@ -659,10 +672,10 @@ export const LEGAL_PAGES: LegalPageEntry[] = [
       {
         heading: '1. Support Channels',
         bullets: [
-          'Email: [SUPPORT_EMAIL]',
-          'Telephone: [SUPPORT_PHONE]',
+          'Email: neolivesprivatelimited@gmail.com',
+          'Telephone: +91 7353969969',
           'Hours: [SUPPORT_HOURS]',
-          'Address: [PRINCIPAL_BUSINESS_ADDRESS]',
+          'Address: B. No. 4-1-38 (1), Saptapadhi, Behind Lions Bhavana, Nayarkere 3rd Cross Road, Near Infinitevl Technologies, Brahmagiri, Amablpady, Udupi - 576101, Karnataka, India',
         ],
       },
       {

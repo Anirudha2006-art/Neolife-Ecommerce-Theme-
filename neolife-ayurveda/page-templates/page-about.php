@@ -25,7 +25,7 @@ $nl_story_img_src    = '' !== $nl_custom_story_img ? $nl_custom_story_img : $nl_
 		'template-parts/page-header',
 		null,
 		[
-			'eyebrow'  => __( 'Neolives Wellness Private Limited', 'neolife-ayurveda' ),
+			'eyebrow'  => __( 'Neolives Wellness Center Private Limited', 'neolife-ayurveda' ),
 			'title'    => get_the_title(),
 			'subtitle' => __( 'Traditional Healing. Modern Wellness — authentic Ayurvedic formulations delivered across India.', 'neolife-ayurveda' ),
 		]
@@ -47,7 +47,7 @@ $nl_story_img_src    = '' !== $nl_custom_story_img ? $nl_custom_story_img : $nl_
 						if ( trim( get_the_content() ) !== '' ) {
 							the_content();
 						} else {
-							echo '<p>' . esc_html__( 'NeoLives Mart is the dedicated online store of Neolives Wellness Private Limited. Built to bring authentic Ayurvedic formulations, herbal infusions, and botanical oils directly to homes nationwide with careful packaging and secure checkout.', 'neolife-ayurveda' ) . '</p>';
+							echo '<p>' . esc_html__( 'NeoLives Mart is the dedicated online store of Neolives Wellness Center Private Limited. Built to bring authentic Ayurvedic formulations, herbal infusions, and botanical oils directly to homes nationwide with careful packaging and secure checkout.', 'neolife-ayurveda' ) . '</p>';
 						}
 					endwhile;
 					?>

@@ -412,11 +412,23 @@ export const Layout: React.FC<LayoutProps> = ({
               <div className="nl-brand-wordmark text-lg font-semibold tracking-[0.03em] text-white">{store.theme.brandName}</div>
             </div>
             <p className="text-xs text-[#CFD6CE] leading-relaxed">
-              Traditional Healing. Modern Wellness. Customer-facing online store of Neolives Wellness Private Limited serving customers across India (INR ₹).
+              Traditional Healing. Modern Wellness. Customer-facing online store of Neolives Wellness Center Private Limited serving customers across India (INR ₹).
             </p>
             <p className="text-xs text-[var(--nl-gold)]">
               UPI · Cards · Net Banking · COD (where enabled)
             </p>
+            <div className="text-[11px] text-[#B6C0B5] leading-relaxed space-y-0.5 pt-1 border-t border-white/10">
+              <div>CIN: U21003KA2026PTC227457</div>
+              <div>GSTIN: 29AAMCN0647B1ZI</div>
+              <div>Udyam: UDYAM-KR-26-0065761</div>
+              <div>PAN: AAMCN0647B</div>
+              <div>
+                <a href="tel:+917353969969" className="hover:text-[var(--nl-gold)] transition-colors">Tel: +91 7353969969</a>
+              </div>
+              <div>
+                <a href="mailto:neolivesprivatelimited@gmail.com" className="hover:text-[var(--nl-gold)] transition-colors">neolivesprivatelimited@gmail.com</a>
+              </div>
+            </div>
           </div>
 
           {/* ABOUT */}
@@ -485,10 +497,10 @@ export const Layout: React.FC<LayoutProps> = ({
 
         <div className="border-t border-white/10">
           <div className="nl-container px-5 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#B6C0B5]">
-            <span>© {new Date().getFullYear()} Neolives Wellness Private Limited. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} Neolives Wellness Center Private Limited. All rights reserved.</span>
             <span>neolivesmart.store · Traditional Healing. Modern Wellness.</span>
-            <span className="nl-theme-sig" title="Exclusive proprietary storefront for Neolives Wellness Private Limited">
-              Proprietary Storefront · Neolives Wellness Pvt. Ltd.
+            <span className="nl-theme-sig" title="Exclusive proprietary storefront for Neolives Wellness Center Private Limited">
+              Proprietary Storefront · Neolives Wellness Center Pvt. Ltd.
             </span>
           </div>
         </div>
@@ -622,7 +634,7 @@ export const Layout: React.FC<LayoutProps> = ({
                   <span className="font-heading text-xl font-semibold text-[var(--nl-deep)] tabular-nums">{formatINR(store.cartSubtotal)}</span>
                 </div>
                 <p className="text-xs text-[var(--nl-muted)]">
-                  Branded Neolives Wellness Pvt. Ltd. payment bill generated with every order.
+                  Branded Neolives Wellness Center Pvt. Ltd. payment bill generated with every order.
                 </p>
                 <button
                   type="button"

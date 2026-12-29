@@ -32,7 +32,7 @@ $nl_is_draft = 'draft' === ( $nl_settings['review_status'] ?? 'draft' );
 				<span aria-current="page"><?php esc_html_e( 'Legal & Policies', 'neolife-ayurveda' ); ?></span>
 			</nav>
 
-			<span class="nl-eyebrow nl-eyebrow--gold"><?php echo esc_html( $nl_settings['legal_business_name'] ?? 'Neolives Wellness Private Limited' ); ?></span>
+			<span class="nl-eyebrow nl-eyebrow--gold"><?php echo esc_html( $nl_settings['legal_business_name'] ?? 'NEOLIVES WELLNESS CENTER PRIVATE LIMITED' ); ?></span>
 			<h1 class="nl-page-hero__title"><?php the_title(); ?></h1>
 			<p class="nl-page-hero__subtitle">
 				<?php esc_html_e( 'Find company information, shopping terms, legal notices, Ayurvedic product guidance, and customer grievance procedures for NeoLives Mart.', 'neolife-ayurveda' ); ?>

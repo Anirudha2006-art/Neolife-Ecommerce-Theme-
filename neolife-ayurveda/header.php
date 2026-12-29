@@ -55,9 +55,11 @@ if ( $nl_wc_active ) {
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#073B2B">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
 	<?php if ( ! has_site_icon() ) : ?>
 		<link rel="icon" href="<?php echo esc_url( $nl_logo_url ); ?>" type="image/jpeg">
+		<link rel="apple-touch-icon" href="<?php echo esc_url( $nl_logo_url ); ?>">
 	<?php endif; ?>
 	<?php wp_head(); ?>
 </head>
@@ -181,6 +183,24 @@ if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_
 
 			<!-- Utility Actions -->
 			<div class="nl-header__actions">
+				<button
+					type="button"
+					class="nl-header-location"
+					data-nl-pin-open
+					aria-haspopup="dialog"
+					aria-controls="nl-pincode-modal"
+					aria-label="<?php esc_attr_e( 'Check delivery location and PIN code', 'neolife-ayurveda' ); ?>"
+				>
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+						<circle cx="12" cy="10" r="3"></circle>
+					</svg>
+					<span class="nl-header-location__text">
+						<span class="nl-header-location__label"><?php esc_html_e( 'Deliver to', 'neolife-ayurveda' ); ?></span>
+						<strong class="nl-header-location__value" data-nl-header-pin><?php esc_html_e( 'Check PIN', 'neolife-ayurveda' ); ?></strong>
+					</span>
+				</button>
+
 				<button
 					type="button"
 					class="nl-icon-btn nl-desktop-search-trigger"

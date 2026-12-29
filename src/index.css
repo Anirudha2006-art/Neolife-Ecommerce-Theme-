@@ -954,7 +954,7 @@ button, a, [role="button"] {
   }
 
   body::after {
-    content: '© Neolives Wellness Private Limited · neolivesmart.store';
+    content: '© Neolives Wellness Center Private Limited · neolivesmart.store';
     display: block;
     margin-top: 8mm;
     padding-top: 3mm;
@@ -968,7 +968,7 @@ button, a, [role="button"] {
 
 /* ==========================================================================
    Proprietary Brand Identity & Selective Media Provenance
-   © Neolives Wellness Private Limited — https://neolivesmart.store
+   © Neolives Wellness Center Private Limited — https://neolivesmart.store
    ========================================================================== */
 
 ::selection {

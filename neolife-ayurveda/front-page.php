@@ -77,7 +77,7 @@ $nl_has_ml      = function_exists( 'neolife_has_multilingual' ) && neolife_has_m
 			}
 		}
 
-		$nl_fallback_imgs = [ 'cat-rasayana.jpg', 'cat-taila.jpg', 'cat-capsules.jpg', 'cat-tea.jpg' ];
+		$nl_fallback_imgs = [ 'wellness-herbs-mortar.jpg', 'wellness-abhyanga.jpg', 'wellness-morning-ritual.jpg', 'wellness-consultation.jpg' ];
 		$nl_wellness_imgs = [
 			'wellness-abhyanga.jpg',
 			'wellness-herbs-mortar.jpg',
@@ -99,10 +99,10 @@ $nl_has_ml      = function_exists( 'neolife_has_multilingual' ) && neolife_has_m
 					<div class="nl-hp-hero__top">
 						<span
 							class="nl-hp-hero__kicker"
-							data-nl-en="<?php echo esc_attr__( 'Neolives Wellness Private Limited · India', 'neolife-ayurveda' ); ?>"
-							data-nl-kn="ನಿಯೋಲೈವ್ಸ್ ವೆಲ್ನೆಸ್ ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್ · ಭಾರತ"
+							data-nl-en="<?php echo esc_attr__( 'Neolives Wellness Center Private Limited · India', 'neolife-ayurveda' ); ?>"
+							data-nl-kn="ನಿಯೋಲೈವ್ಸ್ ವೆಲ್ನೆಸ್ ಸೆಂಟರ್ ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್ · ಭಾರತ"
 						>
-							<?php echo 'kn' === $nl_default_lng ? esc_html( 'ನಿಯೋಲೈವ್ಸ್ ವೆಲ್ನೆಸ್ ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್ · ಭಾರತ' ) : esc_html__( 'Neolives Wellness Private Limited · India', 'neolife-ayurveda' ); ?>
+							<?php echo 'kn' === $nl_default_lng ? esc_html( 'ನಿಯೋಲೈವ್ಸ್ ವೆಲ್ನೆಸ್ ಸೆಂಟರ್ ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್ · ಭಾರತ' ) : esc_html__( 'Neolives Wellness Center Private Limited · India', 'neolife-ayurveda' ); ?>
 						</span>
 
 						<?php if ( ! $nl_has_ml ) : ?>
@@ -442,15 +442,26 @@ $nl_has_ml      = function_exists( 'neolife_has_multilingual' ) && neolife_has_m
 
 										<div class="nl-pcard__price"><?php echo wp_kses_post( $nl_prod->get_price_html() ); ?></div>
 
-										<a
-											href="<?php echo esc_url( $nl_is_simple ? $nl_prod->add_to_cart_url() : $nl_plink ); ?>"
-											class="nl-btn nl-btn--primary nl-pcard__cta<?php echo $nl_is_simple ? ' ajax_add_to_cart add_to_cart_button' : ''; ?>"
-											data-quantity="1"
-											data-product_id="<?php echo esc_attr( (string) $nl_pid ); ?>"
-											data-product_sku="<?php echo esc_attr( $nl_prod->get_sku() ); ?>"
-										>
-											<?php echo esc_html( $nl_is_simple ? $nl_prod->add_to_cart_text() : __( 'View Options', 'neolife-ayurveda' ) ); ?>
-										</a>
+										<div class="nl-cta-pair<?php echo $nl_is_simple ? ' has-two-btns' : ''; ?>">
+											<a
+												href="<?php echo esc_url( $nl_is_simple ? $nl_prod->add_to_cart_url() : $nl_plink ); ?>"
+												class="nl-btn nl-btn--primary nl-pcard__cta<?php echo $nl_is_simple ? ' ajax_add_to_cart add_to_cart_button' : ''; ?>"
+												data-quantity="1"
+												data-product_id="<?php echo esc_attr( (string) $nl_pid ); ?>"
+												data-product_sku="<?php echo esc_attr( $nl_prod->get_sku() ); ?>"
+											>
+												<?php echo esc_html( $nl_is_simple ? __( 'Add to Cart', 'neolife-ayurveda' ) : __( 'View Options', 'neolife-ayurveda' ) ); ?>
+											</a>
+											<?php if ( $nl_is_simple && function_exists( 'neolife_get_buy_now_url' ) ) : ?>
+												<a
+													href="<?php echo esc_url( neolife_get_buy_now_url( $nl_prod ) ); ?>"
+													class="nl-btn nl-btn--gold nl-pcard__cta nl-buy-now-link"
+													rel="nofollow"
+												>
+													<?php esc_html_e( 'Buy Now', 'neolife-ayurveda' ); ?>
+												</a>
+											<?php endif; ?>
+										</div>
 									</div>
 								</article>
 							<?php endforeach; ?>
@@ -617,7 +628,7 @@ $nl_has_ml      = function_exists( 'neolife_has_multilingual' ) && neolife_has_m
 						<span class="nl-eyebrow"><?php esc_html_e( 'Our Story', 'neolife-ayurveda' ); ?></span>
 						<h2 class="nl-section-title"><?php esc_html_e( 'From Coastal Karnataka to Homes Across India', 'neolife-ayurveda' ); ?></h2>
 						<p class="nl-hp-story__lead">
-							<?php esc_html_e( 'NeoLives Mart brings the trusted service standards of Neolives Wellness Private Limited online. Every order is carefully checked, packed for safe transit, and backed by transparent policies and accessible customer support.', 'neolife-ayurveda' ); ?>
+							<?php esc_html_e( 'NeoLives Mart brings the trusted service standards of Neolives Wellness Center Private Limited online. Every order is carefully checked, packed for safe transit, and backed by transparent policies and accessible customer support.', 'neolife-ayurveda' ); ?>
 						</p>
 
 						<div class="nl-hp-pillars">

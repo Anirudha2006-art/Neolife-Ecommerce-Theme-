@@ -27,12 +27,16 @@ $nl_legal_url = static function ( string $slug ): string {
 $nl_legal_settings = function_exists( 'neolife_get_legal_settings' ) ? neolife_get_legal_settings() : [];
 $nl_about_text     = (string) get_theme_mod(
 	'nl_footer_about_text',
-	__( 'Ancient Wisdom. Modern Wellness. Customer-facing online store of Neolives Wellness Private Limited serving customers across India (INR ₹).', 'neolife-ayurveda' )
+	__( 'Ancient Wisdom. Modern Wellness. Customer-facing online store of Neolives Wellness Center Private Limited serving customers across India (INR ₹).', 'neolife-ayurveda' )
 );
 $nl_manufacturer   = trim( (string) get_theme_mod( 'nl_manufacturer_info', '' ) );
 $nl_license        = trim( (string) get_theme_mod( 'nl_license_info', '' ) );
 $nl_gstin          = trim( (string) ( $nl_legal_settings['gstin_number'] ?? '' ) );
 $nl_cin            = trim( (string) ( $nl_legal_settings['cin_number'] ?? '' ) );
+$nl_udyam          = trim( (string) ( $nl_legal_settings['udyam_number'] ?? '' ) );
+$nl_pan            = trim( (string) ( $nl_legal_settings['pan_number'] ?? '' ) );
+$nl_support_email  = trim( (string) ( $nl_legal_settings['support_email'] ?? '' ) );
+$nl_support_phone  = trim( (string) ( $nl_legal_settings['support_phone'] ?? '' ) );
 $nl_drug_lic       = trim( (string) ( $nl_legal_settings['drug_licence_info'] ?? '' ) );
 
 $nl_socials = [
@@ -107,13 +111,25 @@ if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_
 								<?php endforeach; ?>
 							</div>
 						<?php endif; ?>
-						<?php if ( '' !== $nl_manufacturer || '' !== $nl_license || '' !== $nl_gstin || '' !== $nl_cin || '' !== $nl_drug_lic ) : ?>
+						<?php if ( '' !== $nl_manufacturer || '' !== $nl_license || '' !== $nl_gstin || '' !== $nl_cin || '' !== $nl_udyam || '' !== $nl_pan || '' !== $nl_drug_lic || '' !== $nl_support_email || '' !== $nl_support_phone ) : ?>
 							<div class="nl-footer__compliance">
 								<?php if ( '' !== $nl_cin ) : ?>
 									<div><?php echo esc_html( 'CIN: ' . $nl_cin ); ?></div>
 								<?php endif; ?>
 								<?php if ( '' !== $nl_gstin ) : ?>
 									<div><?php echo esc_html( 'GSTIN: ' . $nl_gstin ); ?></div>
+								<?php endif; ?>
+								<?php if ( '' !== $nl_udyam ) : ?>
+									<div><?php echo esc_html( 'Udyam: ' . $nl_udyam ); ?></div>
+								<?php endif; ?>
+								<?php if ( '' !== $nl_pan ) : ?>
+									<div><?php echo esc_html( 'PAN: ' . $nl_pan ); ?></div>
+								<?php endif; ?>
+								<?php if ( '' !== $nl_support_phone ) : ?>
+									<div><a href="<?php echo esc_url( 'tel:' . preg_replace( '/[^+0-9]/', '', $nl_support_phone ) ); ?>" style="color:inherit;"><?php echo esc_html( 'Tel: ' . $nl_support_phone ); ?></a></div>
+								<?php endif; ?>
+								<?php if ( '' !== $nl_support_email ) : ?>
+									<div><a href="<?php echo esc_url( 'mailto:' . $nl_support_email ); ?>" style="color:inherit;"><?php echo esc_html( $nl_support_email ); ?></a></div>
 								<?php endif; ?>
 								<?php if ( '' !== $nl_manufacturer ) : ?>
 									<div><?php echo esc_html( $nl_manufacturer ); ?></div>
@@ -200,7 +216,7 @@ if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_
 					<?php
 					printf(
 						/* translators: %s: current year */
-						esc_html__( '© %s Neolives Wellness Private Limited. All rights reserved.', 'neolife-ayurveda' ),
+						esc_html__( '© %s Neolives Wellness Center Private Limited. All rights reserved.', 'neolife-ayurveda' ),
 						esc_html( gmdate( 'Y' ) )
 					);
 					?>

@@ -69,7 +69,7 @@ export const BlogPage: React.FC = () => {
 export const AboutPage: React.FC = () => (
   <div className="nl-container px-5 py-12 lg:py-16 space-y-10 max-w-4xl">
     <div>
-      <div className="text-xs font-medium text-[var(--nl-herbal)] mb-1">Neolives Wellness Private Limited</div>
+      <div className="text-xs font-medium text-[var(--nl-herbal)] mb-1">Neolives Wellness Center Private Limited</div>
       <h1 className="font-heading text-3xl lg:text-4xl font-semibold text-[var(--nl-deep)]">
         Traditional Healing. Modern Wellness.
       </h1>
@@ -175,7 +175,7 @@ export const PolicyPage: React.FC<{ type: 'shipping' | 'returns' | 'privacy' | '
     privacy: {
       title: 'Privacy Policy',
       paragraphs: [
-        'Neolives Wellness Private Limited follows data minimisation principles—collecting only the information required to fulfill orders, verify prescriptions, or schedule requested consultations.',
+        'Neolives Wellness Center Private Limited follows data minimisation principles—collecting only the information required to fulfill orders, verify prescriptions, or schedule requested consultations.',
         'In the production WordPress deployment, uploaded prescriptions are stored outside public HTTP access paths and protected by Nginx deny rules and WordPress capability checks.',
         'Customers may request data export or erasure using standard WordPress Privacy tools.',
       ],

@@ -62,7 +62,7 @@ export const LegalCentrePage: React.FC<{
           </nav>
 
           <div className="text-xs font-medium tracking-wider uppercase text-[var(--nl-gold)] mb-1.5">
-            Neolives Wellness Private Limited
+            NEOLIVES WELLNESS CENTER PRIVATE LIMITED
           </div>
           <h1 className="font-heading text-3xl lg:text-5xl font-semibold text-white">Legal & Policies</h1>
           <p className="text-sm lg:text-base text-[#D3DCD3] max-w-2xl mt-3 leading-relaxed">
@@ -222,7 +222,7 @@ export const LegalPolicyPage: React.FC<{
           <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-[#CBD5CB]">
             <span>Last updated: Draft Preview</span>
             <span aria-hidden="true">·</span>
-            <span>Neolives Wellness Private Limited</span>
+            <span>NEOLIVES WELLNESS CENTER PRIVATE LIMITED</span>
           </div>
         </div>
       </section>
