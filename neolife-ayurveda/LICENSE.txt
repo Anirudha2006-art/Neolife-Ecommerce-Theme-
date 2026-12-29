@@ -3,7 +3,7 @@ PROPRIETARY SOFTWARE & DESIGN LICENSE
 Theme Name: NeoLives Mart Enterprise Ayurveda
 Owner: NEOLIVES WELLNESS CENTER PRIVATE LIMITED (CIN: U21003KA2026PTC227457)
 Official Website: https://neolivesmart.store
-Version: 2.29.0
+Version: 2.30.0
 
 ALL RIGHTS RESERVED.
 

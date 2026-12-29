@@ -371,12 +371,150 @@
 		});
 	}
 
+	function enhanceThirdPartyPincodeWidgets() {
+		var summaries = document.querySelectorAll('.woocommerce div.product .summary, .product .summary, .entry-summary');
+		if (!summaries.length) {
+			return;
+		}
+
+		summaries.forEach(function (summary) {
+			var inputs = summary.querySelectorAll('input[type="text"], input[type="tel"], input[type="number"], input:not([type])');
+			inputs.forEach(function (input) {
+				if (
+					input.classList.contains('nl-pin-input') ||
+					input.classList.contains('nl-sr-plugin-input') ||
+					input.closest('.nl-pin-card') ||
+					input.closest('[data-nl-pin-widget]') ||
+					input.closest('.nl-sr-plugin-card') ||
+					input.closest('form.cart')
+				) {
+					return;
+				}
+
+				var descriptor = [
+					input.getAttribute('placeholder') || '',
+					input.getAttribute('id') || '',
+					input.getAttribute('name') || '',
+					input.getAttribute('aria-label') || '',
+					input.className || '',
+				].join(' ');
+
+				if (!/pin\s*code|postcode/i.test(descriptor)) {
+					return;
+				}
+
+				// Locate the paired Check Pincode button without cloning or replacing it.
+				var container = input.parentElement;
+				var btn = null;
+				var depth = 0;
+
+				while (container && container !== summary && depth < 3) {
+					var candidates = container.querySelectorAll('button, input[type="button"], input[type="submit"], a.button');
+					for (var i = 0; i < candidates.length; i++) {
+						var c = candidates[i];
+						if (c === input || c.closest('.nl-pin-card')) {
+							continue;
+						}
+						var label = (c.textContent || c.value || '').trim();
+						if (/check|verify|submit|pincode/i.test(label) || candidates.length === 1) {
+							btn = c;
+							break;
+						}
+					}
+					if (btn) {
+						break;
+					}
+					container = container.parentElement;
+					depth += 1;
+				}
+
+				if (!btn || !input.parentNode) {
+					return;
+				}
+
+				// Determine insertion anchor safely inside summary.
+				var anchorParent = container && container !== summary ? container : input.parentNode;
+				var card = document.createElement('div');
+				card.className = 'nl-sr-plugin-card';
+				card.setAttribute('data-nl-sr-enhanced', '1');
+
+				var head = document.createElement('div');
+				head.className = 'nl-sr-plugin-head';
+				head.innerHTML =
+					'<span class="nl-sr-plugin-icon" aria-hidden="true">' +
+					'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
+					'<path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"></path>' +
+					'<circle cx="12" cy="10" r="3"></circle>' +
+					'</svg></span>' +
+					'<div class="nl-sr-plugin-titles">' +
+					'<span class="nl-sr-plugin-title">Check Delivery Availability</span>' +
+					'<span class="nl-sr-plugin-sub">Verify ETA &amp; COD for your PIN code</span>' +
+					'</div>' +
+					'<span class="nl-sr-plugin-badge" aria-hidden="true"><i></i>Live</span>';
+
+				var row = document.createElement('div');
+				row.className = 'nl-sr-plugin-row';
+
+				var foot = document.createElement('div');
+				foot.className = 'nl-sr-plugin-foot';
+				foot.innerHTML =
+					'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+					'<rect x="1" y="3" width="15" height="13"></rect>' +
+					'<polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>' +
+					'<circle cx="5.5" cy="18.5" r="2.5"></circle>' +
+					'<circle cx="18.5" cy="18.5" r="2.5"></circle>' +
+					'</svg>' +
+					'<span>Pan-India Shipping · Free delivery on orders above ₹999</span>';
+
+				// Insert card right before the existing input, then move the exact DOM nodes inside.
+				input.parentNode.insertBefore(card, input);
+				card.appendChild(head);
+				card.appendChild(row);
+
+				input.classList.add('nl-sr-plugin-input');
+				if (!input.getAttribute('maxlength')) {
+					input.setAttribute('maxlength', '6');
+				}
+				if (!input.getAttribute('inputmode')) {
+					input.setAttribute('inputmode', 'numeric');
+				}
+				if ((input.getAttribute('placeholder') || '').toLowerCase() === 'enter pincode') {
+					input.setAttribute('placeholder', 'Enter 6-digit PIN');
+				}
+				btn.classList.add('nl-sr-plugin-btn');
+
+				// Keep existing event listeners intact by moving original nodes directly.
+				row.appendChild(input);
+				row.appendChild(btn);
+				card.appendChild(foot);
+
+				// Check for a nearby plugin result element and tag it for clean styling.
+				var sib = card.nextElementSibling;
+				if (!sib && anchorParent && anchorParent !== summary) {
+					sib = anchorParent.nextElementSibling;
+				}
+				if (sib && !sib.classList.contains('woocommerce-product-details__short-description') && !sib.matches('form.cart, .product_meta, p.price')) {
+					var sTag = (sib.tagName || '').toLowerCase();
+					if (sTag === 'div' || sTag === 'p' || sTag === 'span') {
+						var sAttr = ((sib.id || '') + ' ' + (sib.className || '')).toLowerCase();
+						if (/pin|ship|deliver|est|msg|result|response|status/.test(sAttr)) {
+							sib.classList.add('nl-sr-plugin-result');
+						}
+					}
+				}
+			});
+		});
+	}
+
 	document.addEventListener('DOMContentLoaded', function () {
 		var saved = loadPinState();
 		updateHeaderPinLabels(saved);
 		autofillCheckoutPostcode(saved);
 
 		document.querySelectorAll('[data-nl-pin-widget]').forEach(bindWidget);
+		enhanceThirdPartyPincodeWidgets();
+		window.setTimeout(enhanceThirdPartyPincodeWidgets, 350);
+		window.setTimeout(enhanceThirdPartyPincodeWidgets, 1200);
 
 		// Modal Open / Close handling.
 		var modal = document.getElementById('nl-pincode-modal');

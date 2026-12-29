@@ -858,10 +858,15 @@ body .nl-pin-checkout-btn:hover {
 
 @media (max-width: 480px) {
 	.nl-pin-form {
-		flex-direction: column;
+		flex-direction: row;
+		flex-wrap: nowrap;
+		gap: 0.42rem;
 	}
 	body .nl-pin-submit {
-		width: 100%;
+		width: auto;
+		min-width: 92px;
+		padding: 0.6rem 0.9rem;
+		font-size: 0.76rem;
 	}
 	.nl-pin-metrics {
 		grid-template-columns: 1fr;
@@ -879,18 +884,296 @@ body .nl-pin-checkout-btn:hover {
 	}
 }
 
+@media (max-width: 340px) {
+	.nl-pin-form {
+		flex-direction: column;
+	}
+	body .nl-pin-submit {
+		width: 100%;
+	}
+}
+
+/* 11. v2.30.0 Executive Upgrade — Native Card + Third-Party Shiprocket / Pincode Plugin */
+body .nl-pin-card {
+	border: 1px solid rgba(198, 164, 91, 0.56);
+	box-shadow: 0 12px 30px rgba(7, 59, 43, 0.09), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+body .nl-pin-submit {
+	position: relative;
+	overflow: hidden;
+	border: 1px solid rgba(198, 164, 91, 0.42);
+	letter-spacing: 0.03em;
+	text-transform: none;
+	font-weight: 700;
+}
+
+body .nl-pin-submit::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	width: 45%;
+	background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+	transform: translateX(-140%) skewX(-18deg);
+	pointer-events: none;
+}
+
+body .nl-pin-submit:hover:not(:disabled)::after {
+	animation: nlGoldSheen 0.85s ease forwards;
+}
+
+/* Safe defensive CSS for raw Shiprocket / WooCommerce Check Pincode plugin markup inside Product Summary */
+body.nl-has-woocommerce .woocommerce div.product .summary [class*="pincode"]:not(.nl-pin-card):not(.nl-pin-modal):not(.nl-sr-plugin-card):not(.nl-sr-plugin-row):not(.nl-sr-plugin-head):not(.nl-sr-plugin-result),
+body.nl-has-woocommerce .woocommerce div.product .summary [id*="pincode"]:not(.nl-pin-card):not(#nl-pin-card):not(#nl-pincode-modal):not(input):not(button),
+body.nl-has-woocommerce .woocommerce div.product .summary [class*="shiprocket"]:not(.nl-pin-card):not(.nl-sr-plugin-card) {
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+body.nl-has-woocommerce .woocommerce div.product .summary input[placeholder*="pincode" i]:not(.nl-pin-input),
+body.nl-has-woocommerce .woocommerce div.product .summary input[id*="pincode" i]:not(.nl-pin-input),
+body.nl-has-woocommerce .woocommerce div.product .summary input[name*="pincode" i]:not(.nl-pin-input),
+body.nl-has-woocommerce .woocommerce div.product .summary input.nl-sr-plugin-input {
+	flex: 1 1 auto !important;
+	min-width: 0 !important;
+	width: 100% !important;
+	height: 46px !important;
+	min-height: 46px !important;
+	padding: 0 0.95rem !important;
+	margin: 0 !important;
+	border: 1.5px solid #D4CCB6 !important;
+	border-radius: 10px !important;
+	background: #FFFFFF !important;
+	color: #073B2B !important;
+	font-size: 0.92rem !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.06em !important;
+	font-variant-numeric: tabular-nums !important;
+	box-shadow: inset 0 1px 2px rgba(7, 59, 43, 0.05) !important;
+	transition: border-color 180ms ease, box-shadow 180ms ease !important;
+	box-sizing: border-box !important;
+}
+
+body.nl-has-woocommerce .woocommerce div.product .summary input[placeholder*="pincode" i]:not(.nl-pin-input)::placeholder,
+body.nl-has-woocommerce .woocommerce div.product .summary input.nl-sr-plugin-input::placeholder {
+	letter-spacing: 0 !important;
+	font-weight: 400 !important;
+	color: #848577 !important;
+}
+
+body.nl-has-woocommerce .woocommerce div.product .summary input[placeholder*="pincode" i]:not(.nl-pin-input):focus,
+body.nl-has-woocommerce .woocommerce div.product .summary input.nl-sr-plugin-input:focus {
+	outline: none !important;
+	border-color: #0C5138 !important;
+	box-shadow: 0 0 0 3px rgba(12, 81, 56, 0.14) !important;
+}
+
+body.nl-has-woocommerce .woocommerce div.product .summary button.nl-sr-plugin-btn,
+body.nl-has-woocommerce .woocommerce div.product .summary input.nl-sr-plugin-btn,
+body.nl-has-woocommerce .woocommerce div.product .summary a.nl-sr-plugin-btn,
+body.nl-has-woocommerce .woocommerce div.product .summary [class*="pincode"] button:not(.nl-pin-clear):not(.nl-pin-submit):not(.nl-pin-modal__close),
+body.nl-has-woocommerce .woocommerce div.product .summary [id*="pincode"] button:not(.nl-pin-clear):not(.nl-pin-submit):not(.nl-pin-modal__close),
+body.nl-has-woocommerce .woocommerce div.product .summary [class*="shiprocket"] button:not(.nl-pin-clear):not(.nl-pin-submit),
+body.nl-has-woocommerce .woocommerce div.product .summary input[placeholder*="pincode" i] + button,
+body.nl-has-woocommerce .woocommerce div.product .summary input[placeholder*="pincode" i] + input[type="button"],
+body.nl-has-woocommerce .woocommerce div.product .summary input[placeholder*="pincode" i] + input[type="submit"] {
+	flex: 0 0 auto !important;
+	height: 46px !important;
+	min-height: 46px !important;
+	padding: 0 1.15rem !important;
+	margin: 0 !important;
+	border: 1px solid rgba(198, 164, 91, 0.45) !important;
+	border-radius: 10px !important;
+	background: linear-gradient(135deg, #063325 0%, #0C5138 55%, #0F6A48 100%) !important;
+	color: #FFFFFF !important;
+	font-family: var(--nl-font-body, 'Inter', system-ui, sans-serif) !important;
+	font-size: 0.82rem !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.025em !important;
+	line-height: 1 !important;
+	white-space: nowrap !important;
+	cursor: pointer !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 0.35rem !important;
+	box-shadow: 0 6px 16px rgba(7, 59, 43, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+	transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease !important;
+	-webkit-appearance: none !important;
+	appearance: none !important;
+	text-decoration: none !important;
+	box-sizing: border-box !important;
+}
+
+body.nl-has-woocommerce .woocommerce div.product .summary button.nl-sr-plugin-btn:hover,
+body.nl-has-woocommerce .woocommerce div.product .summary input.nl-sr-plugin-btn:hover,
+body.nl-has-woocommerce .woocommerce div.product .summary [class*="pincode"] button:not(.nl-pin-clear):not(.nl-pin-submit):hover,
+body.nl-has-woocommerce .woocommerce div.product .summary input[placeholder*="pincode" i] + button:hover {
+	filter: brightness(1.06) !important;
+	transform: translateY(-1px) !important;
+	box-shadow: 0 10px 22px rgba(7, 59, 43, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+body.nl-has-woocommerce .woocommerce div.product .summary button.nl-sr-plugin-btn:active,
+body.nl-has-woocommerce .woocommerce div.product .summary input.nl-sr-plugin-btn:active,
+body.nl-has-woocommerce .woocommerce div.product .summary [class*="pincode"] button:not(.nl-pin-clear):not(.nl-pin-submit):active {
+	transform: translateY(0) scale(0.985) !important;
+}
+
+/* Enhanced luxury wrapper generated safely in-place by pincode-checker.js */
+.nl-sr-plugin-card {
+	position: relative;
+	margin: 0.9rem 0 1.15rem;
+	padding: 0.95rem 1rem 0.9rem;
+	border-radius: 14px;
+	border: 1px solid rgba(198, 164, 91, 0.56);
+	background:
+		radial-gradient(circle at 100% 0%, rgba(198, 164, 91, 0.14), transparent 48%),
+		linear-gradient(165deg, #FFFFFF 0%, #FAF8F1 100%);
+	box-shadow: 0 12px 28px rgba(7, 59, 43, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+	overflow: hidden;
+	box-sizing: border-box;
+}
+
+.nl-sr-plugin-card::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	background: linear-gradient(90deg, #063325 0%, #0F6A48 52%, #C6A45B 100%);
+}
+
+.nl-sr-plugin-head {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	margin-bottom: 0.72rem;
+}
+
+.nl-sr-plugin-icon {
+	width: 34px;
+	height: 34px;
+	flex-shrink: 0;
+	border-radius: 10px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(145deg, #063325 0%, #0F6A48 100%);
+	color: #E2C785;
+	box-shadow: 0 5px 12px rgba(7, 59, 43, 0.2);
+}
+
+.nl-sr-plugin-titles {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	flex: 1;
+}
+
+.nl-sr-plugin-title {
+	margin: 0;
+	font-family: var(--nl-font-heading, 'Cormorant Garamond', Georgia, serif);
+	font-size: 1.08rem;
+	font-weight: 700;
+	line-height: 1.15;
+	color: #073B2B;
+}
+
+.nl-sr-plugin-sub {
+	font-size: 0.72rem;
+	color: #5C6B61;
+	line-height: 1.3;
+	margin-top: 0.1rem;
+}
+
+.nl-sr-plugin-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	padding: 0.2rem 0.5rem;
+	border-radius: 999px;
+	background: rgba(15, 106, 72, 0.09);
+	border: 1px solid rgba(15, 106, 72, 0.26);
+	color: #0C5138;
+	font-size: 0.62rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	flex-shrink: 0;
+}
+
+.nl-sr-plugin-badge i {
+	display: inline-block;
+	width: 6px;
+	height: 6px;
+	border-radius: 999px;
+	background: #0F6A48;
+	box-shadow: 0 0 0 0 rgba(15, 106, 72, 0.6);
+	animation: nlPinPulse 2s ease-out infinite;
+}
+
+.nl-sr-plugin-row {
+	display: flex !important;
+	align-items: stretch !important;
+	gap: 0.5rem !important;
+	width: 100% !important;
+}
+
+.nl-sr-plugin-result:not(:empty) {
+	margin-top: 0.65rem;
+	padding: 0.62rem 0.8rem;
+	border-radius: 10px;
+	background: rgba(234, 244, 238, 0.72);
+	border: 1px solid rgba(46, 139, 87, 0.28);
+	font-size: 0.78rem;
+	line-height: 1.45;
+	color: #073B2B;
+}
+
+.nl-sr-plugin-foot {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	margin-top: 0.6rem;
+	font-size: 0.7rem;
+	color: #5C6B61;
+}
+
+.nl-sr-plugin-foot svg {
+	color: #0C5138;
+	flex-shrink: 0;
+}
+
+@media (max-width: 420px) {
+	.nl-sr-plugin-card {
+		padding: 0.85rem 0.85rem 0.8rem;
+	}
+	.nl-sr-plugin-row {
+		gap: 0.42rem !important;
+	}
+	body.nl-has-woocommerce .woocommerce div.product .summary button.nl-sr-plugin-btn,
+	body.nl-has-woocommerce .woocommerce div.product .summary input.nl-sr-plugin-btn {
+		padding: 0 0.85rem !important;
+		font-size: 0.78rem !important;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.nl-pin-card__pulse,
 	.nl-pin-skeleton__bar,
 	.nl-pin-submit__spinner,
 	.nl-pin-result,
-	.nl-pin-form.is-shaking {
+	.nl-pin-form.is-shaking,
+	.nl-sr-plugin-badge i {
 		animation: none !important;
 	}
 	.nl-pin-modal,
 	.nl-pin-modal__dialog,
 	body .nl-header-location,
-	body .nl-pin-submit {
+	body .nl-pin-submit,
+	body.nl-has-woocommerce .woocommerce div.product .summary button.nl-sr-plugin-btn {
 		transition: none !important;
 	}
 }

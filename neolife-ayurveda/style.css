@@ -4,7 +4,7 @@ Theme URI: https://neolivesmart.store
 Author: Neolives Wellness Center Private Limited
 Author URI: https://neolivesmart.store
 Description: Enterprise-grade, installable native WordPress and WooCommerce theme for NeoLives Mart — Ancient Wisdom. Modern Wellness. Built with PHP 8.2+, HTML5, CSS3, Vanilla JavaScript, Gutenberg theme.json v3, WooCommerce HPOS compatibility, dynamic mega menu, predictive AJAX product search, slide-out mini-cart drawer, Quick View modal, bilingual English/Kannada hero support, and compatibility with official Razorpay, PayU, Shiprocket, Rank Math, Yoast, Elementor, WPML, and Polylang plugins.
-Version: 2.29.0
+Version: 2.30.0
 Requires at least: 6.4
 Tested up to: 6.7
 Requires PHP: 8.2
@@ -16,7 +16,7 @@ Tags: e-commerce, custom-colors, custom-logo, custom-menu, featured-images, full
 */
 
 /* ==========================================================================
-   NeoLives Mart Enterprise Design System — Proprietary Build (v2.29.0)
+   NeoLives Mart Enterprise Design System — Proprietary Build (v2.30.0)
    Brand: Neolives Wellness Center Private Limited | Market: India (INR ₹)
    All visual tokens, layouts, and source code are proprietary & protected.
    Unauthorized copying, cloning, or redistribution is prohibited.
@@ -1094,9 +1094,9 @@ body.nl-watermark-active .woocommerce-product-gallery__wrapper::after {
 	color: #E2C785;
 }
 
-/* === COMPILED MODULES START (auto-compiled in enqueue order, v2.28.0) === */
+/* === COMPILED MODULES START (AUTO-GENERATED — DO NOT REMOVE) === */
 
-/* --- MODULE: assets/css/main.css --- */
+/* --- MODULE: main.css --- */
 /* ==========================================================================
    NeoLives Mart Enterprise — Global Page UI, Typography, Forms & Modals
    Auto-enqueued by functions.php from /assets/css/main.css
@@ -1593,7 +1593,7 @@ textarea:focus {
 	}
 }
 
-/* --- MODULE: assets/css/header.css --- */
+/* --- MODULE: header.css --- */
 /* ==========================================================================
    NeoLives Mart Enterprise — Sticky Header, Mega Menu, Predictive Search,
    Slide-Out Cart Drawer, Mobile Accordion & Quick View Modal
@@ -2729,7 +2729,7 @@ body.nl-overlay-locked {
 	line-height: 1.55;
 }
 
-/* --- MODULE: assets/css/homepage.css --- */
+/* --- MODULE: homepage.css --- */
 /* ==========================================================================
    NeoLives Mart Enterprise — 13-Section Luxury Editorial Homepage Styles
    Palette: #073B2B / #0C5138 / #477B55 / #C6A45B / #F8F6EF / #FFFFFF / #202720
@@ -4540,7 +4540,7 @@ html[data-nl-lang="kn"] .nl-hp-hero__kicker {
 	}
 }
 
-/* --- MODULE: assets/css/products.css --- */
+/* --- MODULE: products.css --- */
 /* ==========================================================================
    NeoLives Mart Enterprise — Product Cards, Shop Archive & Single Product UI
    ========================================================================== */
@@ -5458,7 +5458,7 @@ html[data-nl-lang="kn"] .nl-hp-hero__kicker {
 	gap: 0.75rem;
 }
 
-/* --- MODULE: assets/css/woocommerce-checkout.css --- */
+/* --- MODULE: woocommerce-checkout.css --- */
 /* ==========================================================================
    NeoLives Mart Enterprise — Cart, Checkout & My Account Polish
    Supports classic WooCommerce shortcodes AND Cart/Checkout Blocks.
@@ -6046,7 +6046,7 @@ html[data-nl-lang="kn"] .nl-hp-hero__kicker {
 	margin-top: 1.25rem;
 }
 
-/* --- MODULE: assets/css/legal.css --- */
+/* --- MODULE: legal.css --- */
 /* ==========================================================================
    NeoLives Mart Enterprise — Legal & Policies Centre Styles (v2.0.0)
    Palette: #073B2B, #0C5138, #477B55, #C6A45B, #F8F6EF, #FFFFFF, #202720
@@ -6452,1318 +6452,7 @@ html[data-nl-lang="kn"] .nl-hp-hero__kicker {
 	}
 }
 
-/* --- MODULE: assets/css/responsive.css --- */
-/* ==========================================================================
-   NeoLives Mart Enterprise — Responsive & Mobile Experience Audit CSS
-   Covers: 1920, 1440, 1280, 1024, 768, 414, 390, 375, and 360px viewports.
-   ========================================================================== */
-
-/* Large Desktops (1440px–1920px+) */
-@media (min-width: 1440px) {
-	.nl-hp-hero {
-		padding: 5.5rem 0 5.25rem;
-	}
-	.nl-section {
-		padding: 5.5rem 0;
-	}
-}
-
-/* Laptop Compact (<= 1280px) */
-@media (max-width: 1280px) {
-	.nl-carousel-track {
-		grid-auto-columns: calc((100% - 3rem) / 3);
-	}
-	.nl-footer__grid {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 2.25rem;
-	}
-	.nl-mega-menu__inner {
-		grid-template-columns: 1.6fr 1fr;
-	}
-	.nl-mega-menu__promo {
-		display: none;
-	}
-}
-
-/* Tablet Landscape & Below (<= 1024px) */
-@media (max-width: 1024px) {
-	.nl-nav,
-	.nl-mega-menu,
-	.nl-desktop-search-trigger,
-	.nl-search-bar {
-		display: none !important;
-	}
-	.nl-menu-toggle {
-		display: inline-flex;
-	}
-	.nl-mobile-search-strip {
-		display: block;
-	}
-	.nl-icon-link__label,
-	.nl-cart-label,
-	.nl-brand-tagline {
-		display: none;
-	}
-	.nl-header__inner {
-		min-height: 64px;
-		gap: 0.75rem;
-	}
-	.nl-cart-link {
-		padding: 0.45rem 0.65rem;
-	}
-
-	/* Homepage Responsive Grid */
-	.nl-hp-hero__copy,
-	.nl-hp-hero__media-frame,
-	.nl-hp-hero__media,
-	.nl-hp-story__media,
-	.nl-hp-story__content,
-	.nl-hp-editorial__posts,
-	.nl-hp-editorial__cta {
-		grid-column: span 12;
-	}
-	.nl-hp-trust__grid,
-	.nl-hp-cats,
-	.nl-hp-trust__cards,
-	.nl-wellness-grid,
-	.nl-hp-quotes {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-	.nl-hp-trust__item:nth-child(2n) {
-		border-right: 0;
-	}
-	.nl-hp-trust__item:nth-child(odd) {
-		padding-left: 0;
-	}
-	.nl-editorial-banner {
-		grid-template-columns: 1fr;
-	}
-	.nl-editorial-banner__media {
-		min-height: 260px;
-		order: -1;
-	}
-	.nl-editorial-banner__content {
-		padding: 2.5rem 2rem;
-	}
-
-	/* Shop Mobile Filter Drawer */
-	.nl-shop-layout.has-sidebar.sidebar-left,
-	.nl-shop-layout.has-sidebar.sidebar-right {
-		grid-template-columns: 1fr;
-	}
-	.nl-filter-drawer-toggle {
-		display: inline-flex;
-	}
-	.nl-shop-toolbar-extra {
-		justify-content: space-between;
-	}
-	.nl-shop-sidebar {
-		position: fixed;
-		top: 0;
-		left: 0;
-		bottom: 0;
-		width: min(340px, 92vw);
-		background: var(--nl-ivory);
-		z-index: 1005;
-		padding: 1.25rem;
-		overflow-y: auto;
-		box-shadow: var(--nl-shadow-lg);
-		transform: translateX(-105%);
-		transition: transform 300ms var(--nl-ease);
-	}
-	.nl-shop-sidebar.is-open {
-		transform: translateX(0);
-	}
-	.nl-shop-sidebar__mobile-head {
-		display: flex;
-	}
-
-	/* WooCommerce Grids */
-	.woocommerce ul.products,
-	.woocommerce ul.products.columns-4 {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-	.nl-carousel-track {
-		grid-auto-columns: calc((100% - 1.5rem) / 2);
-	}
-
-	/* Quick View Modal */
-	.nl-qv-grid {
-		grid-template-columns: 1fr;
-		gap: 1.5rem;
-	}
-	.nl-single-product-wrap {
-		padding: 1.75rem;
-	}
-}
-
-/* Tablet Portrait (<= 768px) */
-@media (max-width: 768px) {
-	.nl-section {
-		padding: 3.5rem 0;
-	}
-	.nl-hp-hero {
-		padding: 2.75rem 0 3rem;
-	}
-	.nl-hp-hero__grid {
-		gap: 2rem;
-	}
-	.nl-hp-pillars {
-		grid-template-columns: 1fr;
-		gap: 1rem;
-	}
-	.nl-mobile-pdp-bar {
-		display: flex;
-	}
-	body.single-product {
-		padding-bottom: 72px;
-	}
-	.nl-shop-layout.is-list-view .woocommerce ul.products li.product {
-		grid-template-columns: 1fr;
-	}
-	.nl-shop-layout.is-list-view .woocommerce ul.products li.product img {
-		border-right: 0;
-		border-bottom: 1px solid var(--nl-border);
-	}
-	.nl-grid--2 {
-		grid-template-columns: 1fr;
-	}
-	.nl-footer__grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
-
-/* Phones (360px, 375px, 390px, 414px – <= 640px) */
-@media (max-width: 640px) {
-	.nl-container {
-		padding-left: 1rem;
-		padding-right: 1rem;
-	}
-	.nl-announcement__inner {
-		gap: 0.45rem;
-	}
-	.nl-announcement__text {
-		font-size: 0.7rem;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-	.nl-brand {
-		flex: 1 1 auto;
-		min-width: 0;
-		flex-shrink: 1;
-		overflow: hidden;
-		gap: 0.45rem;
-	}
-	.nl-brand-link {
-		min-width: 0;
-		max-width: 100%;
-		gap: 0.5rem;
-	}
-	.nl-brand-text-wrap {
-		min-width: 0;
-	}
-	.nl-logo-mark {
-		width: 36px;
-		height: 36px;
-	}
-	.nl-brand-text {
-		font-size: 0.96rem;
-		letter-spacing: 0.02em;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-	.nl-header__actions {
-		gap: 0.2rem;
-	}
-	.nl-hp-hero {
-		padding: 2rem 0 2.5rem;
-	}
-	.nl-hp-hero__title {
-		font-size: 1.85rem;
-		line-height: 1.15;
-	}
-	html[data-nl-lang="kn"] .nl-hp-hero__title {
-		font-size: 1.55rem;
-		line-height: 1.28;
-	}
-	.nl-hp-hero__lead {
-		font-size: 0.92rem;
-	}
-	.nl-hp-hero__actions .nl-btn {
-		flex: 1 1 auto;
-		min-height: 46px;
-		padding: 0.75rem 1.1rem;
-	}
-	.nl-hp-trust__grid,
-	.nl-hp-trust__cards,
-	.nl-wellness-grid,
-	.nl-hp-quotes,
-	.nl-footer__grid {
-		grid-template-columns: 1fr;
-	}
-	.nl-hp-trust__item {
-		border-right: 0;
-		border-bottom: 1px solid var(--nl-border);
-		padding: 1rem 0;
-	}
-	.nl-hp-trust__item:last-child {
-		border-bottom: 0;
-	}
-	.nl-hp-cats {
-		gap: 0.85rem;
-	}
-	.nl-hp-cat {
-		aspect-ratio: 4 / 3;
-	}
-	.nl-hp-cat__scrim {
-		padding: 2rem 1rem 1rem;
-	}
-	.nl-carousel-track {
-		grid-auto-columns: 82%;
-		gap: 1rem;
-	}
-	.nl-carousel-arrows {
-		display: none;
-	}
-	.nl-section-header {
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.85rem;
-		margin-bottom: 1.75rem;
-	}
-	.nl-carousel-controls-wrap {
-		width: 100%;
-		justify-content: space-between;
-	}
-	.nl-editorial-banner__content {
-		padding: 2rem 1.35rem;
-	}
-	.nl-page-hero {
-		padding: 2.25rem 0 1.85rem;
-	}
-	.nl-page-hero--contained {
-		padding: 1.5rem 1.25rem;
-	}
-	.nl-surface-card,
-	.nl-single-product-wrap,
-	.woocommerce-account .woocommerce-MyAccount-content {
-		padding: 1.35rem;
-	}
-	.nl-quickview-dialog {
-		padding: 1.35rem;
-	}
-	.woocommerce ul.products,
-	.woocommerce ul.products.columns-2,
-	.woocommerce ul.products.columns-4 {
-		gap: 0.85rem;
-	}
-	.woocommerce ul.products li.product .woocommerce-loop-product__title,
-	.woocommerce ul.products li.product .star-rating,
-	.woocommerce ul.products li.product .nl-review-count,
-	.woocommerce ul.products li.product .nl-var-indicator,
-	.woocommerce ul.products li.product .nl-stock,
-	.woocommerce ul.products li.product .price,
-	.woocommerce ul.products li.product .button {
-		margin-left: 0.75rem !important;
-		margin-right: 0.75rem !important;
-	}
-	.woocommerce ul.products li.product .button {
-		width: calc(100% - 1.5rem);
-		padding: 0.62rem 0.65rem !important;
-		font-size: 0.78rem;
-	}
-	.nl-qv-trigger {
-		display: none;
-	}
-}
-
-/* Very Small Phones (<= 380px) */
-@media (max-width: 380px) {
-	.nl-brand-text {
-		font-size: 0.92rem;
-	}
-	.nl-icon-btn {
-		padding: 0.42rem;
-	}
-	.nl-hp-cats {
-		grid-template-columns: 1fr;
-	}
-	.nl-carousel-track {
-		grid-auto-columns: 88%;
-	}
-	.nl-footer__bottom-inner {
-		flex-direction: column;
-		align-items: flex-start;
-	}
-}
-
-/* --- MODULE: assets/css/luxury-polish.css --- */
-/* ==========================================================================
-   NeoLives Mart Enterprise — v2.21.0 Luxury Apothecary Polish & Specificity
-   Loaded last inside style.css to decisively outrank WooCommerce/plugin
-   default styles with clean, high-craft forest-green, ivory & gold polish.
-   ========================================================================== */
-
-/* 1. Crisp Selection, Focus & Scrollbar Polish */
-::selection {
-	background-color: rgba(12, 81, 56, 0.92);
-	color: #F8F6EF;
-}
-
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-	outline: 2px solid var(--nl-gold, #C6A45B) !important;
-	outline-offset: 2px;
-}
-
-/* 2. Frosted Glass Sticky Header & Refined Brand Emblem */
-body .nl-announcement {
-	background: linear-gradient(90deg, #042017 0%, #073B2B 50%, #042017 100%);
-	border-bottom: 1px solid rgba(198, 164, 91, 0.32);
-	letter-spacing: 0.015em;
-}
-
-body .nl-header {
-	background-color: rgba(255, 255, 255, 0.94);
-	-webkit-backdrop-filter: saturate(165%) blur(14px);
-	backdrop-filter: saturate(165%) blur(14px);
-	border-bottom: 1px solid rgba(12, 81, 56, 0.1);
-	transition: box-shadow 260ms var(--nl-ease), background-color 260ms var(--nl-ease), border-color 260ms var(--nl-ease);
-}
-
-body .nl-header.is-scrolled {
-	background-color: rgba(255, 255, 255, 0.98);
-	border-bottom-color: rgba(198, 164, 91, 0.42);
-	box-shadow: 0 12px 34px rgba(5, 41, 30, 0.1), 0 1px 0 rgba(198, 164, 91, 0.22);
-}
-
-body .nl-logo-mark {
-	box-shadow: 0 3px 12px rgba(7, 59, 43, 0.16), 0 0 0 2px rgba(198, 164, 91, 0.35);
-}
-
-body .nl-cart-link {
-	background: linear-gradient(135deg, #0C5138 0%, #073B2B 100%) !important;
-	color: #FFFFFF !important;
-	border: 1px solid rgba(198, 164, 91, 0.42) !important;
-	box-shadow: 0 6px 16px rgba(7, 59, 43, 0.2);
-	transition: transform 200ms var(--nl-ease), box-shadow 220ms var(--nl-ease), border-color 220ms var(--nl-ease);
-}
-
-body .nl-cart-link:hover {
-	border-color: var(--nl-gold, #C6A45B) !important;
-	transform: translateY(-2px);
-	box-shadow: 0 10px 24px rgba(7, 59, 43, 0.28), 0 0 0 2px rgba(198, 164, 91, 0.22);
-}
-
-body .nl-cart-count {
-	background: linear-gradient(135deg, #DFC278 0%, #C6A45B 100%) !important;
-	color: #05291E !important;
-	font-weight: 700;
-	font-variant-numeric: tabular-nums;
-}
-
-/* 3. Elevated Button System & Tactile WooCommerce Buttons */
-body .nl-btn,
-body.nl-has-woocommerce .woocommerce a.button,
-body.nl-has-woocommerce .woocommerce button.button,
-body.nl-has-woocommerce .woocommerce input.button,
-body.nl-has-woocommerce .woocommerce #respond input#submit {
-	font-family: var(--nl-font-body) !important;
-	font-weight: 600 !important;
-	letter-spacing: 0.02em;
-	border-radius: var(--nl-radius, 6px) !important;
-	transition: transform 200ms var(--nl-ease), box-shadow 220ms var(--nl-ease), background-color 200ms var(--nl-ease), border-color 200ms var(--nl-ease), color 200ms var(--nl-ease) !important;
-}
-
-body .nl-btn--primary,
-body.nl-has-woocommerce .woocommerce a.button.alt,
-body.nl-has-woocommerce .woocommerce button.button.alt,
-body.nl-has-woocommerce .woocommerce input.button.alt,
-body.nl-has-woocommerce .woocommerce #respond input#submit.alt {
-	background: linear-gradient(135deg, #0F6A48 0%, #073B2B 100%) !important;
-	color: #FFFFFF !important;
-	border: 1px solid #0C5138 !important;
-	box-shadow: 0 6px 16px rgba(7, 59, 43, 0.18);
-}
-
-body .nl-btn--primary:hover,
-body.nl-has-woocommerce .woocommerce a.button.alt:hover,
-body.nl-has-woocommerce .woocommerce button.button.alt:hover,
-body.nl-has-woocommerce .woocommerce input.button.alt:hover,
-body.nl-has-woocommerce .woocommerce #respond input#submit.alt:hover {
-	background: linear-gradient(135deg, #1B7D54 0%, #0C5138 100%) !important;
-	border-color: var(--nl-gold, #C6A45B) !important;
-	color: #FFFFFF !important;
-	transform: translateY(-2px);
-	box-shadow: 0 12px 26px rgba(12, 81, 56, 0.3);
-}
-
-body .nl-btn--gold,
-body.nl-has-woocommerce .woocommerce #place_order {
-	background: linear-gradient(135deg, #DFC278 0%, #C6A45B 58%, #B48F45 100%) !important;
-	color: #05291E !important;
-	border: 1px solid #C6A45B !important;
-	box-shadow: 0 8px 22px rgba(198, 164, 91, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-}
-
-body .nl-btn--gold:hover,
-body.nl-has-woocommerce .woocommerce #place_order:hover {
-	background: linear-gradient(135deg, #EBD392 0%, #D4B570 60%, #C6A45B 100%) !important;
-	color: #042017 !important;
-	border-color: #E2C785 !important;
-	transform: translateY(-2px);
-	box-shadow: 0 14px 30px rgba(198, 164, 91, 0.4), 0 0 0 2px rgba(122, 209, 166, 0.28);
-}
-
-body.nl-has-woocommerce .woocommerce #place_order {
-	width: 100%;
-	padding: 0.95rem 1.5rem !important;
-	font-size: 0.95rem !important;
-	letter-spacing: 0.03em;
-}
-
-/* 4. Flagship Hero & Editorial Surface Depth */
-body .nl-hp-hero {
-	background:
-		radial-gradient(circle at 86% 18%, rgba(198, 164, 91, 0.16), transparent 44%),
-		linear-gradient(145deg, #041F16 0%, #073B2B 58%, #0A4A35 100%);
-	border-bottom: 1px solid rgba(198, 164, 91, 0.35);
-}
-
-body .nl-hp-hero__title {
-	text-shadow: 0 2px 24px rgba(0, 0, 0, 0.28);
-	text-wrap: balance;
-}
-
-body .nl-hp-hero__media {
-	box-shadow: 0 32px 72px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(198, 164, 91, 0.38);
-	background: linear-gradient(135deg, #05291E 0%, #0C5138 100%);
-}
-
-body .nl-editorial-banner {
-	border: 1px solid rgba(198, 164, 91, 0.34);
-	box-shadow: 0 22px 54px rgba(5, 41, 30, 0.2);
-}
-
-body .nl-hp-trust-band {
-	background:
-		radial-gradient(circle at 14% 20%, rgba(198, 164, 91, 0.14), transparent 42%),
-		radial-gradient(circle at 86% 80%, rgba(27, 125, 84, 0.24), transparent 46%),
-		linear-gradient(155deg, #041F16 0%, #073B2B 60%, #0B4D37 100%);
-	border-top: 1px solid rgba(198, 164, 91, 0.32);
-	border-bottom: 1px solid rgba(198, 164, 91, 0.32);
-}
-
-body .nl-hp-trust-card {
-	background: rgba(255, 255, 255, 0.045);
-	border: 1px solid rgba(198, 164, 91, 0.24);
-	transition: transform 240ms var(--nl-ease), border-color 240ms var(--nl-ease), background-color 240ms var(--nl-ease), box-shadow 240ms var(--nl-ease);
-}
-
-body .nl-hp-trust-card:hover {
-	transform: translateY(-4px);
-	background: rgba(255, 255, 255, 0.08);
-	border-color: rgba(198, 164, 91, 0.65);
-	box-shadow: 0 18px 36px rgba(0, 0, 0, 0.24);
-}
-
-/* 5. Category, Wellness & Daily Ritual Card Depth */
-body .nl-hp-cat,
-body .nl-ritual-card,
-body .nl-gallery-tile {
-	border: 1px solid rgba(7, 59, 43, 0.1);
-	background: linear-gradient(160deg, #EFEBE0 0%, #E3DDD0 100%);
-	box-shadow: 0 8px 24px rgba(7, 59, 43, 0.08);
-	transition: transform 280ms var(--nl-ease), box-shadow 280ms var(--nl-ease), border-color 280ms var(--nl-ease);
-}
-
-body .nl-hp-cat:hover,
-body .nl-ritual-card:hover,
-body .nl-gallery-tile:hover {
-	transform: translateY(-5px);
-	border-color: rgba(198, 164, 91, 0.7);
-	box-shadow: 0 22px 46px rgba(7, 59, 43, 0.18);
-}
-
-body .nl-hp-cat img,
-body .nl-ritual-card img,
-body .nl-gallery-tile img,
-body .nl-wellness-tile__media img {
-	transition: transform 560ms var(--nl-ease);
-	will-change: transform;
-}
-
-body .nl-hp-cat:hover img,
-body .nl-ritual-card:hover img,
-body .nl-gallery-tile:hover img,
-body .nl-wellness-tile:hover .nl-wellness-tile__media img {
-	transform: scale(1.05);
-}
-
-body .nl-hp-cat__scrim,
-body .nl-ritual-card__scrim,
-body .nl-gallery-tile__scrim {
-	background: linear-gradient(to top, rgba(4, 31, 22, 0.9) 0%, rgba(4, 31, 22, 0.5) 48%, rgba(4, 31, 22, 0.04) 100%);
-}
-
-body .nl-wellness-tile {
-	background-color: #FFFFFF;
-	border: 1px solid var(--nl-border, #E4DFD2);
-	box-shadow: 0 6px 18px rgba(7, 59, 43, 0.05);
-	transition: transform 260ms var(--nl-ease), box-shadow 260ms var(--nl-ease), border-color 260ms var(--nl-ease);
-}
-
-body .nl-wellness-tile:hover {
-	transform: translateY(-5px);
-	border-color: var(--nl-gold, #C6A45B);
-	box-shadow: 0 18px 40px rgba(7, 59, 43, 0.14);
-}
-
-/* 6. Museum-Grade Product Cards (Carousel + Shop + Shortcodes) */
-body .nl-pcard,
-body.nl-has-woocommerce .woocommerce ul.products li.product {
-	background: #FFFFFF !important;
-	border: 1px solid rgba(206, 199, 181, 0.72) !important;
-	border-radius: 12px !important;
-	box-shadow: 0 4px 14px rgba(7, 59, 43, 0.045);
-	display: flex !important;
-	flex-direction: column !important;
-	height: 100%;
-	transition: transform 240ms var(--nl-ease), box-shadow 260ms var(--nl-ease), border-color 240ms var(--nl-ease) !important;
-}
-
-body .nl-pcard:hover,
-body.nl-has-woocommerce .woocommerce ul.products li.product:hover {
-	transform: translateY(-5px) !important;
-	border-color: rgba(198, 164, 91, 0.85) !important;
-	background: #FFFFFF !important;
-	box-shadow: 0 20px 44px rgba(7, 59, 43, 0.13), 0 0 0 1px rgba(198, 164, 91, 0.25) !important;
-}
-
-body .nl-pcard__media,
-body.nl-has-woocommerce .woocommerce ul.products li.product img {
-	background: linear-gradient(155deg, #FAF8F2 0%, #EFEBE0 100%);
-}
-
-body .nl-pcard__body {
-	padding: 1.15rem 1.25rem 1.35rem;
-}
-
-body .nl-pcard__title a,
-body.nl-has-woocommerce .woocommerce ul.products li.product .woocommerce-loop-product__title {
-	font-family: var(--nl-font-heading) !important;
-	font-size: 1.08rem !important;
-	font-weight: 600 !important;
-	line-height: 1.32 !important;
-	color: #073B2B !important;
-	transition: color 180ms ease;
-}
-
-body .nl-pcard:hover .nl-pcard__title a,
-body.nl-has-woocommerce .woocommerce ul.products li.product:hover .woocommerce-loop-product__title {
-	color: #0F6A48 !important;
-}
-
-body .nl-pcard__price,
-body.nl-has-woocommerce .woocommerce ul.products li.product .price {
-	font-family: var(--nl-font-body) !important;
-	font-size: 1.05rem !important;
-	font-weight: 700 !important;
-	color: #073B2B !important;
-	font-variant-numeric: tabular-nums;
-}
-
-body.nl-has-woocommerce .woocommerce ul.products li.product .button,
-body .nl-pcard__cta {
-	background: linear-gradient(135deg, #0C5138 0%, #073B2B 100%) !important;
-	color: #FFFFFF !important;
-	border: 1px solid #0C5138 !important;
-	box-shadow: 0 5px 14px rgba(7, 59, 43, 0.16);
-}
-
-body.nl-has-woocommerce .woocommerce ul.products li.product .button:hover,
-body .nl-pcard__cta:hover {
-	background: linear-gradient(135deg, #1B7D54 0%, #0F6A48 100%) !important;
-	border-color: var(--nl-gold, #C6A45B) !important;
-	color: #FFFFFF !important;
-	box-shadow: 0 10px 22px rgba(12, 81, 56, 0.28);
-}
-
-body .nl-pcard__badge,
-body.nl-has-woocommerce .woocommerce span.onsale,
-body.nl-has-woocommerce .woocommerce ul.products li.product .onsale {
-	background: linear-gradient(135deg, #073B2B 0%, #0C5138 100%) !important;
-	color: #EBD392 !important;
-	border: 1px solid rgba(198, 164, 91, 0.65) !important;
-	box-shadow: 0 4px 12px rgba(5, 41, 30, 0.24);
-	letter-spacing: 0.03em;
-}
-
-/* 7. Single Product Page (PDP) Luxury Framing */
-body.nl-has-woocommerce .nl-single-product-wrap {
-	background: #FFFFFF;
-	border: 1px solid var(--nl-border, #E4DFD2);
-	border-radius: 14px;
-	box-shadow: 0 14px 38px rgba(7, 59, 43, 0.07);
-}
-
-body.nl-has-woocommerce .woocommerce div.product div.images .woocommerce-product-gallery__image {
-	border-radius: 10px;
-	overflow: hidden;
-	border: 1px solid var(--nl-border, #E4DFD2);
-	background: #F8F6EF;
-}
-
-body.nl-has-woocommerce .woocommerce div.product div.images .woocommerce-product-gallery__image img {
-	width: 100%;
-	height: auto;
-	max-height: 560px;
-	object-fit: contain;
-	background: #FAF8F2;
-	margin: 0 auto;
-	display: block;
-}
-
-body.nl-has-woocommerce .woocommerce div.product div.images .nl-product-photo-pending img {
-	animation: none !important;
-	padding: 0.75rem;
-}
-
-body.nl-has-woocommerce .woocommerce div.product p.price,
-body.nl-has-woocommerce .woocommerce div.product span.price {
-	color: #073B2B !important;
-	font-weight: 700 !important;
-	font-variant-numeric: tabular-nums;
-}
-
-body.nl-has-woocommerce .woocommerce div.product .woocommerce-tabs ul.tabs li.active {
-	border-bottom-color: var(--nl-gold, #C6A45B) !important;
-}
-
-body.nl-has-woocommerce .woocommerce div.product .woocommerce-tabs ul.tabs li.active a {
-	color: #073B2B !important;
-	font-weight: 700;
-}
-
-/* 8. Refined WooCommerce Checkout, Payment Cards & Notices */
-body.nl-has-woocommerce .woocommerce-message,
-body.nl-has-woocommerce .woocommerce-info,
-body.nl-has-woocommerce .woocommerce-error {
-	border-radius: 8px !important;
-	background: #FFFFFF !important;
-	border: 1px solid var(--nl-border, #E4DFD2) !important;
-	border-top: 3px solid #0C5138 !important;
-	color: #202720 !important;
-	box-shadow: 0 6px 18px rgba(7, 59, 43, 0.06);
-	padding: 1rem 1.25rem 1rem 3rem !important;
-}
-
-body.nl-has-woocommerce .woocommerce-info {
-	border-top-color: #C6A45B !important;
-}
-
-body.nl-has-woocommerce .woocommerce-error {
-	border-top-color: #9B2C2C !important;
-}
-
-body.nl-has-woocommerce .woocommerce-message::before {
-	color: #0C5138 !important;
-}
-
-body.nl-has-woocommerce .woocommerce-info::before {
-	color: #B58A32 !important;
-}
-
-body.nl-has-woocommerce .woocommerce-error::before {
-	color: #9B2C2C !important;
-}
-
-body.nl-has-woocommerce #payment {
-	background: #F8F6EF !important;
-	border: 1px solid rgba(198, 164, 91, 0.42) !important;
-	border-radius: 10px !important;
-	padding: 1.25rem !important;
-}
-
-body.nl-has-woocommerce #payment ul.payment_methods {
-	border-bottom: 1px solid var(--nl-border, #E4DFD2) !important;
-	padding: 0 0 0.85rem !important;
-}
-
-body.nl-has-woocommerce #payment ul.payment_methods li.wc_payment_method {
-	background: #FFFFFF;
-	border: 1px solid var(--nl-border, #E4DFD2);
-	border-radius: 8px;
-	padding: 0.75rem 1rem !important;
-	margin-bottom: 0.6rem !important;
-	transition: border-color 180ms ease, box-shadow 180ms ease;
-}
-
-body.nl-has-woocommerce #payment ul.payment_methods li.wc_payment_method:has(input:checked) {
-	border-color: #0C5138;
-	box-shadow: 0 0 0 1px #0C5138, 0 6px 16px rgba(12, 81, 56, 0.08);
-	background: #FBFDFB;
-}
-
-body.nl-has-woocommerce #payment div.payment_box {
-	background: #F4F1E8 !important;
-	border-radius: 6px;
-	color: #202720 !important;
-	margin-top: 0.65rem !important;
-}
-
-body.nl-has-woocommerce #payment div.payment_box::before {
-	border-bottom-color: #F4F1E8 !important;
-}
-
-/* 9. Order Tracking Card Accent & Footer Refinement */
-body .nl-tracking-card {
-	position: relative;
-	overflow: hidden;
-}
-
-body .nl-tracking-card::before {
-	content: '';
-	position: absolute;
-	top: 0;
-	left: 0;
-	right: 0;
-	height: 3px;
-	background: linear-gradient(90deg, #073B2B 0%, #0F6A48 45%, #C6A45B 100%);
-}
-
-body .nl-footer {
-	background:
-		radial-gradient(circle at 8% 12%, rgba(198, 164, 91, 0.1), transparent 36%),
-		linear-gradient(170deg, #041F16 0%, #073B2B 70%, #05291E 100%);
-	border-top: 2px solid rgba(198, 164, 91, 0.55);
-}
-
-body .nl-footer a:hover {
-	color: #E2C785 !important;
-}
-
-/* 10. Form Polish & Mobile Touch Target Compliance */
-body input[type="text"],
-body input[type="email"],
-body input[type="tel"],
-body input[type="password"],
-body input[type="number"],
-body input[type="url"],
-body input[type="search"],
-body select,
-body textarea {
-	border-color: var(--nl-border-strong, #CEC7B5);
-	min-height: 44px;
-}
-
-body input[type="text"]:hover,
-body input[type="email"]:hover,
-body input[type="tel"]:hover,
-body input[type="password"]:hover,
-body input[type="search"]:hover,
-body select:hover,
-body textarea:hover {
-	border-color: rgba(12, 81, 56, 0.45);
-}
-
-@media (max-width: 640px) {
-	body .nl-btn,
-	body.nl-has-woocommerce .woocommerce a.button,
-	body.nl-has-woocommerce .woocommerce button.button {
-		min-height: 44px;
-	}
-	body .nl-header__inner {
-		min-height: 62px;
-	}
-	body .nl-hp-hero__title {
-		letter-spacing: 0.005em;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	body .nl-hp-cat img,
-	body .nl-ritual-card img,
-	body .nl-gallery-tile img,
-	body .nl-wellness-tile__media img,
-	body .nl-pcard,
-	body.nl-has-woocommerce .woocommerce ul.products li.product,
-	body .nl-btn,
-	body .nl-cart-link {
-		transition: none !important;
-	}
-}
-
-/* 11. Dual Purchase Actions — Add to Cart & Buy Now (v2.25.0) */
-body .nl-cta-pair,
-body .nl-loop-cta-row {
-	display: grid;
-	grid-template-columns: 1fr;
-	gap: 8px;
-	width: 100%;
-	margin-top: auto;
-}
-
-body .nl-cta-pair.has-two-btns,
-body .nl-loop-cta-row.has-two-btns {
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-body .nl-cta-pair .nl-btn,
-body .nl-cta-pair .nl-pcard__cta,
-body .nl-loop-cta-row a.button,
-body .nl-loop-cta-row .nl-buy-now-link {
-	width: 100% !important;
-	min-height: 40px !important;
-	padding: 0.58rem 0.65rem !important;
-	margin: 0 !important;
-	font-size: 0.78rem !important;
-	font-weight: 700 !important;
-	letter-spacing: 0.02em;
-	line-height: 1.15 !important;
-	border-radius: 10px !important;
-	display: inline-flex !important;
-	align-items: center;
-	justify-content: center;
-	text-align: center;
-	white-space: nowrap;
-}
-
-body .nl-btn--gold,
-body .nl-buy-now-btn,
-body .nl-buy-now-link {
-	background: linear-gradient(135deg, #C6A45B 0%, #DFC37E 100%) !important;
-	color: #073B2B !important;
-	border: 1px solid rgba(164, 129, 54, 0.55) !important;
-	box-shadow: 0 4px 14px rgba(198, 164, 91, 0.24) !important;
-	transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-}
-
-body .nl-btn--gold:hover,
-body .nl-buy-now-btn:hover,
-body .nl-buy-now-link:hover {
-	filter: brightness(1.04);
-	transform: translateY(-1px);
-	box-shadow: 0 8px 20px rgba(198, 164, 91, 0.34) !important;
-	color: #05291E !important;
-}
-
-body .nl-buy-now-btn.disabled,
-body .nl-buy-now-btn[aria-disabled="true"] {
-	opacity: 0.52;
-	cursor: not-allowed;
-	transform: none !important;
-}
-
-/* Single Product Page form.cart — side-by-side Quantity, Add to Cart, Buy Now */
-body.nl-has-woocommerce .woocommerce div.product form.cart {
-	display: flex !important;
-	flex-wrap: wrap;
-	align-items: stretch;
-	gap: 10px;
-	margin-top: 1.1rem;
-}
-
-body.nl-has-woocommerce .woocommerce div.product form.cart.variations_form {
-	flex-direction: column;
-	align-items: stretch;
-}
-
-body.nl-has-woocommerce .woocommerce div.product form.cart .woocommerce-variation-add-to-cart {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: stretch;
-	gap: 10px;
-	width: 100%;
-}
-
-body.nl-has-woocommerce .woocommerce div.product form.cart .quantity {
-	margin: 0 !important;
-	flex: 0 0 auto;
-}
-
-body.nl-has-woocommerce .woocommerce div.product form.cart .single_add_to_cart_button,
-body.nl-has-woocommerce .woocommerce div.product form.cart .nl-buy-now-btn {
-	flex: 1 1 148px;
-	min-height: 48px !important;
-	padding: 0.8rem 1.2rem !important;
-	border-radius: 10px !important;
-	font-size: 0.9rem !important;
-	font-weight: 700 !important;
-	display: inline-flex !important;
-	align-items: center;
-	justify-content: center;
-	white-space: nowrap;
-}
-
-/* Quick View dual actions */
-body .nl-qv-actions {
-	display: flex;
-	flex-direction: column;
-	gap: 10px;
-	width: 100%;
-}
-
-body .nl-qv-details-link {
-	width: 100%;
-	justify-content: center;
-}
-
-/* Sticky Mobile PDP bar dual buttons */
-body .nl-mobile-pdp-bar__actions {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	flex-shrink: 0;
-}
-
-body .nl-mobile-pdp-bar__actions .nl-btn {
-	min-height: 40px !important;
-	padding: 0.5rem 0.8rem !important;
-	font-size: 0.74rem !important;
-	font-weight: 700 !important;
-	border-radius: 8px !important;
-	white-space: nowrap;
-}
-
-/* WooCommerce Shop loop button alignment */
-body.nl-has-woocommerce .woocommerce ul.products li.product {
-	display: flex;
-	flex-direction: column;
-}
-
-body.nl-has-woocommerce .woocommerce ul.products li.product .nl-loop-cta-row {
-	margin-top: auto;
-	padding-top: 8px;
-}
-
-@media (max-width: 520px) {
-	body .nl-cta-pair.has-two-btns,
-	body .nl-loop-cta-row.has-two-btns {
-		grid-template-columns: 1fr;
-	}
-	body.nl-has-woocommerce .woocommerce div.product form.cart .single_add_to_cart_button,
-	body.nl-has-woocommerce .woocommerce div.product form.cart .nl-buy-now-btn {
-		flex: 1 1 100%;
-		min-height: 46px !important;
-	}
-	body .nl-mobile-pdp-bar {
-		gap: 8px;
-		padding-inline: 10px;
-	}
-	body .nl-mobile-pdp-bar__info strong {
-		max-width: 112px;
-	}
-}
-
-/* 12. v2.26.0 Luxury Micro-Interactions, Stepper, Toast & Conversion Polish */
-@keyframes nlGoldSheen {
-	0% { transform: translateX(-130%) skewX(-18deg); }
-	100% { transform: translateX(230%) skewX(-18deg); }
-}
-
-body .nl-btn--gold,
-body .nl-buy-now-btn,
-body .nl-buy-now-link,
-body.nl-has-woocommerce .woocommerce #place_order {
-	position: relative;
-	overflow: hidden;
-}
-
-body .nl-btn--gold::after,
-body .nl-buy-now-btn::after,
-body .nl-buy-now-link::after,
-body.nl-has-woocommerce .woocommerce #place_order::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	width: 45%;
-	background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
-	transform: translateX(-130%) skewX(-18deg);
-	pointer-events: none;
-}
-
-body .nl-btn--gold:hover::after,
-body .nl-buy-now-btn:hover::after,
-body .nl-buy-now-link:hover::after,
-body.nl-has-woocommerce .woocommerce #place_order:hover::after {
-	animation: nlGoldSheen 0.72s ease forwards;
-}
-
-/* Product card gold-to-emerald top accent hairline on hover */
-body .nl-pcard,
-body.nl-has-woocommerce .woocommerce ul.products li.product {
-	position: relative;
-	overflow: hidden;
-	transition: transform 240ms var(--nl-ease), box-shadow 260ms var(--nl-ease), border-color 240ms var(--nl-ease);
-}
-
-body .nl-pcard::before,
-body.nl-has-woocommerce .woocommerce ul.products li.product::before {
-	content: "";
-	position: absolute;
-	top: 0;
-	left: 0;
-	right: 0;
-	height: 3px;
-	background: linear-gradient(90deg, #073B2B 0%, #0F6A48 52%, #C6A45B 100%);
-	transform: scaleX(0);
-	transform-origin: left center;
-	transition: transform 300ms var(--nl-ease);
-	z-index: 4;
-	pointer-events: none;
-}
-
-body .nl-pcard:hover,
-body.nl-has-woocommerce .woocommerce ul.products li.product:hover {
-	transform: translateY(-5px);
-	border-color: rgba(198, 164, 91, 0.58) !important;
-	box-shadow: 0 18px 38px rgba(7, 59, 43, 0.14), 0 0 0 1px rgba(198, 164, 91, 0.22);
-}
-
-body .nl-pcard:hover::before,
-body.nl-has-woocommerce .woocommerce ul.products li.product:hover::before {
-	transform: scaleX(1);
-}
-
-/* Tactile +/- Quantity Stepper on Single Product Page */
-body.nl-has-woocommerce .woocommerce div.product form.cart .nl-qty-stepper {
-	display: inline-flex;
-	align-items: center;
-	border: 1px solid var(--nl-border-strong, #CEC7B5);
-	border-radius: 10px;
-	background: var(--nl-ivory, #F8F6EF);
-	overflow: hidden;
-	min-height: 48px;
-}
-
-body.nl-has-woocommerce .woocommerce div.product form.cart .nl-qty-stepper .nl-qty-btn {
-	width: 38px;
-	height: 46px;
-	border: 0;
-	background: transparent;
-	color: #073B2B;
-	font-size: 1.15rem;
-	font-weight: 700;
-	line-height: 1;
-	cursor: pointer;
-	transition: background-color 180ms ease, color 180ms ease;
-}
-
-body.nl-has-woocommerce .woocommerce div.product form.cart .nl-qty-stepper .nl-qty-btn:hover {
-	background: rgba(12, 81, 56, 0.1);
-	color: #05291E;
-}
-
-body.nl-has-woocommerce .woocommerce div.product form.cart .nl-qty-stepper input.qty {
-	width: 46px !important;
-	min-height: 46px !important;
-	height: 46px;
-	border: 0 !important;
-	background: transparent !important;
-	text-align: center;
-	font-weight: 700;
-	font-variant-numeric: tabular-nums;
-	color: #073B2B;
-	padding: 0 !important;
-	-moz-appearance: textfield;
-}
-
-body.nl-has-woocommerce .woocommerce div.product form.cart .nl-qty-stepper input.qty::-webkit-outer-spin-button,
-body.nl-has-woocommerce .woocommerce div.product form.cart .nl-qty-stepper input.qty::-webkit-inner-spin-button {
-	-webkit-appearance: none;
-	margin: 0;
-}
-
-/* Single Product Page Free Pan-India Shipping Qualifier */
-body .nl-pdp-free-ship {
-	margin: 1rem 0 0.75rem;
-	padding: 0.78rem 0.95rem;
-	border-radius: 10px;
-	border: 1px solid rgba(198, 164, 91, 0.42);
-	background: linear-gradient(135deg, #FBF8EF 0%, #F2F7F3 100%);
-}
-
-body .nl-pdp-free-ship.is-unlocked {
-	border-color: rgba(15, 106, 72, 0.45);
-	background: linear-gradient(135deg, #EAF5EE 0%, #FBF8EF 100%);
-}
-
-body .nl-pdp-free-ship__row {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 10px;
-	font-size: 0.8rem;
-	font-weight: 600;
-	color: #073B2B;
-	margin-bottom: 0.45rem;
-}
-
-body .nl-pdp-free-ship__track {
-	width: 100%;
-	height: 7px;
-	border-radius: 999px;
-	background: rgba(7, 59, 43, 0.12);
-	overflow: hidden;
-}
-
-body .nl-pdp-free-ship__fill {
-	display: block;
-	height: 100%;
-	border-radius: inherit;
-	background: linear-gradient(90deg, #0C5138 0%, #1B7D54 60%, #C6A45B 100%);
-	transition: width 380ms var(--nl-ease);
-}
-
-/* Share Product Button */
-body .nl-pdp-assurance__actions {
-	margin-top: 0.65rem;
-	padding-top: 0.65rem;
-	border-top: 1px dashed rgba(12, 81, 56, 0.18);
-}
-
-body .nl-pdp-share-btn {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.45rem;
-	padding: 0.48rem 0.9rem;
-	border-radius: 8px;
-	border: 1px solid rgba(12, 81, 56, 0.28);
-	background: #FFFFFF;
-	color: #073B2B;
-	font-size: 0.78rem;
-	font-weight: 600;
-	cursor: pointer;
-	transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
-}
-
-body .nl-pdp-share-btn:hover {
-	background: #EAF4EE;
-	border-color: #C6A45B;
-	transform: translateY(-1px);
-}
-
-/* Cart & Order Received luxury accent framing */
-body.nl-has-woocommerce .woocommerce .cart_totals,
-body.nl-has-woocommerce .woocommerce .woocommerce-thankyou-order-received {
-	position: relative;
-	border-top: 4px solid #0C5138 !important;
-	box-shadow: 0 12px 30px rgba(7, 59, 43, 0.08);
-	border-radius: 12px;
-	overflow: hidden;
-}
-
-/* Toast Notification Stack */
-.nl-toast-stack {
-	position: fixed;
-	right: 20px;
-	bottom: 24px;
-	z-index: 99990;
-	display: flex;
-	flex-direction: column;
-	gap: 10px;
-	pointer-events: none;
-	max-width: min(340px, calc(100vw - 32px));
-}
-
-.nl-toast {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	padding: 12px 16px;
-	border-radius: 10px;
-	background: rgba(7, 59, 43, 0.96);
-	-webkit-backdrop-filter: blur(10px);
-	backdrop-filter: blur(10px);
-	color: #FAF8F0;
-	border: 1px solid rgba(198, 164, 91, 0.45);
-	border-left: 4px solid #C6A45B;
-	box-shadow: 0 16px 36px rgba(5, 41, 30, 0.34);
-	font-size: 0.85rem;
-	font-weight: 600;
-	opacity: 0;
-	transform: translateY(14px) scale(0.98);
-	transition: opacity 240ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-	pointer-events: auto;
-}
-
-.nl-toast.is-visible {
-	opacity: 1;
-	transform: translateY(0) scale(1);
-}
-
-.nl-toast__dot {
-	width: 8px;
-	height: 8px;
-	border-radius: 50%;
-	background: #E2C785;
-	box-shadow: 0 0 0 3px rgba(226, 199, 133, 0.25);
-	flex-shrink: 0;
-}
-
-@media (max-width: 640px) {
-	.nl-toast-stack {
-		right: 16px;
-		left: 16px;
-		bottom: 78px;
-		max-width: none;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	body .nl-btn--gold:hover::after,
-	body .nl-buy-now-btn:hover::after,
-	body .nl-buy-now-link:hover::after,
-	body.nl-has-woocommerce .woocommerce #place_order:hover::after {
-		animation: none !important;
-	}
-	body .nl-pcard::before,
-	body.nl-has-woocommerce .woocommerce ul.products li.product::before,
-	.nl-toast {
-		transition: none !important;
-	}
-}
-
-/* 13. v2.27.0 Production Anchor Offset & Clean Print Stylesheet */
-html {
-	scroll-padding-top: 96px;
-}
-
-@media print {
-	.nl-announcement,
-	.nl-header,
-	.nl-mobile-pdp-bar,
-	.nl-toast-stack,
-	.nl-back-to-top,
-	.nl-drawer,
-	.nl-backdrop,
-	#nl-pincode-modal,
-	.nl-pdp-share-btn,
-	.nl-gallery-nav-wrap,
-	.nl-gallery-toolbar,
-	.nl-gallery-progress {
-		display: none !important;
-	}
-
-	body {
-		background: #FFFFFF !important;
-		color: #111111 !important;
-	}
-
-	.nl-footer {
-		background: #FFFFFF !important;
-		color: #111111 !important;
-		border-top: 1px solid #CCCCCC !important;
-	}
-
-	a[href]::after {
-		content: "";
-	}
-}
-
-/* --- MODULE: assets/css/pincode-checker.css --- */
+/* --- MODULE: pincode-checker.css --- */
 /* ==========================================================================
    NeoLives Mart — Luxury Shiprocket Check Location & PIN Code Serviceability
    Palette: Deep Forest (#073B2B / #0C5138 / #0F6A48), Ivory (#F8F6EF),
@@ -8624,10 +7313,15 @@ body .nl-pin-checkout-btn:hover {
 
 @media (max-width: 480px) {
 	.nl-pin-form {
-		flex-direction: column;
+		flex-direction: row;
+		flex-wrap: nowrap;
+		gap: 0.42rem;
 	}
 	body .nl-pin-submit {
-		width: 100%;
+		width: auto;
+		min-width: 92px;
+		padding: 0.6rem 0.9rem;
+		font-size: 0.76rem;
 	}
 	.nl-pin-metrics {
 		grid-template-columns: 1fr;
@@ -8645,20 +7339,1759 @@ body .nl-pin-checkout-btn:hover {
 	}
 }
 
+@media (max-width: 340px) {
+	.nl-pin-form {
+		flex-direction: column;
+	}
+	body .nl-pin-submit {
+		width: 100%;
+	}
+}
+
+/* 11. v2.30.0 Executive Upgrade — Native Card + Third-Party Shiprocket / Pincode Plugin */
+body .nl-pin-card {
+	border: 1px solid rgba(198, 164, 91, 0.56);
+	box-shadow: 0 12px 30px rgba(7, 59, 43, 0.09), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+body .nl-pin-submit {
+	position: relative;
+	overflow: hidden;
+	border: 1px solid rgba(198, 164, 91, 0.42);
+	letter-spacing: 0.03em;
+	text-transform: none;
+	font-weight: 700;
+}
+
+body .nl-pin-submit::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	width: 45%;
+	background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+	transform: translateX(-140%) skewX(-18deg);
+	pointer-events: none;
+}
+
+body .nl-pin-submit:hover:not(:disabled)::after {
+	animation: nlGoldSheen 0.85s ease forwards;
+}
+
+/* Safe defensive CSS for raw Shiprocket / WooCommerce Check Pincode plugin markup inside Product Summary */
+body.nl-has-woocommerce .woocommerce div.product .summary [class*="pincode"]:not(.nl-pin-card):not(.nl-pin-modal):not(.nl-sr-plugin-card):not(.nl-sr-plugin-row):not(.nl-sr-plugin-head):not(.nl-sr-plugin-result),
+body.nl-has-woocommerce .woocommerce div.product .summary [id*="pincode"]:not(.nl-pin-card):not(#nl-pin-card):not(#nl-pincode-modal):not(input):not(button),
+body.nl-has-woocommerce .woocommerce div.product .summary [class*="shiprocket"]:not(.nl-pin-card):not(.nl-sr-plugin-card) {
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+body.nl-has-woocommerce .woocommerce div.product .summary input[placeholder*="pincode" i]:not(.nl-pin-input),
+body.nl-has-woocommerce .woocommerce div.product .summary input[id*="pincode" i]:not(.nl-pin-input),
+body.nl-has-woocommerce .woocommerce div.product .summary input[name*="pincode" i]:not(.nl-pin-input),
+body.nl-has-woocommerce .woocommerce div.product .summary input.nl-sr-plugin-input {
+	flex: 1 1 auto !important;
+	min-width: 0 !important;
+	width: 100% !important;
+	height: 46px !important;
+	min-height: 46px !important;
+	padding: 0 0.95rem !important;
+	margin: 0 !important;
+	border: 1.5px solid #D4CCB6 !important;
+	border-radius: 10px !important;
+	background: #FFFFFF !important;
+	color: #073B2B !important;
+	font-size: 0.92rem !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.06em !important;
+	font-variant-numeric: tabular-nums !important;
+	box-shadow: inset 0 1px 2px rgba(7, 59, 43, 0.05) !important;
+	transition: border-color 180ms ease, box-shadow 180ms ease !important;
+	box-sizing: border-box !important;
+}
+
+body.nl-has-woocommerce .woocommerce div.product .summary input[placeholder*="pincode" i]:not(.nl-pin-input)::placeholder,
+body.nl-has-woocommerce .woocommerce div.product .summary input.nl-sr-plugin-input::placeholder {
+	letter-spacing: 0 !important;
+	font-weight: 400 !important;
+	color: #848577 !important;
+}
+
+body.nl-has-woocommerce .woocommerce div.product .summary input[placeholder*="pincode" i]:not(.nl-pin-input):focus,
+body.nl-has-woocommerce .woocommerce div.product .summary input.nl-sr-plugin-input:focus {
+	outline: none !important;
+	border-color: #0C5138 !important;
+	box-shadow: 0 0 0 3px rgba(12, 81, 56, 0.14) !important;
+}
+
+body.nl-has-woocommerce .woocommerce div.product .summary button.nl-sr-plugin-btn,
+body.nl-has-woocommerce .woocommerce div.product .summary input.nl-sr-plugin-btn,
+body.nl-has-woocommerce .woocommerce div.product .summary a.nl-sr-plugin-btn,
+body.nl-has-woocommerce .woocommerce div.product .summary [class*="pincode"] button:not(.nl-pin-clear):not(.nl-pin-submit):not(.nl-pin-modal__close),
+body.nl-has-woocommerce .woocommerce div.product .summary [id*="pincode"] button:not(.nl-pin-clear):not(.nl-pin-submit):not(.nl-pin-modal__close),
+body.nl-has-woocommerce .woocommerce div.product .summary [class*="shiprocket"] button:not(.nl-pin-clear):not(.nl-pin-submit),
+body.nl-has-woocommerce .woocommerce div.product .summary input[placeholder*="pincode" i] + button,
+body.nl-has-woocommerce .woocommerce div.product .summary input[placeholder*="pincode" i] + input[type="button"],
+body.nl-has-woocommerce .woocommerce div.product .summary input[placeholder*="pincode" i] + input[type="submit"] {
+	flex: 0 0 auto !important;
+	height: 46px !important;
+	min-height: 46px !important;
+	padding: 0 1.15rem !important;
+	margin: 0 !important;
+	border: 1px solid rgba(198, 164, 91, 0.45) !important;
+	border-radius: 10px !important;
+	background: linear-gradient(135deg, #063325 0%, #0C5138 55%, #0F6A48 100%) !important;
+	color: #FFFFFF !important;
+	font-family: var(--nl-font-body, 'Inter', system-ui, sans-serif) !important;
+	font-size: 0.82rem !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.025em !important;
+	line-height: 1 !important;
+	white-space: nowrap !important;
+	cursor: pointer !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 0.35rem !important;
+	box-shadow: 0 6px 16px rgba(7, 59, 43, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+	transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease !important;
+	-webkit-appearance: none !important;
+	appearance: none !important;
+	text-decoration: none !important;
+	box-sizing: border-box !important;
+}
+
+body.nl-has-woocommerce .woocommerce div.product .summary button.nl-sr-plugin-btn:hover,
+body.nl-has-woocommerce .woocommerce div.product .summary input.nl-sr-plugin-btn:hover,
+body.nl-has-woocommerce .woocommerce div.product .summary [class*="pincode"] button:not(.nl-pin-clear):not(.nl-pin-submit):hover,
+body.nl-has-woocommerce .woocommerce div.product .summary input[placeholder*="pincode" i] + button:hover {
+	filter: brightness(1.06) !important;
+	transform: translateY(-1px) !important;
+	box-shadow: 0 10px 22px rgba(7, 59, 43, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+body.nl-has-woocommerce .woocommerce div.product .summary button.nl-sr-plugin-btn:active,
+body.nl-has-woocommerce .woocommerce div.product .summary input.nl-sr-plugin-btn:active,
+body.nl-has-woocommerce .woocommerce div.product .summary [class*="pincode"] button:not(.nl-pin-clear):not(.nl-pin-submit):active {
+	transform: translateY(0) scale(0.985) !important;
+}
+
+/* Enhanced luxury wrapper generated safely in-place by pincode-checker.js */
+.nl-sr-plugin-card {
+	position: relative;
+	margin: 0.9rem 0 1.15rem;
+	padding: 0.95rem 1rem 0.9rem;
+	border-radius: 14px;
+	border: 1px solid rgba(198, 164, 91, 0.56);
+	background:
+		radial-gradient(circle at 100% 0%, rgba(198, 164, 91, 0.14), transparent 48%),
+		linear-gradient(165deg, #FFFFFF 0%, #FAF8F1 100%);
+	box-shadow: 0 12px 28px rgba(7, 59, 43, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+	overflow: hidden;
+	box-sizing: border-box;
+}
+
+.nl-sr-plugin-card::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	background: linear-gradient(90deg, #063325 0%, #0F6A48 52%, #C6A45B 100%);
+}
+
+.nl-sr-plugin-head {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	margin-bottom: 0.72rem;
+}
+
+.nl-sr-plugin-icon {
+	width: 34px;
+	height: 34px;
+	flex-shrink: 0;
+	border-radius: 10px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(145deg, #063325 0%, #0F6A48 100%);
+	color: #E2C785;
+	box-shadow: 0 5px 12px rgba(7, 59, 43, 0.2);
+}
+
+.nl-sr-plugin-titles {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	flex: 1;
+}
+
+.nl-sr-plugin-title {
+	margin: 0;
+	font-family: var(--nl-font-heading, 'Cormorant Garamond', Georgia, serif);
+	font-size: 1.08rem;
+	font-weight: 700;
+	line-height: 1.15;
+	color: #073B2B;
+}
+
+.nl-sr-plugin-sub {
+	font-size: 0.72rem;
+	color: #5C6B61;
+	line-height: 1.3;
+	margin-top: 0.1rem;
+}
+
+.nl-sr-plugin-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	padding: 0.2rem 0.5rem;
+	border-radius: 999px;
+	background: rgba(15, 106, 72, 0.09);
+	border: 1px solid rgba(15, 106, 72, 0.26);
+	color: #0C5138;
+	font-size: 0.62rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	flex-shrink: 0;
+}
+
+.nl-sr-plugin-badge i {
+	display: inline-block;
+	width: 6px;
+	height: 6px;
+	border-radius: 999px;
+	background: #0F6A48;
+	box-shadow: 0 0 0 0 rgba(15, 106, 72, 0.6);
+	animation: nlPinPulse 2s ease-out infinite;
+}
+
+.nl-sr-plugin-row {
+	display: flex !important;
+	align-items: stretch !important;
+	gap: 0.5rem !important;
+	width: 100% !important;
+}
+
+.nl-sr-plugin-result:not(:empty) {
+	margin-top: 0.65rem;
+	padding: 0.62rem 0.8rem;
+	border-radius: 10px;
+	background: rgba(234, 244, 238, 0.72);
+	border: 1px solid rgba(46, 139, 87, 0.28);
+	font-size: 0.78rem;
+	line-height: 1.45;
+	color: #073B2B;
+}
+
+.nl-sr-plugin-foot {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	margin-top: 0.6rem;
+	font-size: 0.7rem;
+	color: #5C6B61;
+}
+
+.nl-sr-plugin-foot svg {
+	color: #0C5138;
+	flex-shrink: 0;
+}
+
+@media (max-width: 420px) {
+	.nl-sr-plugin-card {
+		padding: 0.85rem 0.85rem 0.8rem;
+	}
+	.nl-sr-plugin-row {
+		gap: 0.42rem !important;
+	}
+	body.nl-has-woocommerce .woocommerce div.product .summary button.nl-sr-plugin-btn,
+	body.nl-has-woocommerce .woocommerce div.product .summary input.nl-sr-plugin-btn {
+		padding: 0 0.85rem !important;
+		font-size: 0.78rem !important;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.nl-pin-card__pulse,
 	.nl-pin-skeleton__bar,
 	.nl-pin-submit__spinner,
 	.nl-pin-result,
-	.nl-pin-form.is-shaking {
+	.nl-pin-form.is-shaking,
+	.nl-sr-plugin-badge i {
 		animation: none !important;
 	}
 	.nl-pin-modal,
 	.nl-pin-modal__dialog,
 	body .nl-header-location,
-	body .nl-pin-submit {
+	body .nl-pin-submit,
+	body.nl-has-woocommerce .woocommerce div.product .summary button.nl-sr-plugin-btn {
 		transition: none !important;
 	}
 }
 
-/* === COMPILED MODULES END === */
+/* --- MODULE: luxury-polish.css --- */
+/* ==========================================================================
+   NeoLives Mart Enterprise — v2.21.0 Luxury Apothecary Polish & Specificity
+   Loaded last inside style.css to decisively outrank WooCommerce/plugin
+   default styles with clean, high-craft forest-green, ivory & gold polish.
+   ========================================================================== */
+
+/* 1. Crisp Selection, Focus & Scrollbar Polish */
+::selection {
+	background-color: rgba(12, 81, 56, 0.92);
+	color: #F8F6EF;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: 2px solid var(--nl-gold, #C6A45B) !important;
+	outline-offset: 2px;
+}
+
+/* 2. Frosted Glass Sticky Header & Refined Brand Emblem */
+body .nl-announcement {
+	background: linear-gradient(90deg, #042017 0%, #073B2B 50%, #042017 100%);
+	border-bottom: 1px solid rgba(198, 164, 91, 0.32);
+	letter-spacing: 0.015em;
+}
+
+body .nl-header {
+	background-color: rgba(255, 255, 255, 0.94);
+	-webkit-backdrop-filter: saturate(165%) blur(14px);
+	backdrop-filter: saturate(165%) blur(14px);
+	border-bottom: 1px solid rgba(12, 81, 56, 0.1);
+	transition: box-shadow 260ms var(--nl-ease), background-color 260ms var(--nl-ease), border-color 260ms var(--nl-ease);
+}
+
+body .nl-header.is-scrolled {
+	background-color: rgba(255, 255, 255, 0.98);
+	border-bottom-color: rgba(198, 164, 91, 0.42);
+	box-shadow: 0 12px 34px rgba(5, 41, 30, 0.1), 0 1px 0 rgba(198, 164, 91, 0.22);
+}
+
+body .nl-logo-mark {
+	box-shadow: 0 3px 12px rgba(7, 59, 43, 0.16), 0 0 0 2px rgba(198, 164, 91, 0.35);
+}
+
+body .nl-cart-link {
+	background: linear-gradient(135deg, #0C5138 0%, #073B2B 100%) !important;
+	color: #FFFFFF !important;
+	border: 1px solid rgba(198, 164, 91, 0.42) !important;
+	box-shadow: 0 6px 16px rgba(7, 59, 43, 0.2);
+	transition: transform 200ms var(--nl-ease), box-shadow 220ms var(--nl-ease), border-color 220ms var(--nl-ease);
+}
+
+body .nl-cart-link:hover {
+	border-color: var(--nl-gold, #C6A45B) !important;
+	transform: translateY(-2px);
+	box-shadow: 0 10px 24px rgba(7, 59, 43, 0.28), 0 0 0 2px rgba(198, 164, 91, 0.22);
+}
+
+body .nl-cart-count {
+	background: linear-gradient(135deg, #DFC278 0%, #C6A45B 100%) !important;
+	color: #05291E !important;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+/* 3. Elevated Button System & Tactile WooCommerce Buttons */
+body .nl-btn,
+body.nl-has-woocommerce .woocommerce a.button,
+body.nl-has-woocommerce .woocommerce button.button,
+body.nl-has-woocommerce .woocommerce input.button,
+body.nl-has-woocommerce .woocommerce #respond input#submit {
+	font-family: var(--nl-font-body) !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.02em;
+	border-radius: var(--nl-radius, 6px) !important;
+	transition: transform 200ms var(--nl-ease), box-shadow 220ms var(--nl-ease), background-color 200ms var(--nl-ease), border-color 200ms var(--nl-ease), color 200ms var(--nl-ease) !important;
+}
+
+body .nl-btn--primary,
+body.nl-has-woocommerce .woocommerce a.button.alt,
+body.nl-has-woocommerce .woocommerce button.button.alt,
+body.nl-has-woocommerce .woocommerce input.button.alt,
+body.nl-has-woocommerce .woocommerce #respond input#submit.alt {
+	background: linear-gradient(135deg, #0F6A48 0%, #073B2B 100%) !important;
+	color: #FFFFFF !important;
+	border: 1px solid #0C5138 !important;
+	box-shadow: 0 6px 16px rgba(7, 59, 43, 0.18);
+}
+
+body .nl-btn--primary:hover,
+body.nl-has-woocommerce .woocommerce a.button.alt:hover,
+body.nl-has-woocommerce .woocommerce button.button.alt:hover,
+body.nl-has-woocommerce .woocommerce input.button.alt:hover,
+body.nl-has-woocommerce .woocommerce #respond input#submit.alt:hover {
+	background: linear-gradient(135deg, #1B7D54 0%, #0C5138 100%) !important;
+	border-color: var(--nl-gold, #C6A45B) !important;
+	color: #FFFFFF !important;
+	transform: translateY(-2px);
+	box-shadow: 0 12px 26px rgba(12, 81, 56, 0.3);
+}
+
+body .nl-btn--gold,
+body.nl-has-woocommerce .woocommerce #place_order {
+	background: linear-gradient(135deg, #DFC278 0%, #C6A45B 58%, #B48F45 100%) !important;
+	color: #05291E !important;
+	border: 1px solid #C6A45B !important;
+	box-shadow: 0 8px 22px rgba(198, 164, 91, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+body .nl-btn--gold:hover,
+body.nl-has-woocommerce .woocommerce #place_order:hover {
+	background: linear-gradient(135deg, #EBD392 0%, #D4B570 60%, #C6A45B 100%) !important;
+	color: #042017 !important;
+	border-color: #E2C785 !important;
+	transform: translateY(-2px);
+	box-shadow: 0 14px 30px rgba(198, 164, 91, 0.4), 0 0 0 2px rgba(122, 209, 166, 0.28);
+}
+
+body.nl-has-woocommerce .woocommerce #place_order {
+	width: 100%;
+	padding: 0.95rem 1.5rem !important;
+	font-size: 0.95rem !important;
+	letter-spacing: 0.03em;
+}
+
+/* 4. Flagship Hero & Editorial Surface Depth */
+body .nl-hp-hero {
+	background:
+		radial-gradient(circle at 86% 18%, rgba(198, 164, 91, 0.16), transparent 44%),
+		linear-gradient(145deg, #041F16 0%, #073B2B 58%, #0A4A35 100%);
+	border-bottom: 1px solid rgba(198, 164, 91, 0.35);
+}
+
+body .nl-hp-hero__title {
+	text-shadow: 0 2px 24px rgba(0, 0, 0, 0.28);
+	text-wrap: balance;
+}
+
+body .nl-hp-hero__media {
+	box-shadow: 0 32px 72px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(198, 164, 91, 0.38);
+	background: linear-gradient(135deg, #05291E 0%, #0C5138 100%);
+}
+
+body .nl-editorial-banner {
+	border: 1px solid rgba(198, 164, 91, 0.34);
+	box-shadow: 0 22px 54px rgba(5, 41, 30, 0.2);
+}
+
+body .nl-hp-trust-band {
+	background:
+		radial-gradient(circle at 14% 20%, rgba(198, 164, 91, 0.14), transparent 42%),
+		radial-gradient(circle at 86% 80%, rgba(27, 125, 84, 0.24), transparent 46%),
+		linear-gradient(155deg, #041F16 0%, #073B2B 60%, #0B4D37 100%);
+	border-top: 1px solid rgba(198, 164, 91, 0.32);
+	border-bottom: 1px solid rgba(198, 164, 91, 0.32);
+}
+
+body .nl-hp-trust-card {
+	background: rgba(255, 255, 255, 0.045);
+	border: 1px solid rgba(198, 164, 91, 0.24);
+	transition: transform 240ms var(--nl-ease), border-color 240ms var(--nl-ease), background-color 240ms var(--nl-ease), box-shadow 240ms var(--nl-ease);
+}
+
+body .nl-hp-trust-card:hover {
+	transform: translateY(-4px);
+	background: rgba(255, 255, 255, 0.08);
+	border-color: rgba(198, 164, 91, 0.65);
+	box-shadow: 0 18px 36px rgba(0, 0, 0, 0.24);
+}
+
+/* 5. Category, Wellness & Daily Ritual Card Depth */
+body .nl-hp-cat,
+body .nl-ritual-card,
+body .nl-gallery-tile {
+	border: 1px solid rgba(7, 59, 43, 0.1);
+	background: linear-gradient(160deg, #EFEBE0 0%, #E3DDD0 100%);
+	box-shadow: 0 8px 24px rgba(7, 59, 43, 0.08);
+	transition: transform 280ms var(--nl-ease), box-shadow 280ms var(--nl-ease), border-color 280ms var(--nl-ease);
+}
+
+body .nl-hp-cat:hover,
+body .nl-ritual-card:hover,
+body .nl-gallery-tile:hover {
+	transform: translateY(-5px);
+	border-color: rgba(198, 164, 91, 0.7);
+	box-shadow: 0 22px 46px rgba(7, 59, 43, 0.18);
+}
+
+body .nl-hp-cat img,
+body .nl-ritual-card img,
+body .nl-gallery-tile img,
+body .nl-wellness-tile__media img {
+	transition: transform 560ms var(--nl-ease);
+	will-change: transform;
+}
+
+body .nl-hp-cat:hover img,
+body .nl-ritual-card:hover img,
+body .nl-gallery-tile:hover img,
+body .nl-wellness-tile:hover .nl-wellness-tile__media img {
+	transform: scale(1.05);
+}
+
+body .nl-hp-cat__scrim,
+body .nl-ritual-card__scrim,
+body .nl-gallery-tile__scrim {
+	background: linear-gradient(to top, rgba(4, 31, 22, 0.9) 0%, rgba(4, 31, 22, 0.5) 48%, rgba(4, 31, 22, 0.04) 100%);
+}
+
+body .nl-wellness-tile {
+	background-color: #FFFFFF;
+	border: 1px solid var(--nl-border, #E4DFD2);
+	box-shadow: 0 6px 18px rgba(7, 59, 43, 0.05);
+	transition: transform 260ms var(--nl-ease), box-shadow 260ms var(--nl-ease), border-color 260ms var(--nl-ease);
+}
+
+body .nl-wellness-tile:hover {
+	transform: translateY(-5px);
+	border-color: var(--nl-gold, #C6A45B);
+	box-shadow: 0 18px 40px rgba(7, 59, 43, 0.14);
+}
+
+/* 6. Museum-Grade Product Cards (Carousel + Shop + Shortcodes) */
+body .nl-pcard,
+body.nl-has-woocommerce .woocommerce ul.products li.product {
+	background: #FFFFFF !important;
+	border: 1px solid rgba(206, 199, 181, 0.72) !important;
+	border-radius: 12px !important;
+	box-shadow: 0 4px 14px rgba(7, 59, 43, 0.045);
+	display: flex !important;
+	flex-direction: column !important;
+	height: 100%;
+	transition: transform 240ms var(--nl-ease), box-shadow 260ms var(--nl-ease), border-color 240ms var(--nl-ease) !important;
+}
+
+body .nl-pcard:hover,
+body.nl-has-woocommerce .woocommerce ul.products li.product:hover {
+	transform: translateY(-5px) !important;
+	border-color: rgba(198, 164, 91, 0.85) !important;
+	background: #FFFFFF !important;
+	box-shadow: 0 20px 44px rgba(7, 59, 43, 0.13), 0 0 0 1px rgba(198, 164, 91, 0.25) !important;
+}
+
+body .nl-pcard__media,
+body.nl-has-woocommerce .woocommerce ul.products li.product img {
+	background: linear-gradient(155deg, #FAF8F2 0%, #EFEBE0 100%);
+}
+
+body .nl-pcard__body {
+	padding: 1.15rem 1.25rem 1.35rem;
+}
+
+body .nl-pcard__title a,
+body.nl-has-woocommerce .woocommerce ul.products li.product .woocommerce-loop-product__title {
+	font-family: var(--nl-font-heading) !important;
+	font-size: 1.08rem !important;
+	font-weight: 600 !important;
+	line-height: 1.32 !important;
+	color: #073B2B !important;
+	transition: color 180ms ease;
+}
+
+body .nl-pcard:hover .nl-pcard__title a,
+body.nl-has-woocommerce .woocommerce ul.products li.product:hover .woocommerce-loop-product__title {
+	color: #0F6A48 !important;
+}
+
+body .nl-pcard__price,
+body.nl-has-woocommerce .woocommerce ul.products li.product .price {
+	font-family: var(--nl-font-body) !important;
+	font-size: 1.05rem !important;
+	font-weight: 700 !important;
+	color: #073B2B !important;
+	font-variant-numeric: tabular-nums;
+}
+
+body.nl-has-woocommerce .woocommerce ul.products li.product .button,
+body .nl-pcard__cta {
+	background: linear-gradient(135deg, #0C5138 0%, #073B2B 100%) !important;
+	color: #FFFFFF !important;
+	border: 1px solid #0C5138 !important;
+	box-shadow: 0 5px 14px rgba(7, 59, 43, 0.16);
+}
+
+body.nl-has-woocommerce .woocommerce ul.products li.product .button:hover,
+body .nl-pcard__cta:hover {
+	background: linear-gradient(135deg, #1B7D54 0%, #0F6A48 100%) !important;
+	border-color: var(--nl-gold, #C6A45B) !important;
+	color: #FFFFFF !important;
+	box-shadow: 0 10px 22px rgba(12, 81, 56, 0.28);
+}
+
+body .nl-pcard__badge,
+body.nl-has-woocommerce .woocommerce span.onsale,
+body.nl-has-woocommerce .woocommerce ul.products li.product .onsale {
+	background: linear-gradient(135deg, #073B2B 0%, #0C5138 100%) !important;
+	color: #EBD392 !important;
+	border: 1px solid rgba(198, 164, 91, 0.65) !important;
+	box-shadow: 0 4px 12px rgba(5, 41, 30, 0.24);
+	letter-spacing: 0.03em;
+}
+
+/* 7. Single Product Page (PDP) Luxury Framing */
+body.nl-has-woocommerce .nl-single-product-wrap {
+	background: #FFFFFF;
+	border: 1px solid var(--nl-border, #E4DFD2);
+	border-radius: 14px;
+	box-shadow: 0 14px 38px rgba(7, 59, 43, 0.07);
+}
+
+body.nl-has-woocommerce .woocommerce div.product div.images .woocommerce-product-gallery__image {
+	border-radius: 10px;
+	overflow: hidden;
+	border: 1px solid var(--nl-border, #E4DFD2);
+	background: #F8F6EF;
+}
+
+body.nl-has-woocommerce .woocommerce div.product div.images .woocommerce-product-gallery__image img {
+	width: 100%;
+	height: auto;
+	max-height: 560px;
+	object-fit: contain;
+	background: #FAF8F2;
+	margin: 0 auto;
+	display: block;
+}
+
+body.nl-has-woocommerce .woocommerce div.product div.images .nl-product-photo-pending img {
+	animation: none !important;
+	padding: 0.75rem;
+}
+
+body.nl-has-woocommerce .woocommerce div.product p.price,
+body.nl-has-woocommerce .woocommerce div.product span.price {
+	color: #073B2B !important;
+	font-weight: 700 !important;
+	font-variant-numeric: tabular-nums;
+}
+
+body.nl-has-woocommerce .woocommerce div.product .woocommerce-tabs ul.tabs li.active {
+	border-bottom-color: var(--nl-gold, #C6A45B) !important;
+}
+
+body.nl-has-woocommerce .woocommerce div.product .woocommerce-tabs ul.tabs li.active a {
+	color: #073B2B !important;
+	font-weight: 700;
+}
+
+/* 8. Refined WooCommerce Checkout, Payment Cards & Notices */
+body.nl-has-woocommerce .woocommerce-message,
+body.nl-has-woocommerce .woocommerce-info,
+body.nl-has-woocommerce .woocommerce-error {
+	border-radius: 8px !important;
+	background: #FFFFFF !important;
+	border: 1px solid var(--nl-border, #E4DFD2) !important;
+	border-top: 3px solid #0C5138 !important;
+	color: #202720 !important;
+	box-shadow: 0 6px 18px rgba(7, 59, 43, 0.06);
+	padding: 1rem 1.25rem 1rem 3rem !important;
+}
+
+body.nl-has-woocommerce .woocommerce-info {
+	border-top-color: #C6A45B !important;
+}
+
+body.nl-has-woocommerce .woocommerce-error {
+	border-top-color: #9B2C2C !important;
+}
+
+body.nl-has-woocommerce .woocommerce-message::before {
+	color: #0C5138 !important;
+}
+
+body.nl-has-woocommerce .woocommerce-info::before {
+	color: #B58A32 !important;
+}
+
+body.nl-has-woocommerce .woocommerce-error::before {
+	color: #9B2C2C !important;
+}
+
+body.nl-has-woocommerce #payment {
+	background: #F8F6EF !important;
+	border: 1px solid rgba(198, 164, 91, 0.42) !important;
+	border-radius: 10px !important;
+	padding: 1.25rem !important;
+}
+
+body.nl-has-woocommerce #payment ul.payment_methods {
+	border-bottom: 1px solid var(--nl-border, #E4DFD2) !important;
+	padding: 0 0 0.85rem !important;
+}
+
+body.nl-has-woocommerce #payment ul.payment_methods li.wc_payment_method {
+	background: #FFFFFF;
+	border: 1px solid var(--nl-border, #E4DFD2);
+	border-radius: 8px;
+	padding: 0.75rem 1rem !important;
+	margin-bottom: 0.6rem !important;
+	transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+body.nl-has-woocommerce #payment ul.payment_methods li.wc_payment_method:has(input:checked) {
+	border-color: #0C5138;
+	box-shadow: 0 0 0 1px #0C5138, 0 6px 16px rgba(12, 81, 56, 0.08);
+	background: #FBFDFB;
+}
+
+body.nl-has-woocommerce #payment div.payment_box {
+	background: #F4F1E8 !important;
+	border-radius: 6px;
+	color: #202720 !important;
+	margin-top: 0.65rem !important;
+}
+
+body.nl-has-woocommerce #payment div.payment_box::before {
+	border-bottom-color: #F4F1E8 !important;
+}
+
+/* 9. Order Tracking Card Accent & Footer Refinement */
+body .nl-tracking-card {
+	position: relative;
+	overflow: hidden;
+}
+
+body .nl-tracking-card::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	background: linear-gradient(90deg, #073B2B 0%, #0F6A48 45%, #C6A45B 100%);
+}
+
+body .nl-footer {
+	background:
+		radial-gradient(circle at 8% 12%, rgba(198, 164, 91, 0.1), transparent 36%),
+		linear-gradient(170deg, #041F16 0%, #073B2B 70%, #05291E 100%);
+	border-top: 2px solid rgba(198, 164, 91, 0.55);
+}
+
+body .nl-footer a:hover {
+	color: #E2C785 !important;
+}
+
+/* 10. Form Polish & Mobile Touch Target Compliance */
+body input[type="text"],
+body input[type="email"],
+body input[type="tel"],
+body input[type="password"],
+body input[type="number"],
+body input[type="url"],
+body input[type="search"],
+body select,
+body textarea {
+	border-color: var(--nl-border-strong, #CEC7B5);
+	min-height: 44px;
+}
+
+body input[type="text"]:hover,
+body input[type="email"]:hover,
+body input[type="tel"]:hover,
+body input[type="password"]:hover,
+body input[type="search"]:hover,
+body select:hover,
+body textarea:hover {
+	border-color: rgba(12, 81, 56, 0.45);
+}
+
+@media (max-width: 640px) {
+	body .nl-btn,
+	body.nl-has-woocommerce .woocommerce a.button,
+	body.nl-has-woocommerce .woocommerce button.button {
+		min-height: 44px;
+	}
+	body .nl-header__inner {
+		min-height: 62px;
+	}
+	body .nl-hp-hero__title {
+		letter-spacing: 0.005em;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body .nl-hp-cat img,
+	body .nl-ritual-card img,
+	body .nl-gallery-tile img,
+	body .nl-wellness-tile__media img,
+	body .nl-pcard,
+	body.nl-has-woocommerce .woocommerce ul.products li.product,
+	body .nl-btn,
+	body .nl-cart-link {
+		transition: none !important;
+	}
+}
+
+/* 11. Dual Purchase Actions — Add to Cart & Buy Now (v2.25.0) */
+body .nl-cta-pair,
+body .nl-loop-cta-row {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 8px;
+	width: 100%;
+	margin-top: auto;
+}
+
+body .nl-cta-pair.has-two-btns,
+body .nl-loop-cta-row.has-two-btns {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+body .nl-cta-pair .nl-btn,
+body .nl-cta-pair .nl-pcard__cta,
+body .nl-loop-cta-row a.button,
+body .nl-loop-cta-row .nl-buy-now-link {
+	width: 100% !important;
+	min-height: 40px !important;
+	padding: 0.58rem 0.65rem !important;
+	margin: 0 !important;
+	font-size: 0.78rem !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.02em;
+	line-height: 1.15 !important;
+	border-radius: 10px !important;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	white-space: nowrap;
+}
+
+body .nl-btn--gold,
+body .nl-buy-now-btn,
+body .nl-buy-now-link {
+	background: linear-gradient(135deg, #C4A052 0%, #E7CE8A 52%, #BA9340 100%) !important;
+	color: #05291E !important;
+	border: 1px solid rgba(154, 119, 44, 0.62) !important;
+	box-shadow: 0 6px 18px rgba(196, 160, 82, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+	transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+body .nl-btn--gold:hover,
+body .nl-buy-now-btn:hover,
+body .nl-buy-now-link:hover {
+	filter: brightness(1.04);
+	transform: translateY(-1px);
+	box-shadow: 0 10px 24px rgba(196, 160, 82, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+	color: #041F16 !important;
+}
+
+body .nl-btn--gold:active,
+body .nl-buy-now-btn:active,
+body .nl-buy-now-link:active {
+	transform: translateY(0) scale(0.985);
+}
+
+body .nl-buy-now-btn.disabled,
+body .nl-buy-now-btn[aria-disabled="true"] {
+	opacity: 0.52;
+	cursor: not-allowed;
+	transform: none !important;
+}
+
+/* Single Product Page form.cart — Executive Grid for Quantity, Add to Cart, Buy Now */
+body.nl-has-woocommerce .woocommerce div.product form.cart:not(.variations_form):not(.grouped_form),
+body.nl-has-woocommerce .woocommerce div.product form.cart .woocommerce-variation-add-to-cart {
+	display: grid !important;
+	grid-template-columns: 128px minmax(150px, 1fr) minmax(145px, 1fr);
+	align-items: stretch;
+	gap: 10px;
+	margin-top: 1.15rem;
+	width: 100%;
+}
+
+body.nl-has-woocommerce .woocommerce div.product form.cart.variations_form {
+	display: flex !important;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 12px;
+	margin-top: 1.15rem;
+}
+
+body.nl-has-woocommerce .woocommerce div.product form.cart .woocommerce-variation-add-to-cart {
+	margin-top: 0;
+}
+
+body.nl-has-woocommerce .woocommerce div.product form.cart .quantity {
+	margin: 0 !important;
+	width: 100%;
+	min-width: 0;
+}
+
+body.nl-has-woocommerce .woocommerce div.product form.cart .single_add_to_cart_button,
+body.nl-has-woocommerce .woocommerce div.product form.cart .nl-buy-now-btn {
+	width: 100% !important;
+	min-width: 0 !important;
+	height: 52px !important;
+	min-height: 52px !important;
+	padding: 0 1.25rem !important;
+	margin: 0 !important;
+	border-radius: 12px !important;
+	font-family: var(--nl-font-body, 'Inter', system-ui, sans-serif) !important;
+	font-size: 0.92rem !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.02em !important;
+	line-height: 1.1 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 0.48rem !important;
+	white-space: nowrap !important;
+	float: none !important;
+	box-sizing: border-box !important;
+	cursor: pointer;
+}
+
+body.nl-has-woocommerce .woocommerce div.product form.cart .single_add_to_cart_button {
+	background: linear-gradient(135deg, #05291E 0%, #0C5138 56%, #11704C 100%) !important;
+	color: #FFFFFF !important;
+	border: 1px solid rgba(198, 164, 91, 0.48) !important;
+	box-shadow: 0 8px 20px rgba(7, 59, 43, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+	position: relative;
+	overflow: hidden;
+	transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+body.nl-has-woocommerce .woocommerce div.product form.cart .single_add_to_cart_button:hover {
+	filter: brightness(1.06);
+	transform: translateY(-1px);
+	color: #FFFFFF !important;
+	box-shadow: 0 12px 26px rgba(7, 59, 43, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+body.nl-has-woocommerce .woocommerce div.product form.cart .single_add_to_cart_button:active {
+	transform: translateY(0) scale(0.985);
+}
+
+body.nl-has-woocommerce .woocommerce div.product form.cart .single_add_to_cart_button::before {
+	content: "";
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+	background-color: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z'/%3E%3Cline x1='3' y1='6' x2='21' y2='6'/%3E%3Cpath d='M16 10a4 4 0 0 1-8 0'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z'/%3E%3Cline x1='3' y1='6' x2='21' y2='6'/%3E%3Cpath d='M16 10a4 4 0 0 1-8 0'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+body.nl-has-woocommerce .woocommerce div.product form.cart .nl-buy-now-btn::before {
+	content: "";
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+	background-color: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='13 2 3 14 12 14 11 22 21 10 12 10 13 2'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='13 2 3 14 12 14 11 22 21 10 12 10 13 2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Quick View dual actions */
+body .nl-qv-actions {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	width: 100%;
+}
+
+body .nl-qv-details-link {
+	width: 100%;
+	justify-content: center;
+}
+
+/* Sticky Mobile PDP bar — Frosted Luxury Bar with Balanced Dual Buttons */
+body .nl-mobile-pdp-bar {
+	background: rgba(255, 253, 248, 0.96) !important;
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	border-top: 1px solid rgba(198, 164, 91, 0.45) !important;
+	box-shadow: 0 -10px 30px rgba(7, 59, 43, 0.14) !important;
+	padding: 0.65rem 0.85rem calc(0.65rem + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+body .nl-mobile-pdp-bar__info img {
+	width: 42px !important;
+	height: 42px !important;
+	border-radius: 10px !important;
+	border: 1px solid rgba(198, 164, 91, 0.35);
+	background: #FBF9F4;
+}
+
+body .nl-mobile-pdp-bar__actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	flex-shrink: 0;
+}
+
+body .nl-mobile-pdp-bar__actions .nl-btn {
+	min-height: 42px !important;
+	height: 42px !important;
+	padding: 0 0.9rem !important;
+	font-size: 0.78rem !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.015em !important;
+	border-radius: 10px !important;
+	white-space: nowrap;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+}
+
+body .nl-mobile-pdp-bar__actions .nl-btn--primary {
+	background: linear-gradient(135deg, #05291E 0%, #0C5138 60%, #11704C 100%) !important;
+	color: #FFFFFF !important;
+	border: 1px solid rgba(198, 164, 91, 0.42) !important;
+	box-shadow: 0 4px 12px rgba(7, 59, 43, 0.22) !important;
+}
+
+/* WooCommerce Shop loop button alignment */
+body.nl-has-woocommerce .woocommerce ul.products li.product {
+	display: flex;
+	flex-direction: column;
+}
+
+body.nl-has-woocommerce .woocommerce ul.products li.product .nl-loop-cta-row {
+	margin-top: auto;
+	padding-top: 8px;
+}
+
+@media (max-width: 639px) {
+	body.nl-has-woocommerce .woocommerce div.product form.cart:not(.variations_form):not(.grouped_form),
+	body.nl-has-woocommerce .woocommerce div.product form.cart .woocommerce-variation-add-to-cart {
+		grid-template-columns: 124px minmax(0, 1fr);
+		gap: 10px;
+	}
+	body.nl-has-woocommerce .woocommerce div.product form.cart .single_add_to_cart_button,
+	body.nl-has-woocommerce .woocommerce div.product form.cart .nl-buy-now-btn {
+		height: 50px !important;
+		min-height: 50px !important;
+		font-size: 0.9rem !important;
+		padding: 0 1rem !important;
+	}
+	body.nl-has-woocommerce .woocommerce div.product form.cart .nl-buy-now-btn {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (max-width: 520px) {
+	body .nl-cta-pair.has-two-btns,
+	body .nl-loop-cta-row.has-two-btns {
+		grid-template-columns: 1fr;
+	}
+	body .nl-mobile-pdp-bar {
+		gap: 8px;
+		padding-inline: 10px !important;
+	}
+	body .nl-mobile-pdp-bar__info strong {
+		max-width: 112px;
+	}
+}
+
+/* 12. v2.26.0 Luxury Micro-Interactions, Stepper, Toast & Conversion Polish */
+@keyframes nlGoldSheen {
+	0% { transform: translateX(-130%) skewX(-18deg); }
+	100% { transform: translateX(230%) skewX(-18deg); }
+}
+
+body .nl-btn--gold,
+body .nl-buy-now-btn,
+body .nl-buy-now-link,
+body.nl-has-woocommerce .woocommerce #place_order {
+	position: relative;
+	overflow: hidden;
+}
+
+body .nl-btn--gold::after,
+body .nl-buy-now-btn::after,
+body .nl-buy-now-link::after,
+body.nl-has-woocommerce .woocommerce #place_order::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	width: 45%;
+	background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+	transform: translateX(-130%) skewX(-18deg);
+	pointer-events: none;
+}
+
+body .nl-btn--gold:hover::after,
+body .nl-buy-now-btn:hover::after,
+body .nl-buy-now-link:hover::after,
+body.nl-has-woocommerce .woocommerce #place_order:hover::after {
+	animation: nlGoldSheen 0.72s ease forwards;
+}
+
+/* Product card gold-to-emerald top accent hairline on hover */
+body .nl-pcard,
+body.nl-has-woocommerce .woocommerce ul.products li.product {
+	position: relative;
+	overflow: hidden;
+	transition: transform 240ms var(--nl-ease), box-shadow 260ms var(--nl-ease), border-color 240ms var(--nl-ease);
+}
+
+body .nl-pcard::before,
+body.nl-has-woocommerce .woocommerce ul.products li.product::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	background: linear-gradient(90deg, #073B2B 0%, #0F6A48 52%, #C6A45B 100%);
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 300ms var(--nl-ease);
+	z-index: 4;
+	pointer-events: none;
+}
+
+body .nl-pcard:hover,
+body.nl-has-woocommerce .woocommerce ul.products li.product:hover {
+	transform: translateY(-5px);
+	border-color: rgba(198, 164, 91, 0.58) !important;
+	box-shadow: 0 18px 38px rgba(7, 59, 43, 0.14), 0 0 0 1px rgba(198, 164, 91, 0.22);
+}
+
+body .nl-pcard:hover::before,
+body.nl-has-woocommerce .woocommerce ul.products li.product:hover::before {
+	transform: scaleX(1);
+}
+
+/* Tactile +/- Quantity Stepper on Single Product Page */
+body.nl-has-woocommerce .woocommerce div.product form.cart .nl-qty-stepper {
+	display: grid !important;
+	grid-template-columns: 38px minmax(0, 1fr) 38px;
+	align-items: stretch;
+	border: 1.5px solid #D3C9B2 !important;
+	border-radius: 12px !important;
+	background: linear-gradient(180deg, #FFFFFF 0%, #F7F4EC 100%) !important;
+	box-shadow: inset 0 1px 2px rgba(7, 59, 43, 0.05);
+	overflow: hidden;
+	width: 100% !important;
+	height: 52px !important;
+	min-height: 52px !important;
+	box-sizing: border-box;
+	transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+body.nl-has-woocommerce .woocommerce div.product form.cart .nl-qty-stepper:focus-within {
+	border-color: #0C5138 !important;
+	box-shadow: 0 0 0 3px rgba(12, 81, 56, 0.14);
+}
+
+body.nl-has-woocommerce .woocommerce div.product form.cart .nl-qty-stepper .nl-qty-btn {
+	width: 100% !important;
+	height: 100% !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	color: #073B2B !important;
+	font-size: 1.2rem !important;
+	font-weight: 600 !important;
+	line-height: 1 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	cursor: pointer;
+	transition: background-color 160ms ease, color 160ms ease;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+body.nl-has-woocommerce .woocommerce div.product form.cart .nl-qty-stepper .nl-qty-btn--minus {
+	border-right: 1px solid rgba(7, 59, 43, 0.1) !important;
+}
+
+body.nl-has-woocommerce .woocommerce div.product form.cart .nl-qty-stepper .nl-qty-btn--plus {
+	border-left: 1px solid rgba(7, 59, 43, 0.1) !important;
+}
+
+body.nl-has-woocommerce .woocommerce div.product form.cart .nl-qty-stepper .nl-qty-btn:hover {
+	background: rgba(12, 81, 56, 0.09) !important;
+	color: #05291E !important;
+}
+
+body.nl-has-woocommerce .woocommerce div.product form.cart .nl-qty-stepper .nl-qty-btn:active {
+	background: rgba(12, 81, 56, 0.18) !important;
+}
+
+body.nl-has-woocommerce .woocommerce div.product form.cart .nl-qty-stepper input.qty {
+	width: 100% !important;
+	min-width: 0 !important;
+	min-height: 0 !important;
+	height: 100% !important;
+	margin: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	text-align: center !important;
+	font-size: 0.96rem !important;
+	font-weight: 700 !important;
+	font-variant-numeric: tabular-nums;
+	color: #073B2B !important;
+	padding: 0 !important;
+	-moz-appearance: textfield;
+}
+
+body.nl-has-woocommerce .woocommerce div.product form.cart .nl-qty-stepper input.qty:focus {
+	outline: none !important;
+	box-shadow: none !important;
+}
+
+body.nl-has-woocommerce .woocommerce div.product form.cart .nl-qty-stepper input.qty::-webkit-outer-spin-button,
+body.nl-has-woocommerce .woocommerce div.product form.cart .nl-qty-stepper input.qty::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+@media (max-width: 639px) {
+	body.nl-has-woocommerce .woocommerce div.product form.cart .nl-qty-stepper {
+		height: 50px !important;
+		min-height: 50px !important;
+		grid-template-columns: 36px minmax(0, 1fr) 36px;
+	}
+}
+
+/* Single Product Page Free Pan-India Shipping Qualifier */
+body .nl-pdp-free-ship {
+	margin: 1rem 0 0.75rem;
+	padding: 0.78rem 0.95rem;
+	border-radius: 10px;
+	border: 1px solid rgba(198, 164, 91, 0.42);
+	background: linear-gradient(135deg, #FBF8EF 0%, #F2F7F3 100%);
+}
+
+body .nl-pdp-free-ship.is-unlocked {
+	border-color: rgba(15, 106, 72, 0.45);
+	background: linear-gradient(135deg, #EAF5EE 0%, #FBF8EF 100%);
+}
+
+body .nl-pdp-free-ship__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: #073B2B;
+	margin-bottom: 0.45rem;
+}
+
+body .nl-pdp-free-ship__track {
+	width: 100%;
+	height: 7px;
+	border-radius: 999px;
+	background: rgba(7, 59, 43, 0.12);
+	overflow: hidden;
+}
+
+body .nl-pdp-free-ship__fill {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: linear-gradient(90deg, #0C5138 0%, #1B7D54 60%, #C6A45B 100%);
+	transition: width 380ms var(--nl-ease);
+}
+
+/* Share Product Button */
+body .nl-pdp-assurance__actions {
+	margin-top: 0.65rem;
+	padding-top: 0.65rem;
+	border-top: 1px dashed rgba(12, 81, 56, 0.18);
+}
+
+body .nl-pdp-share-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.48rem 0.9rem;
+	border-radius: 8px;
+	border: 1px solid rgba(12, 81, 56, 0.28);
+	background: #FFFFFF;
+	color: #073B2B;
+	font-size: 0.78rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+body .nl-pdp-share-btn:hover {
+	background: #EAF4EE;
+	border-color: #C6A45B;
+	transform: translateY(-1px);
+}
+
+/* Cart & Order Received luxury accent framing */
+body.nl-has-woocommerce .woocommerce .cart_totals,
+body.nl-has-woocommerce .woocommerce .woocommerce-thankyou-order-received {
+	position: relative;
+	border-top: 4px solid #0C5138 !important;
+	box-shadow: 0 12px 30px rgba(7, 59, 43, 0.08);
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+/* Toast Notification Stack */
+.nl-toast-stack {
+	position: fixed;
+	right: 20px;
+	bottom: 24px;
+	z-index: 99990;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	pointer-events: none;
+	max-width: min(340px, calc(100vw - 32px));
+}
+
+.nl-toast {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 16px;
+	border-radius: 10px;
+	background: rgba(7, 59, 43, 0.96);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+	color: #FAF8F0;
+	border: 1px solid rgba(198, 164, 91, 0.45);
+	border-left: 4px solid #C6A45B;
+	box-shadow: 0 16px 36px rgba(5, 41, 30, 0.34);
+	font-size: 0.85rem;
+	font-weight: 600;
+	opacity: 0;
+	transform: translateY(14px) scale(0.98);
+	transition: opacity 240ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+	pointer-events: auto;
+}
+
+.nl-toast.is-visible {
+	opacity: 1;
+	transform: translateY(0) scale(1);
+}
+
+.nl-toast__dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #E2C785;
+	box-shadow: 0 0 0 3px rgba(226, 199, 133, 0.25);
+	flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+	.nl-toast-stack {
+		right: 16px;
+		left: 16px;
+		bottom: 78px;
+		max-width: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body .nl-btn--gold:hover::after,
+	body .nl-buy-now-btn:hover::after,
+	body .nl-buy-now-link:hover::after,
+	body.nl-has-woocommerce .woocommerce #place_order:hover::after {
+		animation: none !important;
+	}
+	body .nl-pcard::before,
+	body.nl-has-woocommerce .woocommerce ul.products li.product::before,
+	.nl-toast {
+		transition: none !important;
+	}
+}
+
+/* 13. v2.27.0 Production Anchor Offset & Clean Print Stylesheet */
+html {
+	scroll-padding-top: 96px;
+}
+
+@media print {
+	.nl-announcement,
+	.nl-header,
+	.nl-mobile-pdp-bar,
+	.nl-toast-stack,
+	.nl-back-to-top,
+	.nl-drawer,
+	.nl-backdrop,
+	#nl-pincode-modal,
+	.nl-pdp-share-btn,
+	.nl-gallery-nav-wrap,
+	.nl-gallery-toolbar,
+	.nl-gallery-progress {
+		display: none !important;
+	}
+
+	body {
+		background: #FFFFFF !important;
+		color: #111111 !important;
+	}
+
+	.nl-footer {
+		background: #FFFFFF !important;
+		color: #111111 !important;
+		border-top: 1px solid #CCCCCC !important;
+	}
+
+	a[href]::after {
+		content: "";
+	}
+}
+
+/* --- MODULE: responsive.css --- */
+/* ==========================================================================
+   NeoLives Mart Enterprise — Responsive & Mobile Experience Audit CSS
+   Covers: 1920, 1440, 1280, 1024, 768, 414, 390, 375, and 360px viewports.
+   ========================================================================== */
+
+/* Large Desktops (1440px–1920px+) */
+@media (min-width: 1440px) {
+	.nl-hp-hero {
+		padding: 5.5rem 0 5.25rem;
+	}
+	.nl-section {
+		padding: 5.5rem 0;
+	}
+}
+
+/* Laptop Compact (<= 1280px) */
+@media (max-width: 1280px) {
+	.nl-carousel-track {
+		grid-auto-columns: calc((100% - 3rem) / 3);
+	}
+	.nl-footer__grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 2.25rem;
+	}
+	.nl-mega-menu__inner {
+		grid-template-columns: 1.6fr 1fr;
+	}
+	.nl-mega-menu__promo {
+		display: none;
+	}
+}
+
+/* Tablet Landscape & Below (<= 1024px) */
+@media (max-width: 1024px) {
+	.nl-nav,
+	.nl-mega-menu,
+	.nl-desktop-search-trigger,
+	.nl-search-bar {
+		display: none !important;
+	}
+	.nl-menu-toggle {
+		display: inline-flex;
+	}
+	.nl-mobile-search-strip {
+		display: block;
+	}
+	.nl-icon-link__label,
+	.nl-cart-label,
+	.nl-brand-tagline {
+		display: none;
+	}
+	.nl-header__inner {
+		min-height: 64px;
+		gap: 0.75rem;
+	}
+	.nl-cart-link {
+		padding: 0.45rem 0.65rem;
+	}
+
+	/* Homepage Responsive Grid */
+	.nl-hp-hero__copy,
+	.nl-hp-hero__media-frame,
+	.nl-hp-hero__media,
+	.nl-hp-story__media,
+	.nl-hp-story__content,
+	.nl-hp-editorial__posts,
+	.nl-hp-editorial__cta {
+		grid-column: span 12;
+	}
+	.nl-hp-trust__grid,
+	.nl-hp-cats,
+	.nl-hp-trust__cards,
+	.nl-wellness-grid,
+	.nl-hp-quotes {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.nl-hp-trust__item:nth-child(2n) {
+		border-right: 0;
+	}
+	.nl-hp-trust__item:nth-child(odd) {
+		padding-left: 0;
+	}
+	.nl-editorial-banner {
+		grid-template-columns: 1fr;
+	}
+	.nl-editorial-banner__media {
+		min-height: 260px;
+		order: -1;
+	}
+	.nl-editorial-banner__content {
+		padding: 2.5rem 2rem;
+	}
+
+	/* Shop Mobile Filter Drawer */
+	.nl-shop-layout.has-sidebar.sidebar-left,
+	.nl-shop-layout.has-sidebar.sidebar-right {
+		grid-template-columns: 1fr;
+	}
+	.nl-filter-drawer-toggle {
+		display: inline-flex;
+	}
+	.nl-shop-toolbar-extra {
+		justify-content: space-between;
+	}
+	.nl-shop-sidebar {
+		position: fixed;
+		top: 0;
+		left: 0;
+		bottom: 0;
+		width: min(340px, 92vw);
+		background: var(--nl-ivory);
+		z-index: 1005;
+		padding: 1.25rem;
+		overflow-y: auto;
+		box-shadow: var(--nl-shadow-lg);
+		transform: translateX(-105%);
+		transition: transform 300ms var(--nl-ease);
+	}
+	.nl-shop-sidebar.is-open {
+		transform: translateX(0);
+	}
+	.nl-shop-sidebar__mobile-head {
+		display: flex;
+	}
+
+	/* WooCommerce Grids */
+	.woocommerce ul.products,
+	.woocommerce ul.products.columns-4 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.nl-carousel-track {
+		grid-auto-columns: calc((100% - 1.5rem) / 2);
+	}
+
+	/* Quick View Modal */
+	.nl-qv-grid {
+		grid-template-columns: 1fr;
+		gap: 1.5rem;
+	}
+	.nl-single-product-wrap {
+		padding: 1.75rem;
+	}
+}
+
+/* Tablet Portrait (<= 768px) */
+@media (max-width: 768px) {
+	.nl-section {
+		padding: 3.5rem 0;
+	}
+	.nl-hp-hero {
+		padding: 2.75rem 0 3rem;
+	}
+	.nl-hp-hero__grid {
+		gap: 2rem;
+	}
+	.nl-hp-pillars {
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
+	.nl-mobile-pdp-bar {
+		display: flex;
+	}
+	body.single-product {
+		padding-bottom: 72px;
+	}
+	.nl-shop-layout.is-list-view .woocommerce ul.products li.product {
+		grid-template-columns: 1fr;
+	}
+	.nl-shop-layout.is-list-view .woocommerce ul.products li.product img {
+		border-right: 0;
+		border-bottom: 1px solid var(--nl-border);
+	}
+	.nl-grid--2 {
+		grid-template-columns: 1fr;
+	}
+	.nl-footer__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* Phones (360px, 375px, 390px, 414px – <= 640px) */
+@media (max-width: 640px) {
+	.nl-container {
+		padding-left: 1rem;
+		padding-right: 1rem;
+	}
+	.nl-announcement__inner {
+		gap: 0.45rem;
+	}
+	.nl-announcement__text {
+		font-size: 0.7rem;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.nl-brand {
+		flex: 1 1 auto;
+		min-width: 0;
+		flex-shrink: 1;
+		overflow: hidden;
+		gap: 0.45rem;
+	}
+	.nl-brand-link {
+		min-width: 0;
+		max-width: 100%;
+		gap: 0.5rem;
+	}
+	.nl-brand-text-wrap {
+		min-width: 0;
+	}
+	.nl-logo-mark {
+		width: 36px;
+		height: 36px;
+	}
+	.nl-brand-text {
+		font-size: 0.96rem;
+		letter-spacing: 0.02em;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.nl-header__actions {
+		gap: 0.2rem;
+	}
+	.nl-hp-hero {
+		padding: 2rem 0 2.5rem;
+	}
+	.nl-hp-hero__title {
+		font-size: 1.85rem;
+		line-height: 1.15;
+	}
+	html[data-nl-lang="kn"] .nl-hp-hero__title {
+		font-size: 1.55rem;
+		line-height: 1.28;
+	}
+	.nl-hp-hero__lead {
+		font-size: 0.92rem;
+	}
+	.nl-hp-hero__actions .nl-btn {
+		flex: 1 1 auto;
+		min-height: 46px;
+		padding: 0.75rem 1.1rem;
+	}
+	.nl-hp-trust__grid,
+	.nl-hp-trust__cards,
+	.nl-wellness-grid,
+	.nl-hp-quotes,
+	.nl-footer__grid {
+		grid-template-columns: 1fr;
+	}
+	.nl-hp-trust__item {
+		border-right: 0;
+		border-bottom: 1px solid var(--nl-border);
+		padding: 1rem 0;
+	}
+	.nl-hp-trust__item:last-child {
+		border-bottom: 0;
+	}
+	.nl-hp-cats {
+		gap: 0.85rem;
+	}
+	.nl-hp-cat {
+		aspect-ratio: 4 / 3;
+	}
+	.nl-hp-cat__scrim {
+		padding: 2rem 1rem 1rem;
+	}
+	.nl-carousel-track {
+		grid-auto-columns: 82%;
+		gap: 1rem;
+	}
+	.nl-carousel-arrows {
+		display: none;
+	}
+	.nl-section-header {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.85rem;
+		margin-bottom: 1.75rem;
+	}
+	.nl-carousel-controls-wrap {
+		width: 100%;
+		justify-content: space-between;
+	}
+	.nl-editorial-banner__content {
+		padding: 2rem 1.35rem;
+	}
+	.nl-page-hero {
+		padding: 2.25rem 0 1.85rem;
+	}
+	.nl-page-hero--contained {
+		padding: 1.5rem 1.25rem;
+	}
+	.nl-surface-card,
+	.nl-single-product-wrap,
+	.woocommerce-account .woocommerce-MyAccount-content {
+		padding: 1.35rem;
+	}
+	.nl-quickview-dialog {
+		padding: 1.35rem;
+	}
+	.woocommerce ul.products,
+	.woocommerce ul.products.columns-2,
+	.woocommerce ul.products.columns-4 {
+		gap: 0.85rem;
+	}
+	.woocommerce ul.products li.product .woocommerce-loop-product__title,
+	.woocommerce ul.products li.product .star-rating,
+	.woocommerce ul.products li.product .nl-review-count,
+	.woocommerce ul.products li.product .nl-var-indicator,
+	.woocommerce ul.products li.product .nl-stock,
+	.woocommerce ul.products li.product .price,
+	.woocommerce ul.products li.product .button {
+		margin-left: 0.75rem !important;
+		margin-right: 0.75rem !important;
+	}
+	.woocommerce ul.products li.product .button {
+		width: calc(100% - 1.5rem);
+		padding: 0.62rem 0.65rem !important;
+		font-size: 0.78rem;
+	}
+	.nl-qv-trigger {
+		display: none;
+	}
+}
+
+/* Very Small Phones (<= 380px) */
+@media (max-width: 380px) {
+	.nl-brand-text {
+		font-size: 0.92rem;
+	}
+	.nl-icon-btn {
+		padding: 0.42rem;
+	}
+	.nl-hp-cats {
+		grid-template-columns: 1fr;
+	}
+	.nl-carousel-track {
+		grid-auto-columns: 88%;
+	}
+	.nl-footer__bottom-inner {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}

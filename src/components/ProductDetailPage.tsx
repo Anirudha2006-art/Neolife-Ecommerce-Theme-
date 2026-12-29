@@ -1,12 +1,15 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AlertCircle,
   ArrowLeft,
   Check,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   CreditCard,
   Expand,
   Heart,
+  MapPin,
   Minus,
   PackageCheck,
   Pause,
@@ -429,59 +432,57 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ store, pro
 
           {/* Quantity & Primary Purchase Actions (Add to Cart + Buy Now) */}
           <div className="space-y-3 pt-1">
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="inline-flex items-center border border-[var(--nl-border)] rounded-lg bg-[var(--nl-ivory)]">
+            <div className="grid grid-cols-[120px_1fr_48px] sm:grid-cols-[124px_minmax(140px,1fr)_minmax(150px,1fr)_48px] gap-2.5 items-stretch">
+              <div className="h-[50px] grid grid-cols-[36px_1fr_36px] items-stretch border-[1.5px] border-[#D3C9B2] rounded-xl bg-gradient-to-b from-white to-[#F7F4EC] shadow-[inset_0_1px_2px_rgba(7,59,43,0.05)] focus-within:border-[#0C5138] focus-within:ring-2 focus-within:ring-[#0C5138]/15 overflow-hidden transition-all">
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
                   aria-label="Decrease quantity"
-                  className="w-10 h-12 flex items-center justify-center rounded-l-lg hover:bg-white transition-colors"
+                  className="flex items-center justify-center border-r border-[#073B2B]/10 text-[#073B2B] hover:bg-[#0C5138]/10 active:bg-[#0C5138]/15 transition-colors"
                 >
                   <Minus className="w-4 h-4" />
                 </button>
-                <span className="w-10 text-center text-sm font-bold tabular-nums text-[var(--nl-deep)]">{qty}</span>
+                <span className="flex items-center justify-center text-[15px] font-bold tabular-nums text-[#073B2B]">{qty}</span>
                 <button
                   type="button"
                   onClick={() =>
                     setQty((q) => (product.isCsvCatalog ? q + 1 : Math.min(Math.max(1, variant.stock), q + 1)))
                   }
                   aria-label="Increase quantity"
-                  className="w-10 h-12 flex items-center justify-center rounded-r-lg hover:bg-white transition-colors"
+                  className="flex items-center justify-center border-l border-[#073B2B]/10 text-[#073B2B] hover:bg-[#0C5138]/10 active:bg-[#0C5138]/15 transition-colors"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="flex-1 min-w-[240px] grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => store.addToCart(product.id, variant.id, qty)}
-                  className="h-12 px-5 inline-flex items-center justify-center gap-2 text-sm font-semibold text-white bg-[var(--nl-forest)] rounded-lg nl-green-btn nl-btn-sheen shadow-md whitespace-nowrap"
-                >
-                  <ShoppingBag className="w-4 h-4 shrink-0" />
-                  <span>Add to Cart</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    store.addToCart(product.id, variant.id, qty);
-                    onNavigate('checkout');
-                  }}
-                  className="h-12 px-5 inline-flex items-center justify-center gap-2 text-sm font-semibold text-[#073B2B] bg-[var(--nl-gold)] hover:bg-[var(--nl-gold-hover)] border border-[#B08D42]/60 rounded-lg nl-btn-sheen transition-all shadow-md whitespace-nowrap"
-                >
-                  <Zap className="w-4 h-4 shrink-0" />
-                  <span>Buy Now · {formatINR(variant.price * qty)}</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => store.addToCart(product.id, variant.id, qty)}
+                className="h-[50px] px-4 inline-flex items-center justify-center gap-2 text-sm font-bold text-white bg-gradient-to-br from-[#05291E] via-[#0C5138] to-[#11704C] border border-[#C6A45B]/50 rounded-xl shadow-[0_8px_20px_rgba(7,59,43,0.24),inset_0_1px_0_rgba(255,255,255,0.16)] hover:brightness-105 active:scale-[0.985] nl-btn-sheen transition-all whitespace-nowrap"
+              >
+                <ShoppingBag className="w-4 h-4 shrink-0" />
+                <span>Add to Cart</span>
+              </button>
 
               <button
                 type="button"
                 onClick={() => store.toggleWishlist(product.id)}
                 aria-label="Save to wishlist"
-                className="w-12 h-12 border border-[var(--nl-border)] rounded-lg flex items-center justify-center hover:bg-[var(--nl-leaf-wash)] hover:border-[var(--nl-emerald)] transition-all"
+                className="h-[50px] w-12 sm:order-4 border-[1.5px] border-[#D3C9B2] bg-white rounded-xl flex items-center justify-center hover:bg-[var(--nl-leaf-wash)] hover:border-[var(--nl-emerald)] transition-all shadow-sm"
               >
                 <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-[var(--nl-forest)] text-[var(--nl-forest)]' : 'text-[var(--nl-deep)]'}`} />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  store.addToCart(product.id, variant.id, qty);
+                  onNavigate('checkout');
+                }}
+                className="col-span-3 sm:col-span-1 sm:order-3 h-[50px] px-5 inline-flex items-center justify-center gap-2 text-sm font-bold text-[#05291E] bg-gradient-to-br from-[#C4A052] via-[#E7CE8A] to-[#BA9340] border border-[#9A772C]/65 rounded-xl shadow-[0_6px_18px_rgba(196,160,82,0.32),inset_0_1px_0_rgba(255,255,255,0.58)] hover:brightness-105 active:scale-[0.985] nl-btn-sheen transition-all whitespace-nowrap"
+              >
+                <Zap className="w-4 h-4 shrink-0" />
+                <span>Buy Now · {formatINR(variant.price * qty)}</span>
               </button>
             </div>
 
@@ -600,33 +601,83 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ store, pro
             </div>
           )}
 
-          {/* PIN Code Serviceability */}
-          <form onSubmit={checkPincode} className="pt-4 border-t border-[var(--nl-border)] space-y-2">
-            <label htmlFor="pin-check" className="text-xs font-semibold text-[var(--nl-deep)] block">
-              Check Delivery Serviceability (India)
-            </label>
-            <div className="flex gap-2">
-              <input
-                id="pin-check"
-                type="text"
-                maxLength={6}
-                value={pincode}
-                onChange={(e) => setPincode(e.target.value.replace(/\D/g, ''))}
-                placeholder="Enter 6-digit PIN (e.g. 576101)"
-                className="flex-1 px-3.5 py-2.5 text-sm bg-[var(--nl-ivory)] border border-[var(--nl-border)] rounded-lg tabular-nums focus:outline-none focus:border-[var(--nl-emerald)]"
-              />
+          {/* Luxury PIN Code Serviceability Card */}
+          <form
+            onSubmit={checkPincode}
+            className="relative overflow-hidden rounded-2xl border border-[#C6A45B]/55 bg-gradient-to-br from-white via-[#FCFBF7] to-[#F7F3E7] p-4 shadow-[0_12px_28px_rgba(7,59,43,0.08)]"
+          >
+            <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#063325] via-[#0F6A48] to-[#C6A45B]" />
+            <div className="flex items-center gap-2.5 mb-3">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#063325] to-[#0F6A48] text-[#E2C785] flex items-center justify-center shrink-0 shadow-[0_5px_12px_rgba(7,59,43,0.22)]">
+                <MapPin className="w-4 h-4" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <label htmlFor="pin-check" className="block font-serif text-[17px] font-bold leading-tight text-[#073B2B] cursor-pointer">
+                  Check Delivery Availability
+                </label>
+                <p className="text-[11px] text-[#5C6B61] leading-snug">Verify ETA &amp; COD for your PIN code</p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0F6A48]/10 border border-[#0F6A48]/25 text-[10px] font-bold uppercase tracking-wider text-[#0C5138] shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0F6A48] animate-pulse" />
+                Live
+              </span>
+            </div>
+
+            <div className="flex items-stretch gap-2">
+              <div className="relative flex-1 min-w-0">
+                <input
+                  id="pin-check"
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={6}
+                  value={pincode}
+                  onChange={(e) => setPincode(e.target.value.replace(/\D/g, ''))}
+                  placeholder="Enter 6-digit PIN"
+                  className="w-full h-[46px] pl-3.5 pr-9 text-sm font-semibold tracking-wider bg-white border-[1.5px] border-[#D4CCB6] rounded-xl tabular-nums text-[#073B2B] placeholder:tracking-normal placeholder:font-normal placeholder:text-[#848577] shadow-[inset_0_1px_2px_rgba(7,59,43,0.05)] focus:outline-none focus:border-[#0C5138] focus:ring-2 focus:ring-[#0C5138]/15 transition-all"
+                />
+                {pincode && (
+                  <button
+                    type="button"
+                    aria-label="Clear PIN code"
+                    onClick={() => {
+                      setPincode('');
+                      setPinResult(null);
+                    }}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#073B2B]/10 text-[#073B2B] hover:bg-[#073B2B]/20 flex items-center justify-center transition-colors"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
               <button
                 type="submit"
-                className="px-4 py-2.5 text-xs font-semibold border border-[var(--nl-forest)] text-[var(--nl-forest)] rounded-lg nl-green-outline-btn whitespace-nowrap"
+                className="h-[46px] px-4 sm:px-5 rounded-xl text-xs sm:text-[13px] font-bold tracking-wide text-white bg-gradient-to-br from-[#063325] via-[#0C5138] to-[#0F6A48] border border-[#C6A45B]/45 shadow-[0_6px_16px_rgba(7,59,43,0.22),inset_0_1px_0_rgba(255,255,255,0.14)] hover:brightness-105 active:scale-[0.985] transition-all whitespace-nowrap shrink-0 nl-btn-sheen"
               >
-                Check
+                Check Pincode
               </button>
             </div>
+
             {pinResult && (
-              <p className="text-xs text-[var(--nl-deep)] bg-[var(--nl-leaf-wash)] border border-[var(--nl-leaf-border)]/35 rounded-lg px-3.5 py-2.5 leading-relaxed">
-                {pinResult}
-              </p>
+              <div
+                className={`mt-2.5 flex items-start gap-2 rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed ${
+                  pinResult.startsWith('Please enter')
+                    ? 'bg-[#FDF4EC] border-[#C97B3A]/40 text-[#7A3B12]'
+                    : 'bg-[#EAF4EE] border-[#2E8B57]/35 text-[#073B2B]'
+                }`}
+              >
+                {pinResult.startsWith('Please enter') ? (
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#B45309]" />
+                ) : (
+                  <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#0F6A48]" />
+                )}
+                <span>{pinResult}</span>
+              </div>
             )}
+
+            <div className="mt-2.5 flex items-center gap-1.5 text-[11px] text-[#5C6B61]">
+              <Truck className="w-3.5 h-3.5 text-[#0C5138] shrink-0" />
+              <span>Pan-India Shipping · Free delivery on orders above ₹999</span>
+            </div>
           </form>
         </div>
       </div>
