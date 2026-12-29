@@ -502,6 +502,10 @@
 						}
 					}
 				}
+				// Hide any duplicate 2nd theme PDP pincode card inside the same summary.
+				summary.querySelectorAll('.nl-pin-card--pdp').forEach(function (dupCard) {
+					dupCard.style.display = 'none';
+				});
 			});
 		});
 	}

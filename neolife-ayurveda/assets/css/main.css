@@ -470,6 +470,9 @@ textarea:focus {
 		width: 42px;
 		height: 42px;
 	}
+	body.single-product .nl-back-to-top {
+		bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+	}
 }
 
 /* Print-friendly Order / Invoice View */

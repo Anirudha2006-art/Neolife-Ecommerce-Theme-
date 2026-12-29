@@ -744,7 +744,9 @@ add_filter( 'woocommerce_product_tabs', 'neolife_wc_conditional_product_tabs', 2
 function neolife_wc_single_product_trust_slot(): void {
 	global $product;
 	$product_id = $product instanceof WC_Product ? (int) $product->get_id() : 0;
-	if ( function_exists( 'neolife_render_pincode_checker_widget' ) ) {
+	// Keep only the 1st pincode checker form on Single Product Pages (avoid duplicate form below SKU).
+	// Sites that do not use a third-party pincode plugin can re-enable this via the filter below.
+	if ( apply_filters( 'neolife_show_theme_pdp_pincode_widget', false, $product_id ) && function_exists( 'neolife_render_pincode_checker_widget' ) ) {
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Helper escapes all dynamic output.
 		echo neolife_render_pincode_checker_widget(
 			[

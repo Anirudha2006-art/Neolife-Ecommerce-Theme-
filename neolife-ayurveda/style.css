@@ -4,7 +4,7 @@ Theme URI: https://neolivesmart.store
 Author: Neolives Wellness Center Private Limited
 Author URI: https://neolivesmart.store
 Description: Enterprise-grade, installable native WordPress and WooCommerce theme for NeoLives Mart — Ancient Wisdom. Modern Wellness. Built with PHP 8.2+, HTML5, CSS3, Vanilla JavaScript, Gutenberg theme.json v3, WooCommerce HPOS compatibility, dynamic mega menu, predictive AJAX product search, slide-out mini-cart drawer, Quick View modal, bilingual English/Kannada hero support, and compatibility with official Razorpay, PayU, Shiprocket, Rank Math, Yoast, Elementor, WPML, and Polylang plugins.
-Version: 2.30.0
+Version: 2.31.0
 Requires at least: 6.4
 Tested up to: 6.7
 Requires PHP: 8.2
@@ -16,7 +16,7 @@ Tags: e-commerce, custom-colors, custom-logo, custom-menu, featured-images, full
 */
 
 /* ==========================================================================
-   NeoLives Mart Enterprise Design System — Proprietary Build (v2.30.0)
+   NeoLives Mart Enterprise Design System — Proprietary Build (v2.31.0)
    Brand: Neolives Wellness Center Private Limited | Market: India (INR ₹)
    All visual tokens, layouts, and source code are proprietary & protected.
    Unauthorized copying, cloning, or redistribution is prohibited.
@@ -1568,6 +1568,9 @@ textarea:focus {
 		bottom: 1rem;
 		width: 42px;
 		height: 42px;
+	}
+	body.single-product .nl-back-to-top {
+		bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
 	}
 }
 
